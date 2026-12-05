@@ -6,10 +6,10 @@ import { Grid } from '@ptrn/react/Grid';
 import { Tooltip } from '@ptrn/react/Tooltip/Tooltip';
 import { COMPONENT_PHASE_COLORS as colors } from '@ptrn/react/constants/phases';
 import { ElementProps } from '@ptrn/react/types/common';
-import { COMPONENT_PHASES } from '@ptrn/react/types/meta';
 import { Page } from 'components/Page';
 import { componentsMeta } from 'src/meta';
 import { showUtilityComponent } from 'src/routes';
+import { isReleased, phaseLabel } from 'src/utils/phases';
 
 export function Components() {
     return (
@@ -22,7 +22,7 @@ export function Components() {
                 </p>
                 <Grid columns={3} gap="24" minColumnWidth="200px" style={{ maxWidth: '900px' }}>
                     {componentsMeta
-                        .filter(({ phase }) => phase !== 'Utility' && phase !== 'Backlog')
+                        .filter((component) => component.phase !== 'Utility' && isReleased(component))
                         .map((component) => (
                             <div key={component.name}>
                                 <Button
@@ -34,7 +34,7 @@ export function Components() {
                                     width="hug"
                                 >
                                     {component.name}{' '}
-                                    <Tooltip label={COMPONENT_PHASES[component.phase].title}>
+                                    <Tooltip label={phaseLabel(component.phase)}>
                                         {(triggerProps) => <Dot {...triggerProps} color={colors[component.phase]} />}
                                     </Tooltip>
                                 </Button>
@@ -46,10 +46,7 @@ export function Components() {
                         Stable <Dot color={colors.Stable} />
                     </span>
                     <span>
-                        UX Review <Dot color={colors.UXReview} />
-                    </span>
-                    <span>
-                        Development <Dot color={colors.Dev} />
+                        Preview <Dot color={colors.UXReview} />
                     </span>
                 </Flex>
                 <Divider />

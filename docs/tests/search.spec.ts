@@ -82,12 +82,13 @@ test('an icon is found by its search terms, and Enter opens it on the icons page
 });
 
 test('Up and Down move the highlight and Enter opens the highlighted result', async ({ page }) => {
-    const field = await search(page, 'button');
+    // Checkbox matches exactly; CheckboxGroup is the shortest name that starts with the query, so it comes second.
+    const field = await search(page, 'checkbox');
 
     const options = page.getByRole('option');
     const first = await options.nth(0).getAttribute('id');
     const second = await options.nth(1).getAttribute('id');
-    await expect(options.nth(0)).toContainText('Button');
+    await expect(options.nth(0)).toContainText('Checkbox');
     await expect(field).toHaveAttribute('aria-activedescendant', first!);
 
     // Left and Right move the caret in the field, not the highlight.
@@ -101,9 +102,9 @@ test('Up and Down move the highlight and Enter opens the highlighted result', as
     await field.press('ArrowDown');
 
     const name = (await options.nth(1).locator('[data-search-result-name]').textContent())!;
-    expect(name).toBe('ButtonDock');
+    expect(name).toBe('CheckboxGroup');
 
     await field.press('Enter');
 
-    await expect(page).toHaveURL(/\/button-dock$/);
+    await expect(page).toHaveURL(/\/checkbox-group$/);
 });

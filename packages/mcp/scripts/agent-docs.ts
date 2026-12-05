@@ -87,15 +87,17 @@ export type AgentDocsInput = {
     repository: string;
 };
 
-/** The phases listed, in order, and how each is introduced. Backlog components are not ready and are left out. */
+/**
+ * The phases listed, in order, and how each is introduced. Backlog and Dev components are not released and are left out
+ * (the catalog drops them too); UX Review components are offered as a preview.
+ */
 const PHASES: { phase: ComponentPhase; title: string; description: string }[] = [
     { phase: 'Stable', title: 'Components', description: 'Stable: production ready.' },
     {
         phase: 'UXReview',
-        title: 'Components in UX review',
-        description: 'Built and in UX review. Usable, but the API may still change.',
+        title: 'Preview components',
+        description: 'Preview: built and in UX review. Usable, but the API may still change before it is Stable.',
     },
-    { phase: 'Dev', title: 'Components in development', description: 'In development. Expect changes.' },
     {
         phase: 'Utility',
         title: 'Utilities',
@@ -360,7 +362,8 @@ export function renderDesignMd({ catalog, guide, tools, elements, site, reposito
                 "`import { SvgPerson } from '@ptrn/icons/Person';`. Find one with the MCP server's `search_icons` " +
                 `or at ${site}/icons. Never invent an icon name.`,
         ].join('\n'),
-        `Source: ${repository}. Components still in the backlog are not listed and are not ready to use.`,
+        `Source: ${repository}. Components still in the backlog or in development are not listed and are not ready ` +
+            'to use.',
     ]
         .join('\n\n')
         .concat('\n');

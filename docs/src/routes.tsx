@@ -21,6 +21,7 @@ import { Typography } from 'src/docs/typography.tsx';
 import { Welcome } from 'src/docs/welcome';
 import { componentsMeta, MetaComponentName, typesMeta } from 'src/meta';
 import { RouteLink } from 'src/types';
+import { isReleased } from 'src/utils/phases';
 import { pascalCaseToTitleCase } from 'src/utils/strings';
 
 const componentRoutes = componentsMeta.reduce(
@@ -38,7 +39,7 @@ const componentRoutes = componentsMeta.reduce(
             id: component.slug,
             title: pascalCaseToTitleCase(component.name),
             Component: () => <ComponentPage componentName={component.name as MetaComponentName} />,
-            hide: !!component.generated,
+            hide: !!component.generated || !isReleased(component),
         });
         return acc;
     },

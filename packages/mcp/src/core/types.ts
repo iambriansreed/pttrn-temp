@@ -10,10 +10,18 @@ export type Prop = {
 };
 
 /**
- * Where a component is in its lifecycle, from its `@phase` JSDoc tag. `Stable` is production ready, `Utility` a
- * building block or provider, and `Backlog` not ready to use.
+ * Where a component is in its lifecycle, from its `@phase` JSDoc tag. `Stable` is production ready, `UXReview` is
+ * offered as a preview (usable, but the API may still change), and `Utility` is a building block or provider. `Backlog`
+ * and `Dev` components are not released: the catalog leaves them out (see `UNRELEASED_PHASES`).
  */
 export type ComponentPhase = 'Backlog' | 'Dev' | 'Stable' | 'UXReview' | 'Utility';
+
+/**
+ * The phases left out of the release, decided for 0.1.0: the catalog, the tools and the agent docs offer Stable,
+ * UXReview (as a preview) and Utility components only. The docs site keeps the same list in
+ * `docs/src/utils/phases.ts`.
+ */
+export const UNRELEASED_PHASES: readonly ComponentPhase[] = ['Backlog', 'Dev'];
 
 export type Component = {
     name: string;

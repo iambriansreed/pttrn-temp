@@ -24,8 +24,9 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
         {
             title: 'List components',
             description:
-                'Lists every pttrn component with a one-line description and its phase. Use to browse what exists. ' +
-                'Prefer Stable components; Backlog ones are not ready to use.',
+                'Lists every released pttrn component with a one-line description and its phase: Stable (production ' +
+                'ready), UXReview (a preview: usable, but the API may still change) or Utility (providers and ' +
+                'building blocks). Use to browse what exists. Prefer Stable components.',
             annotations: readOnly,
         },
         async () => json(listComponents(catalog)),
@@ -51,7 +52,8 @@ export function createServer(catalog: Catalog, guide: string): McpServer {
             description:
                 'Returns one component: description, every prop with type, allowed values and default, the import ' +
                 'path, dependencies, a usage example when one exists, and its behavior spec (anatomy, keyboard ' +
-                'model, accessibility requirements, tested behaviors) when it has one. Read this before using a component.',
+                'model, accessibility requirements, tested behaviors) when it has one. A UXReview phase means a preview: ' +
+                'usable, but the API may still change. Read this before using a component.',
             inputSchema: { name: z.string().describe('Component name, for example "Button".') },
             annotations: readOnly,
         },

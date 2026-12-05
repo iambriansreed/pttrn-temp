@@ -61,6 +61,15 @@ describe('src/core/catalog.test.ts - built catalog stays in sync', () => {
         );
     });
 
+    // The 0.1.0 phase rule: an AI is offered Stable, UX Review (as a preview) and Utility components only.
+    test('leaves out the components that are not released', () => {
+        assert.deepEqual(
+            catalog.components.filter((c) => c.phase === 'Backlog' || c.phase === 'Dev').map((c) => c.name),
+            [],
+        );
+        assert.ok(catalog.components.some((c) => c.phase === 'UXReview'));
+    });
+
     test('groups tokens and carries their values in other themes', () => {
         assert.ok(catalog.tokens.some((t) => t.kind === 'spacing'));
         assert.ok(catalog.tokens.some((t) => t.themes?.['project-theme-dark'] !== undefined));

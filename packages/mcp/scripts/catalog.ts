@@ -2,7 +2,7 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-import type { Catalog } from '../src/core/types.js';
+import { UNRELEASED_PHASES, type Catalog } from '../src/core/types.js';
 import { extractComponents, extractIcons, extractTokens, withoutStaleUsage } from './extract.js';
 
 function readJson<T>(file: string): T {
@@ -39,7 +39,10 @@ export function buildCatalog(root: string): ReturnType<typeof withoutStaleUsage>
             version: reactPackage.version,
             generated: new Date().toISOString(),
         },
-        components: extractComponents(readJson(docsMeta)).filter((c) => !unpublished.has(c.name)),
+        // Backlog and Dev components ship in @ptrn/react but are not released, so an AI is never offered one.
+        components: extractComponents(readJson(docsMeta)).filter(
+            (c) => !unpublished.has(c.name) && !UNRELEASED_PHASES.includes(c.phase),
+        ),
         icons: extractIcons(readJson(path.resolve(root, 'packages/icons/icon-aliases.json'))),
         tokens: extractTokens(
             fs.readFileSync(path.resolve(stylesDir, 'tokens.css'), 'utf-8'),

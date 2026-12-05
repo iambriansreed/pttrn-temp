@@ -1,8 +1,9 @@
-import { COMPONENT_PHASES, componentsMeta, typesMeta, utilitiesMeta } from 'src/meta';
+import { componentsMeta, typesMeta, utilitiesMeta } from 'src/meta';
 import { routes } from 'src/routes';
 import { IconName, ICONS } from 'src/utils/icons';
 import { kebabCase } from 'src/utils/kebabCase';
 import { headingId, markdownText } from 'src/utils/markdownText';
+import { isReleased, phaseLabel } from 'src/utils/phases';
 import { loadTokens, tokenTier, tokenUrl } from 'src/utils/tokens';
 
 export type SearchKind = 'component' | 'hook' | 'icon' | 'page' | 'token' | 'type';
@@ -103,11 +104,11 @@ function pageEntries(): SearchEntry[] {
 }
 
 function componentEntries(): SearchEntry[] {
-    return componentsMeta.map((component) => ({
+    return componentsMeta.filter(isReleased).map((component) => ({
         id: '',
         kind: 'component',
         name: component.name,
-        detail: COMPONENT_PHASES[component.phase]?.title,
+        detail: phaseLabel(component.phase),
         text: plainText(component.description || ''),
         keywords: '',
         url: `/${component.slug}`,

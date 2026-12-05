@@ -28,6 +28,24 @@ const catalog: Catalog = {
             props: [],
         },
         {
+            name: 'ButtonDock',
+            slug: 'button-dock',
+            description: 'In development.',
+            phase: 'Dev',
+            import: '@ptrn/react/ButtonDock',
+            dependencies: [],
+            props: [],
+        },
+        {
+            name: 'InputField',
+            slug: 'input-field',
+            description: 'An input with its label.',
+            phase: 'UXReview',
+            import: '@ptrn/react/InputField',
+            dependencies: [],
+            props: [],
+        },
+        {
             name: 'Flex',
             slug: 'flex',
             description: 'Lays out its children.\n\nMore detail.',
@@ -49,7 +67,7 @@ describe('agent docs', () => {
             tools: await serverTools(catalog, loadGuide()),
             elements: [{ tag: 'pttrn-accordion', description: 'A vertical stack\nof collapsible panels.' }],
             site: 'https://example.test',
-            repository: 'https://github.com/pttrn/pttrn',
+            repository: 'https://github.com/iambriansreed/pttrn',
         };
     });
 
@@ -67,11 +85,14 @@ describe('agent docs', () => {
         }
     });
 
-    test('llms.txt links every component but the backlog to its page, with its import path', () => {
+    // The 0.1.0 phase rule: Backlog and Dev are not released, UX Review is offered as a preview.
+    test('llms.txt links every released component to its page, with its import path', () => {
         const text = renderLlmsTxt(input);
         assert.ok(text.includes('- [Button](https://example.test/button): `@ptrn/react/Button`. A clickable'));
         assert.ok(text.includes('- [Flex](https://example.test/flex): `@ptrn/react/Flex`. Lays out its children.\n'));
         assert.ok(!text.includes('Flag'));
+        assert.ok(!text.includes('ButtonDock'));
+        assert.match(text, /## Preview components\n\nPreview: [^\n]+\n\n- \[InputField\]/);
         for (const page of DOCS_PAGES) assert.ok(text.includes(`](https://example.test${page.path})`), page.path);
         assert.ok(text.includes('](https://example.test/DESIGN.md)'));
     });
