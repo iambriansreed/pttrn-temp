@@ -176,11 +176,11 @@
     /* #-theme/color/disabled/medium */
     --theme-color-disabled-medium: var(--usa-color-white-transparent-50);
     /* #-theme/color/disabled/dark */
-    --theme-color-disabled-dark: var(--usa-color-black-transparent-30);
+    --theme-color-disabled-dark: var(--usa-color-white-transparent-70);
     /* #-theme/color/disabled/darker */
-    --theme-color-disabled-darker: var(--usa-color-black-transparent-20);
+    --theme-color-disabled-darker: var(--usa-color-white-transparent-80);
     /* #-theme/color/disabled/darkest */
-    --theme-color-disabled-darkest: var(--usa-color-black-transparent-10);
+    --theme-color-disabled-darkest: var(--usa-color-white-transparent-90);
     /* #-theme/font-size/sans/3xs */
     --theme-font-size-sans-3xs: var(--usa-font-size-sans-2);
     /* #-theme/font-size/sans/2xs */

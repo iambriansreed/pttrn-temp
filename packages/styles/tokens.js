@@ -6195,8 +6195,8 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-70)",
         "modes": {
-            "project-theme": "var(--usa-color-white-transparent-30)",
-            "project-theme-dark": "var(--usa-color-black-transparent-30)"
+            "project-theme": "var(--usa-color-black-transparent-70)",
+            "project-theme-dark": "var(--usa-color-white-transparent-70)"
         }
     },
     "--theme-color-disabled-darker": {
@@ -6207,8 +6207,8 @@ export const tokens = {
         "type": "color",
         "value": "var(--usa-color-gray-90)",
         "modes": {
-            "project-theme": "var(--usa-color-white-transparent-20)",
-            "project-theme-dark": "var(--usa-color-black-transparent-20)"
+            "project-theme": "var(--usa-color-black-transparent-80)",
+            "project-theme-dark": "var(--usa-color-white-transparent-80)"
         }
     },
     "--theme-color-disabled-darkest": {
@@ -6219,8 +6219,8 @@ export const tokens = {
         "type": "color",
         "value": "var(--general-usa-color-none)",
         "modes": {
-            "project-theme": "var(--usa-color-white-transparent-10)",
-            "project-theme-dark": "var(--usa-color-black-transparent-10)"
+            "project-theme": "var(--usa-color-black-transparent-90)",
+            "project-theme-dark": "var(--usa-color-white-transparent-90)"
         }
     },
     "--theme-font-size-sans-3xs": {
