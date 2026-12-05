@@ -208,10 +208,17 @@ export function reactElementToString(element: React.ReactElement): string {
     return componentToString(subComponentName, element.props);
 }
 
+/**
+ * The props of a component's example as JSX source, for the docs' code playgrounds.
+ *
+ * @param typesMeta The types an array prop's items can be (by `arrayType`), so an item field typed `PttrnIcon` prints
+ *   as an icon element rather than its name.
+ */
 export function componentToString<Props extends Record<string, any> = Record<string, any>>(
     componentName: string,
     propState: Props,
     propsMeta?: TypePropertyDemo[],
+    typesMeta?: { name: string; properties: TypeProperty[] }[],
 ): string {
     const propsString = Object.entries(propState)
         .map(([key, value]) => {
@@ -227,8 +234,11 @@ export function componentToString<Props extends Record<string, any> = Record<str
                 const subComponentName = typeof value.type === 'string' ? value.type : value.type.name || 'Component';
                 formattedValue = `{${componentToString(subComponentName, value.props)}}`;
             } else if (Array.isArray(value)) {
-                return ` ${key}={[${value
-                    .map((item) => (isValidElement(item) ? convertReactToCodeString(item) : item))
+                const itemMeta = typesMeta?.find((type) => type.name === propMeta?.arrayType)?.properties;
+                formattedValue = `{[${value
+                    .map((item) =>
+                        isValidElement(item) ? convertReactToCodeString(item) : valueToCode(item, itemMeta),
+                    )
                     .join(', ')}]}`;
             } else if (typeof value === 'object') {
                 formattedValue = `{${JSON.stringify(value, null, 2)}}`;
@@ -245,6 +255,22 @@ export function componentToString<Props extends Record<string, any> = Record<str
         .join('\n');
 
     return `<${componentName}\n${propsString}\n/>`;
+}
+
+/**
+ * One array item as source. A plain object prints as an object literal (template literals of objects print as `[object
+ * Object]`, which no parser accepts), with a field typed `PttrnIcon` given as its icon element.
+ */
+function valueToCode(value: unknown, propertiesMeta?: TypeProperty[]): string {
+    if (typeof value === 'function') return '() => {}';
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return JSON.stringify(value) ?? 'undefined';
+    const fields = Object.entries(value)
+        .filter(([, fieldValue]) => fieldValue !== undefined)
+        .map(([field, fieldValue]) => {
+            const isIcon = propertiesMeta?.find((prop) => prop.name === field)?.type === 'PttrnIcon';
+            return `${field}: ${isIcon && typeof fieldValue === 'string' ? `<Svg${fieldValue} />` : valueToCode(fieldValue)}`;
+        });
+    return `{ ${fields.join(', ')} }`;
 }
 
 function isReactElement(value: any): boolean {

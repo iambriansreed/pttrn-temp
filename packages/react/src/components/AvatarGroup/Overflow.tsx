@@ -1,13 +1,8 @@
-import { useEffect } from 'react';
 import { Avatar, AvatarProps, SizeVariant } from '-/components/Avatar';
 import { ListItem } from '-/components/ListItem';
 import { Menu } from '-/components/Menu';
 import { Portal } from '-/components/Portal';
-import { useArrowNavigation } from '-/hooks/useArrowNavigation';
-import { useFloating } from '-/hooks/useFloating';
-import { useOutsideClick } from '-/hooks/useOutsideClick';
-import { getElementById } from '-/utils/dom';
-import { handleKeyDown } from '-/utils/handleKeyDown';
+import { useMenuButton } from '-/hooks/useMenuButton';
 import { scrollListItemsStyle } from '-/utils/scrollListItemsStyle';
 import { useIds } from '-/utils/useIds';
 
@@ -20,62 +15,27 @@ export type AvatarGroupOverflowProps = {
     items: AvatarProps[];
 };
 
+/**
+ * The "+3" at the end of a group: a menu button, styled as an avatar, listing the people who did not fit. It uses the
+ * MenuButton behavior through `useMenuButton`, since its trigger is an avatar rather than a Button.
+ */
 export function AvatarGroupOverflow({ items: itemsProp, overflow, size }: AvatarGroupOverflowProps) {
     const items = useIds(`avatar-overflow`, itemsProp);
-    const menuId = `avatar-overflow-menu-${items[0]?.id}`;
+    const label = `${overflow} more avatar${overflow > 1 ? 's' : ''}`;
 
-    const { activeElementId, setActiveElementId, arrowKeyCallbacks } = useArrowNavigation({
-        ids: items.map((i) => i.id),
+    const { open, setReference, triggerProps, menuProps, itemProps } = useMenuButton({
+        items,
+        menuId: `avatar-overflow-menu-${items[0]?.id}`,
     });
-
-    const closeMenu = () => setActiveElementId(null);
-    const open = Boolean(activeElementId);
-
-    const { elements, floatingStyles } = useFloating({
-        hide: !open,
-        offsetOptions: 4,
-        refWidth: false,
-    });
-
-    // A click outside, or tabbing away, closes the menu.
-    useOutsideClick({
-        elements: [elements.floating, elements.reference],
-        callback: () => closeMenu(),
-        disabled: !open,
-        handleTabs: true,
-    });
-
-    // Focus follows the active item while the menu is open. The menu mounts through a portal one render after it
-    // opens, so the first attempt may find nothing and a retry on the next tick lands it.
-    useEffect(() => {
-        if (!activeElementId) return undefined;
-        const focusActive = () => getElementById(activeElementId)?.focus();
-        focusActive();
-        const retry = setTimeout(focusActive, 0);
-        return () => clearTimeout(retry);
-    }, [activeElementId]);
-
-    const closeAndRefocus = () => {
-        closeMenu();
-        elements.reference?.focus();
-    };
 
     return (
         <>
             <button
-                aria-controls={open ? menuId : undefined}
-                aria-expanded={open}
-                aria-haspopup="menu"
+                {...triggerProps}
                 data-pttrn="avatar"
                 data-pttrn-owner="avatar-overflow"
                 data-size={size}
-                onClick={() => (open ? closeMenu() : setActiveElementId(items[0]?.id))}
-                onKeyDown={handleKeyDown({
-                    ArrowDown: () => {
-                        if (!open) setActiveElementId(items[0]?.id);
-                    },
-                })}
-                ref={elements.setReference}
+                ref={setReference}
                 type="button"
             >
                 <span data-overflow-count>+{overflow}</span>
@@ -84,19 +44,10 @@ export function AvatarGroupOverflow({ items: itemsProp, overflow, size }: Avatar
             {open && (
                 <Portal>
                     <Menu
-                        id={menuId}
-                        innerRef={elements.setFloating}
-                        label={`${overflow} more avatar${overflow > 1 ? 's' : ''}`}
-                        onKeyDown={handleKeyDown(
-                            {
-                                ...arrowKeyCallbacks,
-                                Escape: closeAndRefocus,
-                            },
-                            { preventDefault: true, stopPropagation: true },
-                        )}
-                        role="menu"
+                        {...menuProps}
+                        label={label}
                         style={{
-                            ...floatingStyles,
+                            ...menuProps.style,
                             ...scrollListItemsStyle(5, items.length),
                             '--list-item-height': `var(--usa-spacing-6)`,
                             paddingRight: 'var(--usa-spacing-2)',
@@ -105,14 +56,11 @@ export function AvatarGroupOverflow({ items: itemsProp, overflow, size }: Avatar
                     >
                         {items.map((item, index) => (
                             <ListItem
-                                active={activeElementId === item.id}
+                                {...itemProps(item)}
                                 aria-label={item.name}
-                                id={item.id}
                                 key={index}
                                 label={item.name}
                                 leading={<Avatar {...item} hideTooltip size="small" />}
-                                role="menuitem"
-                                tabIndex={activeElementId === item.id ? 0 : -1}
                             />
                         ))}
                     </Menu>

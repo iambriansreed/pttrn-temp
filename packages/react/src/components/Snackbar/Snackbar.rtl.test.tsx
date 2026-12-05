@@ -68,6 +68,18 @@ describeBehaviors(spec, {
 
         await waitFor(() => expect(screen.getByRole('alert')).toContainElement(document.activeElement as HTMLElement));
     },
+    'focus-stays': async () => {
+        render(<button type="button">Save</button>);
+        const save = screen.getByRole('button', { name: 'Save' });
+        save.focus();
+
+        render(<Snackbar disableFocusTrap onClose={() => {}} open text="Saved" />);
+
+        expect(screen.getByRole('alert')).toHaveTextContent('Saved');
+        // Give a trap the tick it would take to move focus, then check it never did.
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        expect(save).toHaveFocus();
+    },
     managed: async () => {
         render(<SnackbarManager />);
 

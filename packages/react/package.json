@@ -20,7 +20,7 @@
     ],
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/pttrn/pttrn",
+        "url": "git+https://github.com/iambriansreed/pttrn",
         "directory": "packages/react"
     },
     "engines": {
@@ -401,6 +401,14 @@
         "./Menu/*": {
             "types": "./dist/components/Menu/*.d.ts",
             "default": "./dist/components/Menu/*.js"
+        },
+        "./MenuButton": {
+            "types": "./dist/components/MenuButton/index.d.ts",
+            "default": "./dist/components/MenuButton/index.js"
+        },
+        "./MenuButton/*": {
+            "types": "./dist/components/MenuButton/*.d.ts",
+            "default": "./dist/components/MenuButton/*.js"
         },
         "./Modal": {
             "types": "./dist/components/Modal/index.d.ts",

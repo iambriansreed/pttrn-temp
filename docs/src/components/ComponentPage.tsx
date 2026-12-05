@@ -21,11 +21,12 @@ import { HtmlPlayground } from 'src/components/HtmlPlayground';
 import { Page } from 'src/components/Page';
 import { SpecSection } from 'src/components/SpecSection';
 import { TagComponent } from 'src/components/TagComponent';
-import { components, MetaComponentName } from 'src/meta';
+import { components, MetaComponentName, typesMeta } from 'src/meta';
 import { DemoComponent } from 'src/types';
 import { GitHubIcon } from 'src/utils/githubIcon';
 import { useGlobalState } from 'src/utils/globalState';
 import { kebabCase } from 'src/utils/kebabCase';
+import { phaseLabel } from 'src/utils/phases';
 import { useComponentDemo } from 'src/utils/useComponentDemo';
 import { useFramework } from 'src/utils/useFramework';
 import { webComponents } from 'src/wc';
@@ -51,7 +52,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                 <Flex align="center" gap="8">
                     <Button
                         as="a"
-                        href={`https://github.com/pttrn/pttrn/blob/main/packages/react/src/components/${component.name}/${component.name}.tsx`}
+                        href={`https://github.com/iambriansreed/pttrn/blob/main/packages/react/src/components/${component.name}/${component.name}.tsx`}
                         iconOnly
                         label="View Source on GitHub"
                         rel="noopener noreferrer"
@@ -72,7 +73,9 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                             {(props) => <Tag {...props} color="base" label="Block" variant="pill" />}
                         </Popover>
                     )}
-                    {component.phase && <TagComponent component={{ phase: component.phase, name: component.phase }} />}
+                    {component.phase && (
+                        <TagComponent component={{ phase: component.phase, name: phaseLabel(component.phase) }} />
+                    )}
                 </Flex>
             </Flex>
             <FrameworkTabs
@@ -128,7 +131,12 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                                 <h3 id={kebabCase(`Design-pattern-${preset.label}`)}>{preset.label}</h3>
                                 {typeof preset.designPattern === 'string' && <p>{preset.designPattern}</p>}
                                 <CodePlayground
-                                    defaultCode={componentToString(component.name, preset.propState, component.props)}
+                                    defaultCode={componentToString(
+                                        component.name,
+                                        preset.propState,
+                                        component.props,
+                                        typesMeta,
+                                    )}
                                 />
                             </div>
                         ))}

@@ -172,7 +172,11 @@ function ListItem<As extends ElementType = ElementType>({
     return (
         <As
             {...props}
+            // aria-disabled and aria-readonly are read above to style and disable the item, and passed on as given so
+            // assistive technology hears them too (a disabled menuitem or option says so).
+            aria-disabled={ariaDisabled || undefined}
             aria-label={ariaLabel || undefined}
+            aria-readonly={ariaReadonly || undefined}
             aria-selected={ariaSelected}
             data-action={actionable || undefined}
             data-active={active || undefined}

@@ -6,7 +6,8 @@ export type PageHeaderProps = {
     /**
      * The actions slot content.
      *
-     * Appears in the top right of the header next to the title.
+     * Appears in the top right of the header next to the title, and wraps under it when the screen is too narrow for
+     * both.
      */
     actions?: React.ReactNode;
     /**
@@ -57,7 +58,8 @@ export type PageHeaderProps = {
  */
 export function PageHeader({ actions, breadcrumb, avatar, subHeader, title }: PageHeaderProps) {
     return (
-        <span data-pttrn="page-header">
+        // A div, not a span: it holds block content (the breadcrumb, the heading and the action rows).
+        <div data-pttrn="page-header">
             {breadcrumb && (
                 <div data-breadcrumb>
                     <Breadcrumb {...breadcrumb} />
@@ -71,6 +73,6 @@ export function PageHeader({ actions, breadcrumb, avatar, subHeader, title }: Pa
                 {actions && <div data-page-actions>{actions}</div>}
             </div>
             {subHeader && <div data-subheader>{subHeader}</div>}
-        </span>
+        </div>
     );
 }

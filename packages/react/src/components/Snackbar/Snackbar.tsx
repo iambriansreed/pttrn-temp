@@ -56,8 +56,11 @@ export type SnackbarProps = CommonProps<'id'> & {
     /** A ref to the snackbar element. */
     innerRef?: SetRef<HTMLDivElement>;
     /**
-     * If focus trapping should be disabled. Generally this should not be disabled as snackbars should always trap
-     * focus.
+     * Leaves focus where it is instead of moving it into the snackbar and holding it there.
+     *
+     * Set it for a brief confirmation that needs no action, like "Saved" or "Invitation sent": the text is still
+     * announced, because the snackbar is an alert, and the user keeps working. Keep the trap (the default) when the
+     * snackbar asks for a decision or carries an action the user should not miss.
      *
      * @default false
      */
@@ -65,8 +68,11 @@ export type SnackbarProps = CommonProps<'id'> & {
 };
 
 /**
- * Snackbars provide brief feedback about user actions. Because they use a focus trap, they interrupt the user's
- * workflow and should be used sparingly.
+ * Snackbars provide brief feedback about user actions.
+ *
+ * By default focus moves into the snackbar and stays there until it is dismissed, which interrupts the user's workflow,
+ * so keep that for messages that need acknowledgement. For a brief confirmation, like "Saved", set `disableFocusTrap`:
+ * focus stays where it was and the message is still announced.
  *
  * #### Inline
  *
@@ -76,9 +82,9 @@ export type SnackbarProps = CommonProps<'id'> & {
  *
  * #### Managed
  *
- * Use the SnackbarManager together with `sendSnackbar` and `clearSnackbar` to control snackbars globally. This lets any
- * part of the app trigger snackbars without prop drilling and helps avoid duplicates. and prevents duplicate snackbars
- * from being shown.
+ * Render `<SnackbarManager />` (from `@ptrn/react/Snackbar/Manager`) once near the root of the app, then call
+ * `sendSnackbar` and `clearSnackbar` from anywhere. This lets any part of the app show a snackbar without prop
+ * drilling, and a new message replaces the one showing, so two never stack.
  *
  * @example
  *     import { Snackbar } from '@ptrn/react/Snackbar';
@@ -96,7 +102,7 @@ export type SnackbarProps = CommonProps<'id'> & {
  *                 // -- managed snackbar
  *                 <Button
  *                     label="Show managed snackbar"
- *                     onClick={() => sendSnackbar({ text: 'I am a managed snackbar!' })}
+ *                     onClick={() => sendSnackbar({ text: 'Saved', disableFocusTrap: true, timeout: 5000 })}
  *                 />
  *             </>
  *         );

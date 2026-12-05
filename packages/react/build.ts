@@ -64,6 +64,8 @@ async function main() {
     const rewritten = await addJsExtensions(distPath);
     console.log(`Added explicit .js extensions in ${rewritten} files`);
 
+    failOnStrayImports(distPath);
+
     // copy dist to dist
 
     const endTime = Date.now();
@@ -162,14 +164,48 @@ function aliasToRelative(fileContent: string, filePath: string) {
         const [fullMatch, lead, aliasPathMatched, actualImportedFile, semicolon] = match;
 
         const relativePath = tsConfigPathsToRelative[aliasPathMatched] || '';
-        const relativeFilePath =
-            path.relative(path.dirname(filePath), path.resolve(relativePath, actualImportedFile)) || '.';
+        const relative = path.relative(path.dirname(filePath), path.resolve(relativePath, actualImportedFile)) || '.';
+        // path.relative gives a sibling as `useFloating`, which a resolver reads as a package name: keep the `./`.
+        const relativeFilePath = relative.startsWith('.') ? relative : `./${relative}`;
         const newImport = `${lead}'${relativeFilePath}'${semicolon}`;
 
         fileContent = fileContent.replace(fullMatch, newImport);
     }
 
     return fileContent;
+}
+
+/**
+ * Fails the build when an emitted module imports something that is neither a relative path nor a package the library
+ * depends on. That is a broken alias rewrite (a sibling written as `useFloating` instead of `./useFloating.js`), and it
+ * would otherwise only fail later, in a consumer's bundler.
+ */
+function failOnStrayImports(dir: string) {
+    // The package's own name shows up in the JSDoc examples the modules keep (`import { Button } from '@ptrn/react/Button'`).
+    const packages = [
+        packageData.name,
+        ...Object.keys(packageData.dependencies ?? {}),
+        ...Object.keys(packageData.peerDependencies ?? {}),
+    ];
+    const allowed = (specifier: string) =>
+        specifier.startsWith('.') ||
+        specifier.startsWith('node:') ||
+        packages.some((name) => specifier === name || specifier.startsWith(`${name}/`));
+    const specifiers = /(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"]+)['"]/g;
+
+    const strays: string[] = [];
+    const walk = (folder: string) => {
+        for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
+            const file = path.join(folder, entry.name);
+            if (entry.isDirectory()) walk(file);
+            else if (entry.name.endsWith('.js'))
+                for (const [, specifier] of fs.readFileSync(file, 'utf8').matchAll(specifiers))
+                    if (!allowed(specifier)) strays.push(`${path.relative(dir, file)}: '${specifier}'`);
+        }
+    };
+    walk(dir);
+
+    if (strays.length) throw new Error(`Emitted modules import what nothing provides:\n${strays.join('\n')}`);
 }
 
 function cssImportsInjected(fileContent: string) {

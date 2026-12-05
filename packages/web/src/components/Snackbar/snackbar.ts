@@ -12,9 +12,11 @@ export type SnackbarCloseDetail = { reason: 'dismiss' | 'timeout' };
  *
  * With `open` the element shows its text at the bottom of the screen, in the top layer (the Popover API), as an alert
  * that is announced when it appears. Focus moves into it and Tab stays inside while it is open, as in React (a click
- * outside lets focus go). The dismiss button and the `timeout` fire a cancelable `pttrn-close`, then close it unless
- * the event is cancelled. A snackbar with no dismiss button and no timeout cannot be dismissed, so give it one of the
- * two. `sendSnackbar()` and `pttrn-snackbar-manager` show one from anywhere on the page.
+ * outside lets focus go). For a brief confirmation that needs no action, like "Saved", set `disable-focus-trap`: focus
+ * stays where it was and the text is still announced. The dismiss button and the `timeout` fire a cancelable
+ * `pttrn-close`, then close it unless the event is cancelled. A snackbar with no dismiss button and no timeout cannot
+ * be dismissed, so give it one of the two. `sendSnackbar()` and `pttrn-snackbar-manager` show one from anywhere on the
+ * page.
  *
  * React to Web Component mapping:
  *

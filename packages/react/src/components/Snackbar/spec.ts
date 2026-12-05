@@ -19,13 +19,16 @@ export const spec: ComponentSpec = {
         },
     ],
     keyboard: [
-        { keys: ['Tab', 'Shift+Tab'], description: 'Stay within the snackbar while it is open.' },
+        {
+            keys: ['Tab', 'Shift+Tab'],
+            description: 'Stay within the snackbar while it is open, unless disableFocusTrap is set.',
+        },
         { keys: ['Enter', 'Space'], description: 'On the dismiss button, dismiss the snackbar.' },
     ],
     accessibility: {
         roles: 'The content is role alert, so the text is announced when it appears. The icon is aria-hidden.',
         labels: 'The text is the message. The dismiss button has a visible label.',
-        focus: 'Focus moves into the snackbar when it opens and is held there; a snackbar with no dismiss button and no timeout cannot be dismissed, so give it one of the two.',
+        focus: 'Focus moves into the snackbar when it opens and is held there, unless disableFocusTrap is set, which leaves focus where it was (for a brief confirmation that needs no action). A snackbar with no dismiss button and no timeout cannot be dismissed, so give it one of the two.',
         targetSize: 44,
     },
     behaviors: [
@@ -36,6 +39,10 @@ export const spec: ComponentSpec = {
         { id: 'auto-dismiss', description: 'With a timeout, onClose is called after that many milliseconds.' },
         { id: 'icon-decorative', description: 'The icon renders aria-hidden.' },
         { id: 'focus-moves-in', description: 'Focus moves into the snackbar when it opens.' },
+        {
+            id: 'focus-stays',
+            description: 'With disableFocusTrap, focus stays where it was and the text is still announced as an alert.',
+        },
         {
             id: 'managed',
             description:
