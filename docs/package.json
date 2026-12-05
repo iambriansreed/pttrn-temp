@@ -6,7 +6,7 @@
     "type": "module",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/pttrn/pttrn",
+        "url": "git+https://github.com/iambriansreed/pttrn",
         "directory": "docs"
     },
     "engines": {

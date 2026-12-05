@@ -4,7 +4,7 @@ A Figma plugin that exports the file's variables and styles (paint, effect, text
 
 ## Install it in Figma
 
-From Figma: **Plugins → Development → "Import Plugin from Manifest…"** and select `manifest.json` from the [`figma-plugin`](https://github.com/pttrn/pttrn/tree/main/figma-plugin) folder.
+From Figma: **Plugins → Development → "Import Plugin from Manifest…"** and select `manifest.json` from the [`figma-plugin`](https://github.com/iambriansreed/pttrn/tree/main/figma-plugin) folder.
 
 ## Run it
 

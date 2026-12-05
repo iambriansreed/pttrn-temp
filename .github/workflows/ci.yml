@@ -231,7 +231,8 @@ jobs:
                   node-version-file: .nvmrc
                   cache: npm
             - run: npm ci
-            - run: npm run build
-            - run: npm run build --workspace @ptrn/mcp
+            # The same build the release script runs before it publishes, so a package the release would ship
+            # unbuilt fails here first.
+            - run: npm run build:packages
             - name: Check what every publishable package would ship
               run: npm run check:pack

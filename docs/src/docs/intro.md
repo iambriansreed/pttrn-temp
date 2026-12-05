@@ -2,9 +2,9 @@
 
 This website is built entirely with the components, icons, styles, and utilities from the Pattern Design System. We proudly "eat our own dogfood"—see what that means [here](https://en.wikipedia.org/wiki/Eating_your_own_dog_food)! 🐶 The site is continuously updated as new features, components, and designs are added to Pattern.
 
-You can find the source for every package in this monorepo at [https://github.com/pttrn/pttrn](https://github.com/pttrn/pttrn).
+You can find the source for every package in this monorepo at [https://github.com/iambriansreed/pttrn](https://github.com/iambriansreed/pttrn).
 
-Interested in contributing to the Pattern Design System or have feedback about this website or any of our packages? Open an issue on the [GitHub issue tracker](https://github.com/pttrn/pttrn/issues).
+Interested in contributing to the Pattern Design System or have feedback about this website or any of our packages? Open an issue on the [GitHub issue tracker](https://github.com/iambriansreed/pttrn/issues).
 
 ## @ptrn/react
 

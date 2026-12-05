@@ -1,13 +1,20 @@
 /**
  * Dry-runs `npm pack` for every publishable package and checks what would ship: the license files, the README, no
- * sources or build configuration, and no demo code. Run with `npm run check:pack` after `npm run build`.
+ * sources or build configuration, and no demo code. Run with `npm run check:pack` after `npm run build:packages`.
  */
 import { execSync } from 'node:child_process';
 
 const packages = ['@ptrn/styles', '@ptrn/icons', '@ptrn/react', '@ptrn/web', '@ptrn/mcp'];
 const required = ['LICENSE', 'NOTICE.md', 'README.md'];
-/** Files one package ships on top of those: @ptrn/react carries DESIGN.md, rendered in its prepack, for coding agents. */
-const requiredIn = { '@ptrn/react': ['DESIGN.md'] };
+/**
+ * Files one package ships on top of those: @ptrn/react carries DESIGN.md, rendered in its prepack, for coding agents.
+ * @ptrn/mcp's bin, entry and catalog are build output that git ignores, so a release that skipped its build would
+ * publish the package without them.
+ */
+const requiredIn = {
+    '@ptrn/react': ['DESIGN.md'],
+    '@ptrn/mcp': ['dist/stdio.js', 'dist/core/index.js', 'data/catalog.json'],
+};
 const forbidden = [
     /^src\//,
     /^\.tmp\//,

@@ -20,12 +20,13 @@ npm run dev     # docs site at http://localhost:8055, after generating the compo
 | Script                   | What it does                                                                                               |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------- |
 | `npm run build`          | Builds the publishable packages in dependency order.                                                       |
+| `npm run build:packages` | `build` plus `@ptrn/mcp`: everything the release publishes. Run it before `check:pack`.                    |
 | `npm run build:docs`     | Builds the docs site into `docs/dist`.                                                                     |
 | `npm run build:plugin`   | Builds the Figma plugin.                                                                                   |
 | `npm run lint`           | ESLint, Stylelint and TypeScript in every workspace that has them.                                         |
 | `npm test`               | Every workspace's tests. Build first; several suites run on `dist`.                                        |
 | `npm run pretty`         | Prettier over the repo.                                                                                    |
-| `npm run check:pack`     | Dry-runs `npm pack` for every package and checks what would ship.                                          |
+| `npm run check:pack`     | Dry-runs `npm pack` for every package and checks what would ship, after `build:packages`.                  |
 | `npm run smoke:consumer` | Installs the packed tarballs into a throwaway project and renders a component (pass `-- 19` for React 19). |
 | `npx changeset`          | Records a release note for a package you changed (see Releases).                                           |
 

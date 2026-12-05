@@ -24,7 +24,8 @@
         "pretty": "prettier --write .",
         "prepare": "husky",
         "changeset": "changeset",
-        "release": "npm run build && changeset publish",
+        "build:packages": "npm run build && npm run build --workspace @ptrn/mcp",
+        "release": "npm run build:packages && changeset publish",
         "check:pack": "node scripts/check-pack.mjs",
         "smoke:consumer": "node scripts/consumer-smoke.mjs"
     },

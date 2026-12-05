@@ -102,11 +102,13 @@ CI runs its checks on every component past Backlog, whatever its phase, so most 
 
 Where each phase shows today:
 
-- The components overview lists Stable, UX Review and Dev components, each with its phase, and lists utilities separately. Backlog components have a page and a navigation entry but are left out of the overview and out of the docs test suites.
+- Stable, UX Review and Utility components are released. The site shows UX Review as **Preview**: usable, but the API may still change before it is Stable.
+- Backlog and Dev components are not released. Each keeps a page that is reachable by its URL, so a component can be built and reviewed there, but nothing on the site lists or links to it: not the navigation, the components overview, search or another component's page. They still ship in `@ptrn/react`. The rule lives in `docs/src/utils/phases.ts` and `UNRELEASED_PHASES` in `packages/mcp/src/core/types.ts`.
+- The docs test suites cover every component past Backlog, Dev components included.
 - The `*Field` components are generated from their control and start in UX Review.
-- The MCP server serves every component regardless of phase.
+- The MCP server, `llms.txt` and `DESIGN.md` offer released components only, with UX Review presented as a preview.
 
-> **Decision to make.** For the first public release it was decided to ship Stable and Utility, mark UX Review as "preview" in the docs and the MCP, and hide Backlog and Dev. That rule is not applied yet. The UX Review phase also describes a UX team that pttrn does not have: today the maintainer does the design and accessibility review, and who else signs it off is open.
+> **Decision to make.** The UX Review phase describes a UX team that pttrn does not have: today the maintainer does the design and accessibility review, and who else signs it off is open.
 
 ## Deprecation policy
 
@@ -152,11 +154,9 @@ What is left of the backlog that takes pttrn to its first public release and bey
 
 ### Before the first public release
 
-- Decide the permanent home of the repository, then repoint every link, `repository` field and the Pages domain in one change. Links say `github.com/pttrn/pttrn` until then (maintainer).
-- npm: confirm the `ptrn` organization, two-factor authentication and trusted publishing (or an `NPM_TOKEN`), then set `PTTRN_PUBLISH` (maintainer).
-- Confirm who owns the Google Analytics tag in `docs/index.html`, or remove it (maintainer).
-- Apply the phase rule for 0.1.0: hide Backlog and Dev, mark UX Review as preview in the docs and the MCP.
-- Merge the Version Packages pull request at 0.1.0, make the repository public and publish.
+- npm: confirm two-factor authentication on the `ptrn` organization and add an `NPM_TOKEN` for the first publish, then set `PTTRN_PUBLISH` (maintainer).
+- Merge the Version Packages pull request at 0.1.0, which publishes every package (maintainer).
+- After the first publish, move each package to npm trusted publishing and delete the token (maintainer).
 
 ### Next
 
