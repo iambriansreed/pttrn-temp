@@ -11,6 +11,7 @@ import { components, gotoUrl } from './utils';
  *   column, as USWDS prose does: padding on the list and markers outside the text. A list with no padding pushes its
  *   bullets out past the column; an inside marker leaves wrapped lines flush with the number.
  * - Every id on the page is unique, so anchors, aria references and the contents nav point at one element.
+ * - Every link that leaves the site opens in a new window (target _blank, rel noopener).
  */
 const PAGES = [
     '/',
@@ -22,7 +23,6 @@ const PAGES = [
     '/figma-plugin',
     '/ai-readiness',
     '/contributing',
-    '/guidelines',
     '/governance',
     '/changelog',
     '/hooks',
@@ -72,6 +72,31 @@ for (const path of PAGES) {
             return [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
         });
 
+        const sameWindowExternalLinks = await page.evaluate(() =>
+            [...document.querySelectorAll<HTMLAnchorElement>('a[href]')]
+                .filter((link) => /^https?:$/.test(link.protocol) && link.origin !== window.location.origin)
+                .filter((link) => link.target !== '_blank' || !link.relList.contains('noopener'))
+                .map((link) => link.href),
+        );
+
+        expect.soft(sameWindowExternalLinks, 'links that leave the site open in a new window').toEqual([]);
+
         expect(duplicateIds, 'every id is unique').toEqual([]);
     });
 }
+
+test('the footer links the project pages that left the side nav', async ({ page }) => {
+    await gotoUrl(page, '/get-started');
+    const footer = page.locator('footer[data-footer]');
+    for (const name of ['Contributing', 'Governance', 'Changelog']) {
+        await expect(footer.getByRole('link', { name, exact: true })).toBeVisible();
+    }
+    await expect(page.locator('[data-navigation]').getByRole('menuitem', { name: 'Contributing' })).toHaveCount(0);
+});
+
+// The developer guidelines moved into the contributing page; old links to /guidelines still land on them.
+test('/guidelines lands on the code guidelines', async ({ page }) => {
+    await gotoUrl(page, '/guidelines');
+    await expect(page).toHaveURL(/\/contributing#code-guidelines$/);
+    await expect(page.getByRole('heading', { name: 'Code guidelines' })).toBeVisible();
+});

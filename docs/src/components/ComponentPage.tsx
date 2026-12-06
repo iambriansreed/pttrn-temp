@@ -1,12 +1,9 @@
 import { Button } from '@ptrn/react/Button/Button';
 import { Flex } from '@ptrn/react/Flex/Flex';
-import { Popover } from '@ptrn/react/Popover/Popover';
 import { SwitchOption } from '@ptrn/react/SwitchOption';
-import { Tag } from '@ptrn/react/Tag/Tag';
 import { ComponentPageSection, componentToString } from '@ptrn/react/utils/demo';
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
-import { BlockExampleSection } from './BlockExampleSection';
 import { ComponentPageExample } from 'components/ComponentPageExample';
 import { ComponentProvider } from 'components/ComponentProvider';
 import { ComponentVariants } from 'components/ComponentVariants';
@@ -63,16 +60,6 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     >
                         <GitHubIcon height={24} width={24} />
                     </Button>
-                    {!!component.blockConfigs && (
-                        <Popover
-                            content="Blocks are reusable, higher-order design patterns built from multiple components that form
-                            common product layouts and workflows. Blocks provide a structured starting point for
-                            creating experiences across our product ecosystem."
-                            header="Blocks"
-                        >
-                            {(props) => <Tag {...props} color="base" label="Block" variant="pill" />}
-                        </Popover>
-                    )}
                     {component.phase && (
                         <TagComponent component={{ phase: component.phase, name: phaseLabel(component.phase) }} />
                     )}
@@ -101,26 +88,8 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                             <CodePlayground defaultCode={component.usage.code} />
                         </>
                     )}
-                    {!isWebComponent && !!component.blockConfigs?.length && (
-                        <>
-                            <p>
-                                These examples show common design patterns implemented two ways: directly with this
-                                component and with a more flexible pattern. Both are intended to look identical, to
-                                demonstrate how different approaches can produce the same UI. The patterns are a
-                                starting point and can be adapted as needed.
-                            </p>
-                            {component.blockConfigs.map((p, index) => (
-                                <BlockExampleSection
-                                    //
-                                    index={index}
-                                    key={p.name}
-                                    {...p}
-                                />
-                            ))}
-                        </>
-                    )}
                     {(isWebComponent ? [] : component.presets)
-                        ?.filter((p) => !p.block && p.designPattern && !p.hidePlayground)
+                        ?.filter((p) => p.designPattern && !p.hidePlayground)
                         .map((preset, index) => (
                             <div
                                 key={index}
@@ -240,7 +209,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     <h3>Stylesheet</h3>
                     {component.css ? (
                         <p>
-                            This is the CSS for the component. The css variables used within are available in the{' '}
+                            This is the stylesheet for the component. The custom properties it uses are available in the{' '}
                             <Link to={{ pathname: '/styles' }}>styles package</Link>.
                         </p>
                     ) : (
@@ -248,8 +217,7 @@ export function ComponentPage({ componentName }: { componentName: MetaComponentN
                     )}
                     {!!component.dependencies.length && (
                         <p>
-                            This component may inherit styles from one of it&apos;s{' '}
-                            <a href="#dependencies">dependencies</a>.
+                            This component may inherit styles from one of its <a href="#dependencies">dependencies</a>.
                         </p>
                     )}
                     {component.css && (

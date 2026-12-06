@@ -443,14 +443,6 @@
             "types": "./dist/components/PageControl/*.d.ts",
             "default": "./dist/components/PageControl/*.js"
         },
-        "./PageHeader": {
-            "types": "./dist/components/PageHeader/index.d.ts",
-            "default": "./dist/components/PageHeader/index.js"
-        },
-        "./PageHeader/*": {
-            "types": "./dist/components/PageHeader/*.d.ts",
-            "default": "./dist/components/PageHeader/*.js"
-        },
         "./Pagination": {
             "types": "./dist/components/Pagination/index.d.ts",
             "default": "./dist/components/Pagination/index.js"

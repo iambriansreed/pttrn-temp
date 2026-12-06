@@ -2,6 +2,7 @@ import { SnackbarManager } from '@ptrn/react/Snackbar/Manager';
 import { UIProvider } from '@ptrn/react/UIProvider';
 import { Outlet } from 'react-router';
 import { ErrorBoundary } from 'components/ErrorBoundary';
+import { Footer } from 'components/Footer';
 import { Nav } from 'components/Nav';
 import { NavContents } from 'components/NavContents';
 import { GlobalStateProvider } from 'src/components/GlobalStateProvider';
@@ -17,6 +18,7 @@ export function Root() {
                     <ErrorBoundary>
                         <Outlet />
                     </ErrorBoundary>
+                    <Footer />
                     <NavContents />
                 </main>
                 <SnackbarManager defaultTimeout={5000} />

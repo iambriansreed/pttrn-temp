@@ -24,7 +24,8 @@
     }
 }
 
-// Headings outside prose (page titles, component page sections) use the same USWDS prose scale as prose.css.
+// Headings outside prose (page titles, component page sections) use the same U.S. Web Design System prose scale as
+// prose.css.
 h1,
 h2,
 h3,
@@ -80,7 +81,7 @@ p {
 #root {
     display: contents;
 
-    /* This is used to help make F.O.U.C. less noticeable */
+    /* This makes the flash of unstyled content less noticeable */
     & > * {
         transition: opacity 0.5s ease-in-out;
         opacity: 0;
@@ -925,7 +926,7 @@ body[data-pttrn-code-demo] {
     }
 }
 
-// The Web Component API: one block per element, its tables spaced apart.
+// The Web Component reference: one block per element, its tables spaced apart.
 [data-wc-api] {
     display: flex;
     flex-direction: column;
@@ -953,5 +954,49 @@ body[data-pttrn-code-demo] {
 
     > [data-prose] {
         margin-bottom: var(--usa-spacing-2);
+    }
+}
+
+// The site footer (Footer.tsx), lined up with the page column above it.
+[data-footer] {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: var(--usa-spacing-4) calc(var(--usa-spacing-10) + var(--usa-spacing-2)) var(--usa-spacing-6);
+    border-top: 1px solid var(--theme-color-base-lighter);
+    color: var(--theme-color-base-dark);
+    font: 400 var(--usa-font-size-sans-3) / 1.5 var(--usa-font-family-body);
+
+    [data-footer-columns] {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--usa-spacing-4) var(--usa-spacing-8);
+    }
+
+    [data-footer-title] {
+        margin: 0 0 var(--usa-spacing-1);
+        font-weight: 700;
+        color: var(--theme-body-text-color);
+    }
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: var(--usa-spacing-1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    [data-footer-legal] {
+        max-width: 72ch;
+        margin: var(--usa-spacing-4) 0 0;
+    }
+
+    @media (width < 1024px) {
+        padding: var(--usa-spacing-3) var(--usa-spacing-4) var(--usa-spacing-5);
+    }
+
+    @media (width < 640px) {
+        padding: var(--usa-spacing-3) var(--usa-spacing-2) var(--usa-spacing-4);
     }
 }

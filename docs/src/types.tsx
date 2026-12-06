@@ -14,7 +14,10 @@ export type RouteLink = Omit<RouteObject, 'children'> & {
     active?: boolean;
     noIndex?: boolean;
     hideSideNav?: boolean;
-    hideTitle?: boolean;
+    /** The side nav's label, when it should be shorter than the page title: "Overview" under its section. */
+    navTitle?: string;
+    /** Linked from the site footer instead of the side nav. Unlike `hide`, the page stays in the search. */
+    footerOnly?: boolean;
     /** The markdown a page renders, so the site search can index it by its headings. */
     markdown?: string;
 };
@@ -31,8 +34,8 @@ export type DemoComponent<P extends Record<string, unknown> = any> = Omit<Compon
          */
         name: string;
         /**
-         * The properties of the component, which define its API and behavior. This is an array of TypePropertyDemo
-         * objects that describe each property.
+         * The properties of the component, which define how it is used and how it behaves. This is an array of
+         * TypePropertyDemo objects that describe each property.
          */
         props: TypePropertyDemo[];
         /**
@@ -70,7 +73,7 @@ export type DemoComponent<P extends Record<string, unknown> = any> = Omit<Compon
         /**
          * Indicates whether the component should be shown in the example section.
          *
-         * Specifically used to utility
+         * Used for utility components.
          */
         showExample: boolean;
     };

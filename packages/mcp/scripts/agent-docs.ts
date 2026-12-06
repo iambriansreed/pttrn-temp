@@ -43,31 +43,31 @@ export const DOCS_PAGES: DocsPage[] = [
     {
         path: '/styles',
         title: 'Styles',
-        description: 'The USWDS themes, the style provider, and the stylesheets in @ptrn/styles.',
+        description: 'The U.S. Web Design System themes, the style provider, and the stylesheets in @ptrn/styles.',
     },
-    { path: '/typography', title: 'Typography', description: 'USWDS prose: headings, lists, tables and text.' },
+    {
+        path: '/typography',
+        title: 'Typography',
+        description: 'Prose styles from the U.S. Web Design System: headings, lists, tables and text.',
+    },
     { path: '/icons', title: 'Icons', description: 'Every icon in @ptrn/icons.' },
     {
         path: '/ai-readiness',
-        title: 'AI readiness',
-        description: 'The MCP server, llms.txt and DESIGN.md, and where pttrn stands on the Agent-Ready signals.',
+        title: 'Coding assistants',
+        description:
+            'The Model Context Protocol server, llms.txt and DESIGN.md, and where pttrn stands on the Agent-Ready signals.',
     },
     {
         path: '/figma-plugin',
         title: 'Figma plugin',
-        description: 'Exports the USWDS Design Kit variables as the DTCG token files @ptrn/styles builds from.',
+        description:
+            'Exports the U.S. Web Design System Design Kit variables as the design token files @ptrn/styles builds from.',
         optional: true,
     },
     {
         path: '/contributing',
         title: 'Contributing',
-        description: 'Working on pttrn itself: setup, scripts and pull requests.',
-        optional: true,
-    },
-    {
-        path: '/guidelines',
-        title: 'Developer guidelines',
-        description: 'How pttrn library code is written.',
+        description: 'Working on pttrn itself: setup, scripts, pull requests and how library code is written.',
         optional: true,
     },
 ];

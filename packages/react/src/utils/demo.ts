@@ -1,7 +1,7 @@
 import { CSSProperties, isValidElement, ReactElement, ReactNode } from 'react';
 
 import { AlertVariant, DataProps } from '-/types/common';
-import { BlockConfig, ComponentMeta, TypeProperty } from '-/types/meta';
+import { ComponentMeta, TypeProperty } from '-/types/meta';
 
 export type DemoAction = (message: string, variant?: AlertVariant) => void;
 
@@ -130,8 +130,6 @@ export type ComponentExample<
      * @default false
      */
     hideUsage?: boolean;
-    /** Block Configs */
-    blockConfigs?: BlockConfig[];
 };
 
 export type Syntax = (params: {
@@ -190,8 +188,6 @@ export type Preset<Props> = {
     hideDemoOption?: boolean;
     /** Hide the playground for this preset. */
     hidePlayground?: boolean;
-    /** Preset used for block examples. */
-    block?: boolean;
 };
 
 export type DemoPreset<P = Record<string, unknown>> = Preset<P> & {

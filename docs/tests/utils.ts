@@ -32,14 +32,12 @@ const components = [...componentsMeta.filter((component) => component.phase !== 
 );
 
 /**
- * The components whose page renders a live demo: they have a usage example, at least one prop to drive the demo with,
- * and are not Blocks, which render pattern examples instead. Utilities such as Portal, StylesProvider or Truncated
- * document themselves without a demo.
+ * The components whose page renders a live demo: they have a usage example and at least one prop to drive the demo
+ * with. Utilities such as Portal, StylesProvider or Truncated document themselves without a demo.
  */
 const componentsWithDemo = components.filter((component) => {
     const props = typesMeta.find((type) => type.name === `${component.name}Props`);
-    const isBlock = 'blockConfigs' in component && !!component.blockConfigs;
-    return !!component.usage && !!props?.properties?.length && !isBlock;
+    return !!component.usage && !!props?.properties?.length;
 });
 
 export { components, componentsWithDemo, gotoUrl };

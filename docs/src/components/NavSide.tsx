@@ -7,6 +7,15 @@ import { routes } from 'src/routes';
 import { RouteLink } from 'src/types';
 import { useGlobalState } from 'src/utils/globalState';
 
+/** Whether a route gets a link in the side nav: hidden and footer-only pages do not. */
+const inSideNav = (route: RouteLink) => !route.hide && !route.footerOnly;
+
+/** The side nav's sections, each with the pages it links to; a section with none is left out. */
+const sections = routes
+    .filter((route) => !route.hide)
+    .map((route) => ({ title: route.title, links: (route.children || [route]).filter(inSideNav) }))
+    .filter((section) => section.links.length > 0);
+
 export const NavSide = () => {
     const location = useLocation();
     const { resetGlobalState } = useGlobalState();
@@ -14,32 +23,24 @@ export const NavSide = () => {
     return (
         <nav data-navigation>
             <div role="menu">
-                {routes
-                    .filter((r) => !r.hide)
-                    .map((route, index) => (
-                        <Fragment key={route.title}>
-                            {route.children && route.children.length > 0 && (
-                                <>
-                                    {index > 0 && <Divider />}
-                                    {!route.hideTitle && <div data-header>{route.title}</div>}
-                                </>
-                            )}
-                            {(route.children || [route])
-                                .filter((r) => !r.hide)
-                                .map((r: RouteLink) => (
-                                    <Link
-                                        data-link
-                                        data-selected={location.pathname === r.path || undefined}
-                                        data-subtle
-                                        key={r.path}
-                                        role="menuitem"
-                                        to={r.path!}
-                                    >
-                                        {r.title}
-                                    </Link>
-                                ))}
-                        </Fragment>
-                    ))}
+                {sections.map((section, index) => (
+                    <Fragment key={section.title}>
+                        {index > 0 && <Divider />}
+                        <div data-header>{section.title}</div>
+                        {section.links.map((r) => (
+                            <Link
+                                data-link
+                                data-selected={location.pathname === r.path || undefined}
+                                data-subtle
+                                key={r.path}
+                                role="menuitem"
+                                to={r.path!}
+                            >
+                                {r.navTitle || r.title}
+                            </Link>
+                        ))}
+                    </Fragment>
+                ))}
             </div>
             <Button
                 destructive
