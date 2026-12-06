@@ -14,14 +14,7 @@ import { fileURLToPath } from 'url';
 
 import * as TJS from 'typescript-json-schema';
 
-import {
-    ComponentMeta,
-    TypeProperty,
-    UtilityMeta,
-    TypeMeta,
-    ComponentPhase,
-    ComponentSpec,
-} from './src/types/meta';
+import { ComponentMeta, TypeProperty, UtilityMeta, TypeMeta, ComponentPhase, ComponentSpec } from './src/types/meta';
 
 const COMPONENT_PHASE_ORDER: ComponentPhase[] = [
     'Utility', // Utility components are not tracked in the progress
