@@ -74,6 +74,22 @@ test.describe('pttrn-popover', () => {
         expect(arrow!.x + arrow!.width / 2).toBeCloseTo(button!.x + button!.width / 2, 0);
     });
 
+    // The panel was placed before the close button's tooltip rendered, at 8px short of its height, so it sat 14px above
+    // the trigger until the resize observer moved it a frame or two later (and the test above failed when it looked
+    // in between).
+    test('is placed at its full height as it opens, not a frame later', async ({ page }) => {
+        await mount(page, PRESETS.Default);
+        const gap = await page.evaluate(async () => {
+            const button = document.querySelector('pttrn-popover button') as HTMLButtonElement;
+            button.click();
+            // The first frame after opening runs before the resize observer could report the panel's new size.
+            await new Promise(requestAnimationFrame);
+            const panel = document.querySelector('pttrn-popover')!.shadowRoot!.querySelector('[data-pttrn="popover"]')!;
+            return button.getBoundingClientRect().y - panel.getBoundingClientRect().bottom;
+        });
+        expect(gap).toBeCloseTo(22, 0);
+    });
+
     test('fires pttrn-toggle with the new state', async ({ page }) => {
         await mount(page, PRESETS.Default);
         const events = await page.evaluate(() => {

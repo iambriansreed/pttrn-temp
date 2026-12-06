@@ -116,6 +116,14 @@ describeBehaviors(spec, {
         await page.keyboard.press('Tab');
         await expect(alert(page)).toBeFocused();
     },
+    'focus-stays': async ({ page }) => {
+        await mount(page, snackbar('disable-focus-trap'));
+        await page.locator('#opener').click();
+        await expect(alert(page)).toHaveText(/Saved/);
+        // Give a trap the moment it would take to move focus, then check it never did.
+        await page.waitForTimeout(100);
+        await expect(page.locator('#opener')).toBeFocused();
+    },
     managed: async ({ page }) => {
         await mount(page, '<pttrn-snackbar-manager></pttrn-snackbar-manager>');
         const send = (options: unknown) =>

@@ -218,7 +218,7 @@ export function componentToString<Props extends Record<string, any> = Record<str
     componentName: string,
     propState: Props,
     propsMeta?: TypePropertyDemo[],
-    typesMeta?: { name: string; properties: TypeProperty[] }[],
+    typesMeta?: { name: string; properties?: TypeProperty[] }[],
 ): string {
     const propsString = Object.entries(propState)
         .map(([key, value]) => {

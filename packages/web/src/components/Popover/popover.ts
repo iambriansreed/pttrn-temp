@@ -146,7 +146,7 @@ export class PttrnPopover extends LitElement {
         }
     }
 
-    private _showPanel() {
+    private async _showPanel() {
         const panel = this._panel;
         if (!panel || !this._trigger) return;
         panel.showPopover();
@@ -156,6 +156,14 @@ export class PttrnPopover extends LitElement {
         // Focus moves to the panel itself, as React's focus trap does in a browser (the panel is not yet visible when the
         // trap starts, so it falls back to the panel): Tab then reaches the close button and the actions.
         panel.focus();
+        // The elements inside (the close button's tooltip) render after this one, and the close button grows the header
+        // when they do. The resize observer would only move the panel a frame or two later, so for those frames it would
+        // sit lower than its offset: place it again as soon as they have rendered, before the browser paints.
+        await Promise.all(
+            [...panel.querySelectorAll('*')].map((element) => (element as Partial<LitElement>).updateComplete),
+        );
+        // Unless it closed meanwhile (closing removes the panel; opening again renders a new one).
+        if (this.open && this._panel === panel) this._position();
     }
 
     private _hidePanel() {
