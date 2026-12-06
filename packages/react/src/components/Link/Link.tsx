@@ -40,6 +40,17 @@ export type LinkProps = Pick<CommonPropsLibrary, 'disabled'> & {
 };
 
 /**
+ * The trailing icons, each loaded the first time a link shows it. Made once here rather than in render: a lazy
+ * component made in render is new every time, so every render suspends on it again, and a render inside a transition
+ * (React Router 7 wraps every navigation in one) retries forever and never shows.
+ */
+const TRAILING_ICONS: Record<NonNullable<LinkProps['trailingIcon']>, LazyExoticComponent<ComponentType<unknown>>> = {
+    external: lazy(() => import('@ptrn/icons/OpenInNew').then((module) => ({ default: module.SvgOpenInNew }))),
+    chevron: lazy(() => import('@ptrn/icons/ChevronRight').then((module) => ({ default: module.SvgChevronRight }))),
+    link: lazy(() => import('@ptrn/icons/Link').then((module) => ({ default: module.SvgLink }))),
+};
+
+/**
  * This is the standalone link component. Inline links can use the native `a` element.
  *
  * @example
@@ -51,18 +62,7 @@ export type LinkProps = Pick<CommonPropsLibrary, 'disabled'> & {
  * @phase Stable
  */
 export function Link({ label, trailingIcon, size, variant, target = '_self', ...props }: ElementProps<LinkProps, 'a'>) {
-    let LazyIcon: LazyExoticComponent<ComponentType<unknown>> | undefined = undefined;
-
-    if (trailingIcon === 'external')
-        LazyIcon = lazy(() => import('@ptrn/icons/OpenInNew').then((module) => ({ default: module.SvgOpenInNew })));
-
-    if (trailingIcon === 'chevron')
-        LazyIcon = lazy(() =>
-            import('@ptrn/icons/ChevronRight').then((module) => ({ default: module.SvgChevronRight })),
-        );
-
-    if (trailingIcon === 'link')
-        LazyIcon = lazy(() => import('@ptrn/icons/Link').then((module) => ({ default: module.SvgLink })));
+    const LazyIcon = trailingIcon && TRAILING_ICONS[trailingIcon];
 
     return (
         <a
