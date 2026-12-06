@@ -16,7 +16,7 @@ const removeEmptyDirs = async (dir: string) => {
     if (entries.length === 0) {
         // Directory is empty
         await fs.rmdir(dir);
-        console.log(`✅ Removed empty directory: ${dir}`);
+        console.log(`Removed empty directory: ${dir}`);
         return;
     }
 
@@ -41,7 +41,7 @@ removeEmptyDirs('./src').catch((error) => {
 
 (async () => {
     for (const item of itemsToRemove) {
-        process.stdout.write(`🕑  ${item}...`);
+        process.stdout.write(`Removing ${item}...`);
 
         const isDirectory = item.startsWith('/');
         const path = isDirectory ? item.slice(1) : item;
@@ -53,15 +53,15 @@ removeEmptyDirs('./src').catch((error) => {
 
             process.stdout.clearLine(0);
             process.stdout.cursorTo(0);
-            console.log(`✅ ${item}`);
+            console.log(`Removed ${item}`);
         } catch (error) {
             process.stdout.clearLine(0);
             process.stdout.cursorTo(0);
 
             if (error.code === 'ENOENT') {
-                console.log(`⚠️  ${item} not found`);
+                console.log(`${item} not found`);
             } else {
-                console.log(`❌  Failed to remove ${item}: ${error.message}`);
+                console.log(`Failed to remove ${item}: ${error.message}`);
             }
         }
     }

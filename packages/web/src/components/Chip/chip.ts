@@ -6,14 +6,15 @@ import styles from './chip.scss';
 /**
  * Dynamically generated options that are suggested to the user as responses or prompts.
  *
- * React prop to Web Component mapping:
+ * How the React props carry over:
  *
- * - `label`, `disabled`, `flat`, `selected` → attributes of the same name.
- * - `selected={false}` (a toggle that is off) → `toggle` without `selected`. A chip with `toggle` or `selected` carries
- *   aria-pressed; one with neither is a plain action, as a chip without the prop is in React.
- * - `leadingIcon` / `trailingIcon` → `slot="leading-icon"` / `slot="trailing-icon"`.
- * - `trailingBadge` → `badge-count`, `badge-size` and `badge-surface-border`; hidden while there is a trailing icon.
- * - `onClick` → the native `click` event; a disabled chip stops it.
+ * - `label`, `disabled`, `flat` and `selected` become attributes of the same name.
+ * - `selected={false}` (a toggle that is off) becomes `toggle` without `selected`. A chip with `toggle` or `selected`
+ *   carries aria-pressed; one with neither is a plain action, as a chip without the prop is in React.
+ * - `leadingIcon` and `trailingIcon` become `slot="leading-icon"` and `slot="trailing-icon"`.
+ * - `trailingBadge` becomes the `badge-count`, `badge-size` and `badge-surface-border` attributes; hidden while there is
+ *   a trailing icon.
+ * - `onClick` becomes the native `click` event; a disabled chip stops it.
  *
  * @element pttrn-chip
  * @slot leading-icon - An icon before the label, decorative (aria-hidden).

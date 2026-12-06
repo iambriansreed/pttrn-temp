@@ -47,8 +47,8 @@ export type ProgressBarProps = {
 };
 
 /**
- * A progress bar is a horizontal visual indicator that let’s the user know the progression of a task or operation
- * occurring in the background.
+ * A progress bar is a horizontal visual indicator that lets the user know the progress of a task or operation running
+ * in the background.
  *
  * @example
  *     import { ProgressBar } from '@ptrn/react/ProgressBar';

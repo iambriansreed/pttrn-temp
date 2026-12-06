@@ -20,13 +20,13 @@ const blackList: { [key: string]: true } = {};
         const testFilePath = filePath.replace('.tsx', '.rtl.test.tsx');
 
         if (fs.existsSync(testFilePath)) {
-            console.log(`🆒 \x1b[33m${name}\x1b[0m Test already exists\x1b[90m at ${testFilePath}\x1b[0m`);
+            console.log(`\x1b[33m${name}\x1b[0m Test already exists\x1b[90m at ${testFilePath}\x1b[0m`);
 
             return;
         }
 
         generateAndWriteTestFile(name, testFilePath);
-        console.log(`✅ \x1b[32m${name}\x1b[0m Generated\x1b[90m at ${testFilePath}\x1b[0m`);
+        console.log(`\x1b[32m${name}\x1b[0m Generated\x1b[90m at ${testFilePath}\x1b[0m`);
     });
 })();
 

@@ -17,7 +17,7 @@ export type BottomNavigationProps = Pick<TabListProps, 'label' | 'onChange' | 'o
 };
 
 /**
- * A bottom bar displaying three to five top level destinations at the bottom of screen for a mobile application.
+ * A bar at the bottom of the screen that shows three to five top-level destinations in a mobile application.
  *
  * @example
  *     import { BottomNavigation } from '@ptrn/react/BottomNavigation';

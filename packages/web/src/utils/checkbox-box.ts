@@ -2,7 +2,7 @@ import { html, nothing } from 'lit';
 
 /**
  * The drawn box of a checkbox, after its transparent native input: the check when checked, the bar when indeterminate.
- * The SVGs are those of @ptrn/react's Checkbox. Style it with `@use '../../styles/checkbox';`.
+ * The vector images are those of @ptrn/react's Checkbox. Style it with `@use '../../styles/checkbox';`.
  */
 export function checkboxBox(checked: boolean, indeterminate: boolean) {
     return html`<span aria-hidden="true">

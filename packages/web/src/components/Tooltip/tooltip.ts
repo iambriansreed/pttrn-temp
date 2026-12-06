@@ -5,11 +5,11 @@ import { TooltipController, tooltipTemplate } from '../../utils/tooltip-controll
 import styles from './tooltip.scss';
 
 /**
- * Brief message that provide additional guidance and helps users perform an action if needed.
+ * Brief message that provides additional guidance and helps users perform an action if needed.
  *
  * Wrap the trigger: `<pttrn-tooltip label="Explains the button"><button>Click me</button></pttrn-tooltip>`. The first
- * child element is the trigger; hovering or focusing it shows the tooltip in the top layer (the Popover API), and
- * leaving it hides it.
+ * child element is the trigger; hovering or focusing it shows the tooltip in a popover in the top layer, and leaving it
+ * hides it.
  *
  * The tooltip names a trigger that has no name of its own (an icon-only button) with `aria-labelledby`. A trigger with
  * text, `aria-label` or `aria-labelledby` keeps its name and gets the tooltip as `aria-describedby` instead, as the
@@ -17,13 +17,14 @@ import styles from './tooltip.scss';
  * element keeps the text in a `<span role="tooltip" slot="tooltip">` child of its own (in the same tree as the trigger)
  * and shows it through the `tooltip` slot. With no `label`, or when `disabled`, the trigger renders alone.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `label` → `label`
- * - `placement` → `placement`
- * - `disabled` → `disabled`
- * - `showTail` (default true) → `hide-tail` (inverted: a boolean attribute cannot default to true)
- * - `children` (a render function given the trigger props) → the default slot; the element wires the trigger itself.
+ * - `label` becomes the `label` attribute
+ * - `placement` becomes the `placement` attribute
+ * - `disabled` becomes the `disabled` attribute
+ * - `showTail` (default true) becomes the `hide-tail` attribute (inverted: a boolean attribute cannot default to true)
+ * - `children` (a render function given the trigger props) becomes the default slot; the element wires the trigger
+ *   itself.
  *
  * @element pttrn-tooltip
  * @slot - The trigger, one element.

@@ -24,13 +24,13 @@ const VARIANT_ICON: Record<BannerAlertVariant, string> = {
  * A visual and contextual message used to communicate an important message or notification to users relating to a
  * status or the body content of a page.
  *
- * React prop to Web Component mapping:
+ * How the React props carry over:
  *
- * - `variant`, `header`, `body`, `elevated` → attributes of the same name; text in the default slot takes the place of
- *   `body`.
- * - `onClose` → `closable`, which shows the Close button, and the `pttrn-close` event it fires. The element does not
- *   remove itself: remove or hide it in the listener, as the React parent does.
- * - `callToAction` → `action-label`, which shows the button, and the `pttrn-action` event it fires.
+ * - `variant`, `header`, `body` and `elevated` become attributes of the same name; text in the default slot takes the
+ *   place of `body`.
+ * - `onClose` becomes the `closable` attribute, which shows the Close button, and the `pttrn-close` event it fires. The
+ *   element does not remove itself: remove or hide it in the listener, as the React parent does.
+ * - `callToAction` becomes the `action-label` attribute, which shows the button, and the `pttrn-action` event it fires.
  *
  * @fires {CustomEvent<null>} pttrn-close - The Close button was activated.
  * @fires {CustomEvent<null>} pttrn-action - The call-to-action button was activated.

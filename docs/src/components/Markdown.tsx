@@ -1,6 +1,7 @@
 import { PrettyParser } from '@ptrn/react/utils/demo';
 import MarkdownBase, { RuleType } from 'markdown-to-jsx';
 import { Fragment } from 'react';
+import { ProseLink } from 'components/ProseLink';
 import { Syntax } from 'components/Syntax';
 import { headingId } from 'src/utils/markdownText';
 
@@ -19,6 +20,7 @@ export function Markdown({ md, idPrefix }: { md: string; idPrefix?: string }) {
                     wrapper: Fragment,
                     forceWrapper: true,
                     slugify: (heading) => headingId(heading, idPrefix),
+                    overrides: { a: ProseLink },
                     renderRule(next, node, _, state) {
                         if (node.type === RuleType.codeBlock) {
                             let language: PrettyParser | undefined;

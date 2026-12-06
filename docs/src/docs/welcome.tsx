@@ -86,8 +86,8 @@ export function Welcome() {
             >
                 <h2>pttrn: The Foundation for your next Project</h2>
                 <p>
-                    A set of custom designed components that you can extend and build on. pttrn makes following the
-                    Pattern Design System easier than ever. Open Source. Open Code.
+                    A set of custom-designed components that you can extend and build on. pttrn makes the Pattern Design
+                    System easier to follow. Open source. Open code.
                 </p>
                 <div
                     style={{
@@ -139,7 +139,7 @@ export function Welcome() {
                                 {...stateProps<string>('payment-name')}
                                 placeholder="John Doe"
                             />
-                            <Grid columns={[3, 1]} gap="16">
+                            <Grid columns={[3, 1]} gap="16" style={{ alignItems: 'end' }}>
                                 <InputField
                                     label="Card Number"
                                     size="small"
@@ -148,7 +148,7 @@ export function Welcome() {
                                     type="number"
                                 />
                                 <InputField
-                                    label="CVV"
+                                    label="Security Code"
                                     size="small"
                                     {...stateProps<string>('payment-cvv')}
                                     placeholder="123"
@@ -237,7 +237,7 @@ export function Welcome() {
                                 variant="stacked"
                             />
                             <Txt variant="subheader-medium">Team Members</Txt>
-                            <Txt variant="body-small">Manage your team and permissions here. Lorem ipsum dolor.</Txt>
+                            <Txt variant="body-small">Manage your team and permissions here.</Txt>
                             <Button label="Manage Team" variant="secondary" />
                         </Card>
                         <Flex

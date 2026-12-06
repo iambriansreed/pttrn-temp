@@ -14,9 +14,9 @@ const toLength = (value: number | string) => (/^\d+(\.\d+)?$/.test(String(value)
  * page by using skeletons. It feels like things are happening immediately, then the information is incrementally
  * displayed on the screen.
  *
- * React to Web Component: `variant`, `width` and `height` are attributes of the same name (a plain number is pixels),
- * and `children` is the default slot: while it is empty the placeholder shows, and once content is slotted in it shows
- * instead. The React `SkeletonCircular`, `SkeletonPhoto` and the other shortcuts are `variant` values here.
+ * How the React props carry over: `variant`, `width` and `height` are attributes of the same name (a plain number is
+ * pixels), and `children` is the default slot: while it is empty the placeholder shows, and once content is slotted in
+ * it shows instead. The React `SkeletonCircular`, `SkeletonPhoto` and the other shortcuts are `variant` values here.
  *
  * The placeholder is a busy status labelled "Loading", and its pulse stops under reduced motion.
  *
@@ -35,9 +35,9 @@ export class PttrnSkeleton extends LitElement {
 
     /** The shape that best hints the content being loaded. */
     declare variant: 'circular' | 'photo' | 'profile' | 'rectangular' | 'thumbnail';
-    /** The width of the placeholder: a number of pixels or a CSS length. Ignored by `profile` and `thumbnail`. */
+    /** The width of the placeholder: a number of pixels or any other length. Ignored by `profile` and `thumbnail`. */
     declare width: number | string;
-    /** The height of the placeholder: a number of pixels or a CSS length. Ignored by `profile` and `thumbnail`. */
+    /** The height of the placeholder: a number of pixels or any other length. Ignored by `profile` and `thumbnail`. */
     declare height: number | string;
     declare _hasContent: boolean;
 

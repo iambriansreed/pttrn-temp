@@ -21,7 +21,7 @@ function ProgressionStepperWc({ steps = [], completedStep, variant }: Partial<Pr
 
 const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function progressionStepperToHtml({ steps = [], completedStep, variant }: Partial<ProgressionStepperProps>) {
     const attrs = [
         variant && variant !== 'horizontal' && `variant="${variant}"`,
@@ -47,7 +47,7 @@ export const progressionStepperWc: WebComponentDemo = {
     tag: 'pttrn-progression-stepper',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
     Wrapper: ProgressionStepperWc,
     toHtml: progressionStepperToHtml,
 };

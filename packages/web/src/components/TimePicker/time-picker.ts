@@ -53,7 +53,7 @@ type Internals = ElementInternals & { ariaDescribedByElements?: Element[] | null
  * "Select time" dialog with three listboxes; choosing a meridiem, Escape or a click outside closes it and returns focus
  * to the toggle. `invalid` marks every segment `aria-invalid`.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
  * | React               | Web Component                  | Note                                                     |
  * | ------------------- | ------------------------------ | -------------------------------------------------------- |

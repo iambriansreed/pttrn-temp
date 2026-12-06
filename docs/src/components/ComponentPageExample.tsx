@@ -22,7 +22,7 @@ export function ComponentPageExample() {
 
     const errorId = useId();
 
-    // On the Web Component tab the example gets a Code tab with the HTML for the current prop state.
+    // On the Web Component tab the example gets a Code tab with the markup for the current prop state.
     const [framework] = useFramework();
     const webComponent = webComponents[component.name as keyof typeof webComponents];
     const [html, setHtml] = useState('');

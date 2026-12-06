@@ -53,7 +53,7 @@ function SearchBarWc(props: DemoProps) {
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function searchBarToHtml(props: Record<string, unknown>) {
     const { items, trailing } = props as DemoProps;
     const inner = [

@@ -9,7 +9,7 @@ import './radio-group-item';
 type Option = { value: string; label: string; description: string; disabled: boolean };
 
 /**
- * A group of radios that allows users to choose one or more items from a list or turn an feature on or off.
+ * A group of radios that allows users to choose one or more items from a list or turn a feature on or off.
  *
  * Each option is a `pttrn-radio-group-item` child; the group draws them all as native radios sharing one name in its
  * own shadow root, so Tab enters on the chosen radio and the arrow keys move the choice, skipping disabled options.

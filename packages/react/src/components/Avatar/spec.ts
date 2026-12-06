@@ -22,7 +22,7 @@ export const spec: ComponentSpec = {
     ],
     accessibility: {
         roles: 'Role img with the role description "person", or role button when clickable. A disabled clickable avatar is aria-disabled and out of the tab order. A focusable avatar keeps role img but joins the tab order so its tooltip can show. The image, icon and initials are aria-hidden.',
-        labels: 'The name is the accessible name: through the tooltip (aria-labelledby) while one shows, else through aria-label. A clickable avatar that shows initials is named "<initials>, <name>" and described by its tooltip, so the visible initials are part of the name (WCAG 2.5.3).',
+        labels: 'The name is the accessible name: through the tooltip (aria-labelledby) while one shows, else through aria-label. A clickable avatar that shows initials is named "<initials>, <name>" and described by its tooltip, so the visible initials are part of the name (Web Content Accessibility Guidelines 2.5.3).',
         focus: 'A clickable, enabled avatar is in the tab order; a non-clickable one only with focusable.',
         targetSize: 44,
     },

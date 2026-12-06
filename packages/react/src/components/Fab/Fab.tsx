@@ -40,8 +40,8 @@ export type FabProps<As extends ElementType = ElementType> = Pick<
     };
 
 /**
- * A button that highlights a primary action that is elevated above the body content of a page; normally fixed to the
- * bottom right of a screen.
+ * A button that highlights a primary action and is elevated above the body content of a page. It is usually fixed to
+ * the bottom right of the screen.
  *
  * @example
  *     import { Fab } from '@ptrn/react/Fab';

@@ -10,15 +10,17 @@ export type ButtonVariant = 'primary' | 'secondary' | 'tertiary';
 /**
  * A clickable component that allows users to perform an action, make a choice or trigger a change in state.
  *
- * React prop to Web Component mapping:
+ * How the React props carry over:
  *
- * - `label` → `label` attribute; text in the default slot wins, as string `children` do in React.
- * - `icon` → `slot="icon"`; `iconOnly` → `icon-only` (ignored without an icon).
- * - `as="a"` → `href` (and `target`): the element renders a link that keeps role button and has no `type`.
- * - `size`, `variant`, `destructive`, `width`, `disabled`, `tooltip` → attributes of the same name.
- * - The aria-label prop → the aria-label attribute on the element, passed to the inner button.
- * - `onClick` → the native `click` event; a disabled button stops it.
- * - Form submission (a React `type="submit"` button) → `type="submit"` or `type="reset"`, which act on the button's form.
+ * - `label` becomes the `label` attribute; text in the default slot wins, as string `children` do in React.
+ * - `icon` becomes `slot="icon"`; `iconOnly` becomes the `icon-only` attribute (ignored without an icon).
+ * - `as="a"` becomes the `href` attribute (and `target`): the element renders a link that keeps role button and has no
+ *   `type`.
+ * - `size`, `variant`, `destructive`, `width`, `disabled` and `tooltip` become attributes of the same name.
+ * - The `aria-label` prop becomes the `aria-label` attribute on the element, passed to the inner button.
+ * - `onClick` becomes the native `click` event; a disabled button stops it.
+ * - Form submission (a React `type="submit"` button) becomes `type="submit"` or `type="reset"`, which act on the button's
+ *   form.
  *
  * @element pttrn-button
  * @slot - The label. Text here is the label and the accessible name; other content replaces the label text.

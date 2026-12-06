@@ -19,7 +19,7 @@ export const spec: ComponentSpec = {
     ],
     accessibility: {
         roles: 'A fieldset (role group) named by its legend, holding the RadioGroup (role radiogroup) of native radio inputs.',
-        labels: 'The legend names the fieldset, " (Required)" included. helperText describes the RadioGroup through aria-describedby. errorMessage replaces it with an alert and marks the radio group aria-invalid with aria-errormessage pointing at the alert (ARIA allows aria-invalid on the group, not on a radio).',
+        labels: 'The legend names the fieldset, " (Required)" included. helperText describes the RadioGroup through aria-describedby. errorMessage replaces it with an alert and marks the radio group aria-invalid with aria-errormessage pointing at the alert (aria-invalid is allowed on the group, not on a radio).',
         focus: 'Native: the radios share one tab stop, as native radios with one name do.',
         targetSize: 24,
     },

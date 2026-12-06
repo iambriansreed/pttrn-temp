@@ -73,7 +73,7 @@ export const TableExample: ComponentExampleFn<TableProps<TableRow>> = ({
             columns: [
                 { key: 'state', label: 'State', width: '1fr', sort: 'string' },
                 { key: 'capital', label: 'Capital', width: '1fr', sort: 'string' },
-                { key: 'abbreviation', label: 'Abbrev', width: '1fr', align: 'center' },
+                { key: 'abbreviation', label: 'Abbreviation', width: '1fr', align: 'center' },
                 { key: 'population', label: 'Population', align: 'right', width: '1fr', sort: 'number' },
             ],
             pageSize: 5,
@@ -106,7 +106,7 @@ export const TableExample: ComponentExampleFn<TableProps<TableRow>> = ({
                         },
                         {
                             key: 'cssLines',
-                            label: 'CSS Lines',
+                            label: 'Stylesheet Lines',
                             width: '1fr',
                             sort: 'number',
                             align: 'right',

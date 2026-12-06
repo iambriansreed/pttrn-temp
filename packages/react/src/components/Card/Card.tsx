@@ -15,7 +15,7 @@ export type CardProps = {
      * @default elevated
      */
     variant?: 'elevated' | 'outlined';
-    /** A ref to the list item div element. */
+    /** A ref to the card's div element. */
     innerRef?: SetRef<HTMLElement>;
 };
 

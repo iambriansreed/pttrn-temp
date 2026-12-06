@@ -35,7 +35,7 @@ function TextareaWc(props: Partial<TextareaProps>) {
     return <PttrnTextarea {...defined(textareaAttributes(props))} ref={ref} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 const textareaToHtml = (props: Record<string, unknown>) =>
     elementHtml('pttrn-textarea', textareaAttributes(props as Partial<TextareaProps>));
 

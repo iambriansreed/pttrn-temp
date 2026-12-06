@@ -3,10 +3,7 @@ import { Avatar } from '-/components/Avatar';
 import { ComponentExampleFn, Preset } from '-/utils/demo';
 
 const AccordionContent = () => (
-    <p>
-        Actualize the plan and markets. Going forward, we should harness the asset. Leverage skillsets to achieve
-        maximum market share.
-    </p>
+    <p>This is the content of the section. It shows while the section is open and hides when the section is closed.</p>
 );
 
 export const presets: Preset<AccordionProps>[] = [

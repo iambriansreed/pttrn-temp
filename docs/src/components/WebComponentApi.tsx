@@ -37,13 +37,13 @@ const NAME_WIDTH = '11rem';
 const VALUE_WIDTH = 'max-content';
 
 const column = (key: string, label: string, width = '1fr') => ({ key, label, width, valign: 'top' as const });
-const code = (text?: string) => (text ? <code>{text}</code> : '—');
-const markup = (text?: string) => (text ? <Markup>{text}</Markup> : '—');
+const code = (text?: string) => (text ? <code>{text}</code> : '');
+const markup = (text?: string) => (text ? <Markup>{text}</Markup> : '');
 
 /**
  * The elements behind one component (its tag and any `<tag>-*` children) as the Custom Elements Manifest describes
- * them: attributes, events, slots and CSS parts. `@ptrn/web` builds the manifest from the element sources, and editors
- * and the MCP server read the same file, so these tables cannot drift from the code.
+ * them: attributes, events, slots and parts. `@ptrn/web` builds the manifest from the element sources, and code editors
+ * and the Model Context Protocol server read the same file, so these tables cannot drift from the code.
  */
 export function WebComponentApi({ tag }: { tag: string }) {
     // The component's own element first, then its children. ownerTag keeps another component's elements out:
@@ -57,8 +57,8 @@ export function WebComponentApi({ tag }: { tag: string }) {
         <section data-wc-api>
             <h3 id="elements">Elements</h3>
             <p>
-                From the package&apos;s Custom Elements Manifest, <code>@ptrn/web/custom-elements.json</code>, the file
-                editors and the MCP server read too.
+                From the package&apos;s Custom Elements Manifest, <code>@ptrn/web/custom-elements.json</code>. Code
+                editors and the Model Context Protocol server read the same file.
             </p>
             {own.map((element) => (
                 <section data-wc-element key={element.tagName}>
@@ -119,7 +119,7 @@ export function WebComponentApi({ tag }: { tag: string }) {
                     )}
                     {!!element.cssParts?.length && (
                         <Table
-                            columns={[column('name', 'CSS part', NAME_WIDTH), column('description', 'Styles')]}
+                            columns={[column('name', 'Part', NAME_WIDTH), column('description', 'Styles')]}
                             data={element.cssParts.map((part) => ({
                                 id: part.name || '',
                                 name: code(part.name),
@@ -127,7 +127,7 @@ export function WebComponentApi({ tag }: { tag: string }) {
                             }))}
                             pageSize={100}
                             size="small"
-                            title="CSS parts"
+                            title="Parts"
                         />
                     )}
                 </section>

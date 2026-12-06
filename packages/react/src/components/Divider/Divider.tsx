@@ -16,15 +16,15 @@ export type DividerProps = {
      */
     thickness?: 'heavy' | 'light';
     /**
-     * If the divider padding is shown.
+     * Whether the divider padding is shown.
      *
      * @default true
      */
     padding?: boolean;
     /**
-     * The inset (margin) of the divider. The value is a number between 0 and 12, in steps of the USWDS half unit
-     * (`--usa-spacing-05`, 4px). The inset is applied to the left and right sides of the divider when the orientation
-     * is horizontal, and to the top and bottom when the orientation is vertical.
+     * The inset (margin) of the divider. The value is a number between 0 and 12, in steps of the U.S. Web Design System
+     * half unit (`--usa-spacing-05`, 4px). The inset is applied to the left and right sides of the divider when the
+     * orientation is horizontal, and to the top and bottom when the orientation is vertical.
      *
      * @default 0
      */
@@ -38,10 +38,10 @@ const insetToVariable = (insetProp: number | string) => {
 };
 
 /**
- * Horizontal thin lines that separates grouped content in a list or other containers with an optional section/group
+ * Thin horizontal lines that separate grouped content in a list or other container, with an optional section or group
  * label.
  *
- * Vertical thin lines that separates grouped content or other visual elements within a container.
+ * Thin vertical lines that separate grouped content or other visual elements within a container.
  *
  * @example
  *     import { Divider } from '@ptrn/react/Divider';

@@ -15,7 +15,7 @@ export type TabGroupProps = Omit<TabListProps<TabOption>, 'iconsOnly'> & {
 };
 
 /**
- * Navigation tool that organizes content across different screens and views.
+ * A navigation tool that organizes content across different screens and views.
  *
  * @example
  *     import { TabGroup } from '@ptrn/react/TabGroup';

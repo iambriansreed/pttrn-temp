@@ -24,11 +24,11 @@ export type CarouselProps = {
     /**
      * The width of each item/child.
      *
-     * If number is provided, it is treated as pixels.
+     * If a number is provided, it is treated as pixels.
      *
-     * If string is provided, it is treated as a CSS width value (%, px, em, rem, etc).
+     * If a string is provided, it is treated as a width value, such as %, px, em or rem.
      *
-     * If a percentage (%) is provided, the item is sized based on the carousel container's width
+     * If a percentage (%) is provided, the item is sized based on the carousel container's width.
      *
      * @default 80%
      *

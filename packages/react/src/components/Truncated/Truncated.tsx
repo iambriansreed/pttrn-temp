@@ -29,7 +29,7 @@ export type TruncatedProps<As extends ElementType = ElementType> = {
 };
 
 /**
- * A utility component that displays a tooltip with the full text when hovered when text is truncated.
+ * A utility component that shows the full text in a tooltip on hover when the text is truncated.
  *
  * @name Truncated
  * @phase Utility

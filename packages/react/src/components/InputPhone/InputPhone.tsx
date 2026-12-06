@@ -41,14 +41,14 @@ export type InputPhoneProps = Omit<FieldControlProps<string, SupportedCountryCod
         /**
          * The default country code to select when the component is rendered. If not provided, it will attempt to guess
          * based on the user's locale. If the guessed country code is not supported, it will default to 'US'. Based on
-         * [ISO](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) 2-digit country codes.
+         * [ISO](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes) 2-letter country codes.
          *
          * @type string
          */
         initialCountryCode?: SupportedCountryCode;
         /**
          * Turns off formatting: the input shows the digits as typed and `onChange` gets them unchanged. Without it, the
-         * digits are formatted for the country as they are typed, "(937) 555-1060" in the US, and `onChange` gets the
+         * digits are formatted for the country as they are typed, "(937) 555-1060" in the U.S., and `onChange` gets the
          * formatted text, which is the value to pass back.
          *
          * @default false
@@ -64,9 +64,9 @@ export type InputPhoneProps = Omit<FieldControlProps<string, SupportedCountryCod
     };
 
 /**
- * An input that allows users to enter text phone numbers and select country codes for the phone number.
+ * An input that allows users to enter a phone number and select its country code.
  *
- * This is the base element and if used must contain the field label contextually.
+ * This is the base element: if you use it directly, give it a label.
  *
  * For a more complete example with field usage, see the InputPhoneField component.
  *

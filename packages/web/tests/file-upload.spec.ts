@@ -28,7 +28,7 @@ const COMPLETE: Entry = { id: 'c1', fileName: 'done.pdf', fileSize: 0.5, status:
 
 /** Mirrors the presets in `packages/react/src/components/FileUpload/FileUploadExample.tsx`. */
 const EXAMPLE =
-    'accept="image/png, image/gif, image/svg+xml, image/jpeg" max-file-size="1" upload-subtitle="SVG, PNG, JPG or GIF (max. 1MB)"';
+    'accept="image/png, image/gif, image/svg+xml, image/jpeg" max-file-size="1" upload-subtitle="SVG, PNG, JPG or GIF (up to 1MB)"';
 const PRESETS = {
     'multiple files': `<pttrn-file-upload multiple ${EXAMPLE}></pttrn-file-upload>`,
     'Drag and Drop Multiple Files': `<pttrn-file-upload drag-and-drop multiple ${EXAMPLE}></pttrn-file-upload>`,

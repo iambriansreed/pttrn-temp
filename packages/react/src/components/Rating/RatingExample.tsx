@@ -15,15 +15,14 @@ export const presets: Preset<RatingProps>[] = [
             onChange: undefined,
             value: 4.5,
         },
-        designPattern: 'A read only representation of ratings, a scale of 1 to 5.',
+        designPattern: 'A read-only rating on a scale of 1 to 5.',
     },
     {
         label: 'Interactive',
         propState: {
             onChange: () => {},
         },
-        designPattern:
-            'Interactive control that allow customers to indicate their feelings about an experience or product on a scale of 1 to 5.',
+        designPattern: 'An interactive control that lets customers rate an experience or product on a scale of 1 to 5.',
     },
 ];
 

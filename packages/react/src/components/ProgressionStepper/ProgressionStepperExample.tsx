@@ -52,7 +52,7 @@ export const presets: Preset<ProgressionStepperProps>[] = [
         },
     },
     {
-        label: 'Widget (w/ subtext)',
+        label: 'Widget (with subtext)',
         propState: {
             variant: 'widget',
             completedStep: 6,

@@ -64,7 +64,7 @@ export function CheckboxGroupWc(props: CheckboxGroupDemoProps) {
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 export function checkboxGroupToHtml(props: Record<string, unknown>) {
     const { options, value } = props as CheckboxGroupDemoProps;
     const items = (Array.isArray(options) ? options : [])

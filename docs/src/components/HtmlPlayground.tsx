@@ -17,9 +17,9 @@ function unknownElements(html: string) {
 }
 
 /**
- * The Web Component counterpart of `CodePlayground`: edit real HTML and see it render. The HTML is set as `innerHTML`
- * into a container on this page, where the elements are already registered, so what works here works in a plain HTML
- * file.
+ * The Web Component counterpart of `CodePlayground`: edit real markup and see it render. The markup is set as
+ * `innerHTML` into a container on this page, where the elements are already registered, so what works here works in a
+ * plain web page.
  */
 export function HtmlPlayground({ defaultCode, defaultShowCode }: { defaultCode: string; defaultShowCode?: boolean }) {
     const { theme } = useGlobalState();

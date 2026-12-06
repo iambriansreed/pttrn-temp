@@ -38,8 +38,8 @@ export type TextareaProps = CommonProps<'size'> &
 /**
  * A component that allows users to input large amounts of text that could span multiple lines.
  *
- * This component gives you a textarea HTML element that automatically adjusts its height to match the length of the
- * content within maximum and minimum rows. maxLength is enforced by the element itself.
+ * This component gives you a textarea element that automatically adjusts its height to match the length of the content
+ * within maximum and minimum rows. maxLength is enforced by the element itself.
  *
  * For a more complete example with field usage, see the TextareaField component.
  *

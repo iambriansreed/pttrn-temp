@@ -28,7 +28,7 @@ function PasswordWc(props: Partial<PasswordProps>) {
     return <PttrnPassword {...defined(passwordAttributes(props))} ref={ref} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 const passwordToHtml = (props: Record<string, unknown>) =>
     elementHtml('pttrn-password', passwordAttributes(props as Partial<PasswordProps>));
 

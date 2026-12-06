@@ -34,7 +34,7 @@ function EmptyStateWc({ body, bodyAlign, callToAction, children, header }: Parti
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function emptyStateToHtml({ body, bodyAlign, callToAction, children, header }: Partial<EmptyStateProps>) {
     const attributes = attrs({
         header,
@@ -51,7 +51,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 
 <pttrn-empty-state
     header="No results found"
-    body="We couldn’t find any matching results. Try changing your search."
+    body="We couldn't find any matching results. Try changing your search."
     action-label="Clear filters"
 ></pttrn-empty-state>`;
 
@@ -59,7 +59,7 @@ export const emptyStateWc: WebComponentDemo = {
     tag: 'pttrn-empty-state',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. An illustration goes inside the element, and `action-label` shows a button that fires `pttrn-action`.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. An illustration goes inside the element, and `action-label` shows a button that fires `pttrn-action`.',
     Wrapper: EmptyStateWc,
     toHtml: (props) => emptyStateToHtml(props as Partial<EmptyStateProps>),
 };

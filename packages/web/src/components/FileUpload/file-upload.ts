@@ -69,7 +69,7 @@ const byStatusThenName = (a: FileEntry, b: FileEntry) =>
  * the hidden file input. Name the accepted types and the size limit in `upload-subtitle`, since the accept list is
  * never read aloud. Dragging is a pointer-only shortcut, with Browse as the alternative.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
  * | React               | Web Component                        | Note                                                           |
  * | ------------------- | ------------------------------------ | -------------------------------------------------------------- |

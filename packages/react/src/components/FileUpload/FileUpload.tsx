@@ -15,25 +15,25 @@ export type FileEntryUpload = FileEntry & { file: File };
 
 export type FileUploadProps = Pick<FileUploadItemProps, 'cancelButtonLabel' | 'onCancel'> & {
     /**
-     * Whether to enable drag and drop functionality
+     * Whether to enable drag and drop.
      *
      * @default false
      */
     dragAndDrop?: boolean;
     /**
-     * The subtitle for the upload area
+     * The subtitle for the upload area.
      *
      * It is recommended to include the accepted file types and maximum file size in the subtitle.
      */
     uploadSubtitle?: string;
     /**
-     * Whether to allow multiple file uploads
+     * Whether to allow uploading more than one file.
      *
      * @default false
      */
     multipleFiles?: boolean;
     /**
-     * The accepted file types for upload, e.g. ['image/png', 'image/gif', 'image/svg+xml']
+     * The accepted file types for upload, for example ['image/png', 'image/gif', 'image/svg+xml'].
      *
      * If not provided, all file types are accepted.
      *
@@ -49,19 +49,19 @@ export type FileUploadProps = Pick<FileUploadItemProps, 'cancelButtonLabel' | 'o
     /**
      * The files currently being uploaded. This is updated as files are being uploaded.
      *
-     * If not provided, the component will not display any files upload items.
+     * If not provided, the component does not show any file upload items.
      *
      * @type FileEntry[]
      */
     files?: FileEntry[];
     /**
-     * The function called when the upload starts
+     * The function called when the upload starts.
      *
      * @required
      */
     onUpload: (files: FileEntryUpload[]) => void;
     /**
-     * The function called when an error occurs during upload
+     * The function called when an error occurs during upload.
      *
      * @required
      */

@@ -56,7 +56,7 @@ export type TabListProps<O extends TabOption = TabOption> = {
     /**
      * The tabs to display.
      *
-     * If **less than 2** items are provided, the component will not render.
+     * If **fewer than 2** items are provided, the component does not render.
      *
      * @example
      *     [
@@ -118,7 +118,7 @@ export type TabListProps<O extends TabOption = TabOption> = {
 };
 
 /**
- * Navigation tool that organizes content across different screens and views.
+ * A navigation tool that organizes content across different screens and views.
  *
  * See TabGroup or SegmentedControl for examples.
  *

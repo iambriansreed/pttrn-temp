@@ -6,7 +6,7 @@ import '-/styles/base.scss';
 import { ReactElement } from 'react';
 
 /**
- * Loads the design tokens, every USWDS theme and the base styles.
+ * Loads the design tokens, every U.S. Web Design System theme and the base styles.
  *
  * It does not load the fonts: import `@ptrn/styles/fonts.css` once in the app's entry so the bundler ships the font
  * files, or link `@ptrn/styles/fonts.google.css` on a page without a bundler. Fonts injected at runtime cannot be

@@ -41,7 +41,7 @@ export function formatFileSize(fileSize?: number) {
  * by its percentage, `aria-busy` until it reaches 100; with `status="error"` an alert takes its place and announces the
  * message. Both icons are hidden from assistive technology.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
  * | React               | Web Component                   | Note                                               |
  * | ------------------- | ------------------------------- | -------------------------------------------------- |

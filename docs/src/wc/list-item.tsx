@@ -22,7 +22,7 @@ type DemoProps = Partial<ListItemProps> & {
     active?: boolean;
 };
 
-/** The leading and trailing examples the React demo picks by name (Avatar, Checkbox, Icon…), as React elements. */
+/** The leading and trailing examples the React demo picks by name (Avatar, Checkbox, Icon and so on), as React elements. */
 function slotContent(props: DemoProps, name: 'leading' | 'trailing'): ReactElement | null {
     return createExampleChildElement({
         exampleState: props,
@@ -69,7 +69,7 @@ function ListItemWc(props: DemoProps) {
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function listItemToHtml(props: Record<string, unknown>) {
     const demo = props as DemoProps;
     const attrs = [
@@ -110,7 +110,7 @@ export const listItemWc: WebComponentDemo = {
     tag: 'pttrn-list-item',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Add `clickable` and listen for `click` for a button row, or set `href` for a link row; put icons, images or controls in the `leading` and `trailing` slots.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Add `clickable` and listen for `click` for a button row, or set `href` for a link row; put icons, images or controls in the `leading` and `trailing` slots.',
     Wrapper: ListItemWc,
     toHtml: listItemToHtml,
 };

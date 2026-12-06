@@ -1,6 +1,6 @@
 // The fonts load through Vite, which bundles the @fontsource files; the React package does not inject them.
 import '@ptrn/styles/fonts.css';
-// USWDS prose for every markdown page and description: the elements inside a data-prose element.
+// U.S. Web Design System prose for every markdown page and description: the elements inside a data-prose element.
 import '@ptrn/styles/prose.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -19,6 +19,6 @@ createRoot(root).render(
 );
 
 setTimeout(() => {
-    /* This is used to help make F.O.U.C. less noticeable */
+    /* This makes the flash of unstyled content less noticeable */
     root.classList.add('loaded');
 }, 500);

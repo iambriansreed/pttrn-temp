@@ -9,7 +9,7 @@ export const spec: ComponentSpec = {
             role: 'progressbar',
             description: 'The ring and its label, in one of three sizes, label below unless placed elsewhere.',
         },
-        { part: 'ring', description: 'An SVG arc that spins, decorative.' },
+        { part: 'ring', description: 'A spinning arc drawn as a vector image. Decorative.' },
         { part: 'label', description: 'The label text, sized with the ring.' },
     ],
     keyboard: [],
@@ -25,7 +25,7 @@ export const spec: ComponentSpec = {
         { id: 'indeterminate', description: 'The progressbar has no aria-valuenow.' },
         { id: 'size', description: 'size is reflected as an attribute; medium is the default.' },
         { id: 'label-position', description: 'labelPosition is reflected as an attribute.' },
-        { id: 'ring-animated', description: 'The ring is an animated SVG inside the progressbar.' },
+        { id: 'ring-animated', description: 'The ring is an animated vector image inside the progressbar.' },
         { id: 'axe-clean', description: 'Every size passes axe-core.' },
     ],
 };

@@ -32,7 +32,7 @@ export type AvatarGroupProps = CommonProps<'style'> & {
      *
      * This is used to limit the number of avatars displayed in the group.
      *
-     * Recommended to set this to a value between 3 and 5 for optimal display.
+     * A value from 3 to 5 is recommended.
      *
      * @default 5
      * @minimum 1
@@ -48,7 +48,7 @@ export type AvatarGroupProps = CommonProps<'style'> & {
 };
 
 /**
- * AvatarGroup component displays a group of avatars.
+ * Displays a group of avatars.
  *
  * @example
  *     import { AvatarGroup } from '@ptrn/react/AvatarGroup';

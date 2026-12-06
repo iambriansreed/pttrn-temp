@@ -54,7 +54,8 @@ export type ProgressionStepperProps = {
 };
 
 /**
- * A progress stepper is a horizontal visual indicator that let’s the user know the progression of the current process.
+ * A progress stepper is a horizontal visual indicator that lets the user know their progress through the current
+ * process.
  *
  * @example
  *     import { ProgressionStepper } from '@ptrn/react/ProgressionStepper';

@@ -12,7 +12,7 @@ function PageControlWc({ currentPage, numPages, variant }: Partial<PageControlPr
     return <PttrnPageControl current-page={currentPage} num-pages={numPages} variant={variant} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function pageControlToHtml({ currentPage, numPages, variant }: Partial<PageControlProps>) {
     const attrs = [
         currentPage !== undefined && `current-page="${currentPage}"`,
@@ -30,7 +30,7 @@ export const pageControlWc: WebComponentDemo = {
     tag: 'pttrn-page-control',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Set `current-page` as the user moves through the pages.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Set `current-page` as the user moves through the pages.',
     Wrapper: PageControlWc,
     toHtml: pageControlToHtml,
 };

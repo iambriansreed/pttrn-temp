@@ -2,7 +2,7 @@
 
 pttrn (Pattern Design System) is released under the [MIT License](LICENSE). It is built from the **Bespoke Design System** (BSPK), created by [Brian S. Reed](https://github.com/iambriansreed) while at Anywhere Real Estate and released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This file is the attribution that license requires, and the notice for the third-party assets the packages include.
 
-BSPK: Copyright 2025–2026 Anywhere Real Estate, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The material has been changed as described below.
+BSPK: Copyright 2025-2026 Anywhere Real Estate, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The material has been changed as described below.
 
 The original repositories were hosted at [github.com/Anywhererealestate](https://github.com/Anywhererealestate).
 

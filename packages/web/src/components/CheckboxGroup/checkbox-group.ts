@@ -12,7 +12,7 @@ type Option = { value: string; label: string; description: string; disabled: boo
 const ALL_LABEL = 'All';
 
 /**
- * A group of checkboxes that allows users to choose one or more items from a list or turn an feature on or off.
+ * A group of checkboxes that allows users to choose one or more items from a list or turn a feature on or off.
  *
  * Each option is a `pttrn-checkbox-group-item` child; the group draws them all as native checkboxes sharing one name in
  * its own shadow root. Name the group with `aria-label`, or with `label`, which renders the CheckboxGroupField parts: a
@@ -20,15 +20,16 @@ const ALL_LABEL = 'All';
  * is a form control: it submits each checked value under `name` with its form, `required` blocks submission until an
  * option is checked, and a form reset goes back to the items' `checked` attributes.
  *
- * React prop to Web Component mapping:
+ * How the React props carry over:
  *
- * - `options` → `pttrn-checkbox-group-item` children (`value`, `label`, `description`, `disabled`).
- * - `value` → the `checked` attribute of the items, or the `value` property (an array) from script.
- * - `selectAll` → `select-all`; `selectAllProps` → `select-all-label` and `select-all-description`.
- * - `name`, `disabled`, `invalid`, `required`, aria-label → attributes of the same name.
- * - `onChange(values)` → the `pttrn-change` event (`detail.value` is the new array) and a `change` event.
- * - CheckboxGroupField's `label`, `helperText`, `errorMessage`, `labelTrailing` → `label`, `helper-text`,
- *   `error-message`, `label-trailing` on this element.
+ * - `options` becomes `pttrn-checkbox-group-item` child elements (`value`, `label`, `description`, `disabled`).
+ * - `value` becomes the `checked` attribute of the items, or the `value` property (an array) from script.
+ * - `selectAll` becomes the `select-all` attribute; `selectAllProps` becomes the `select-all-label` and
+ *   `select-all-description` attributes.
+ * - `name`, `disabled`, `invalid`, `required` and `aria-label` become attributes of the same name.
+ * - `onChange(values)` becomes the `pttrn-change` event (`detail.value` is the new array) and a `change` event.
+ * - CheckboxGroupField's `label`, `helperText`, `errorMessage` and `labelTrailing` become the `label`, `helper-text`,
+ *   `error-message` and `label-trailing` attributes on this element.
  *
  * @fires {CustomEvent<{ value: string[] }>} pttrn-change - After the user toggles an option or the select-all checkbox.
  *   `detail.value` is the values now checked.

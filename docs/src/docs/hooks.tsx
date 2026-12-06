@@ -16,8 +16,8 @@ export function Hooks() {
         <Page>
             <h1>Hooks</h1>
             <p>
-                <code>@ptrn/react</code> comes with a few hooks to help build your components. These hooks help make
-                working with the components more efficient and consistent.
+                <code>@ptrn/react</code> comes with a few hooks to help you build your components and keep them
+                consistent.
             </p>
             {hooks.map((hook, index) => (
                 <div key={index} style={{ marginTop: 'var(--usa-spacing-5)' }}>

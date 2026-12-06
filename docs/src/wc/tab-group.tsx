@@ -31,7 +31,7 @@ function TabGroupWc({ options = [], value, label, size, width, showTrail }: Part
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function tabGroupToHtml({ options = [], value, label, size, width, showTrail }: Partial<TabGroupProps>) {
     const attrs = [
         label && `label="${escapeAttr(label)}"`,
@@ -80,7 +80,7 @@ export const tabGroupWc: WebComponentDemo = {
     tag: 'pttrn-tab-group',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Selecting a tab sets `value` and fires `pttrn-change`; each `pttrn-tab-group-item` is the tab itself, so point it at its panel with `aria-controls`.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Selecting a tab sets `value` and fires `pttrn-change`; each `pttrn-tab-group-item` is the tab itself, so point it at its panel with `aria-controls`.',
     Wrapper: TabGroupWc,
     toHtml: tabGroupToHtml,
 };

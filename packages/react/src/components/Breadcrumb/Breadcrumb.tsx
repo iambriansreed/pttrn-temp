@@ -13,7 +13,7 @@ export type BreadcrumbProps = CommonProps<'id'> &
         /**
          * The array of breadcrumb items.
          *
-         * If **less than 2** items are provided, the component will not render.
+         * If **fewer than 2** items are provided, the component does not render.
          *
          * @example
          *     [

@@ -8,7 +8,7 @@ import { FieldControlProps } from '-/types/common';
 export type PasswordProps = FieldControlProps & Pick<InputProps, 'containerRef' | 'inputProps' | 'inputRef' | 'size'>;
 
 /**
- * An input field that is specifically built with a show/hide toggle for entering security passwords.
+ * An input field for entering a password, with a toggle to show or hide it.
  *
  * For a more complete example with field usage, see the PasswordField component.
  *

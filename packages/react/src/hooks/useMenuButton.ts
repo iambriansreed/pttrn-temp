@@ -7,7 +7,7 @@ import { handleKeyDown } from '-/utils/handleKeyDown';
 
 /** What the hook needs to know about each menu item. */
 export type MenuButtonHookItem = {
-    /** The DOM id of the item, unique on the page. */
+    /** The id of the item, unique on the page. */
     id: string;
     /** A disabled item is skipped by the arrow keys and cannot be chosen. */
     disabled?: boolean;

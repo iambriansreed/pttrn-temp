@@ -19,7 +19,7 @@ const attachedToHtml = (outline?: boolean) =>
         ? '<pttrn-button label="Button" size="large"></pttrn-button>'
         : '<pttrn-avatar image="/avatar-01.png" name="Andre Giant"></pttrn-avatar>';
 
-/** The demo state as attributes, in the order the HTML shows them. */
+/** The demo state as attributes, in the order the markup shows them. */
 const attributes = ({ color, size, outline }: Partial<BadgeDotProps>) => ({
     color: color && color !== 'primary' ? color : undefined,
     size: size && size !== 6 ? size : undefined,
@@ -31,7 +31,7 @@ function BadgeDotWc(props: Partial<BadgeDotProps>) {
     return <PttrnBadgeDot {...attributes(props)}>{attachedTo(props.outline)}</PttrnBadgeDot>;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function badgeDotToHtml(props: Partial<BadgeDotProps>) {
     const attrs = Object.entries(attributes(props))
         .filter(([, value]) => value !== undefined)
@@ -50,7 +50,7 @@ export const badgeDotWc: WebComponentDemo = {
     tag: 'pttrn-badge-dot',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
     Wrapper: BadgeDotWc,
     toHtml: badgeDotToHtml,
 };

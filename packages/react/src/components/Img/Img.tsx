@@ -2,7 +2,7 @@ import { ElementProps } from '-/types/common';
 
 export type ImgProps = {
     /**
-     * The URL of the image.
+     * The web address of the image.
      *
      * @required
      */

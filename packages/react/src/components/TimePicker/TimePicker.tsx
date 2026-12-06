@@ -25,8 +25,7 @@ import { handleKeyDown } from '-/utils/handleKeyDown';
 export type TimePickerProps = FieldControlProps & Pick<InputProps, 'size'>;
 
 /**
- * An input field that allows a customer to manually type in a specific time or triggers a time picker combobox to
- * select a date.
+ * An input field that lets a customer type a specific time or open a time picker combobox to select a time.
  *
  * For a more complete example with field usage, see the TimePickerField component.
  *

@@ -4,15 +4,15 @@ A monorepo for the Pattern Design System: React components, Web Components, icon
 
 ## Packages
 
-| Path                                 | Package             | Description                                                                   |
-| ------------------------------------ | ------------------- | ----------------------------------------------------------------------------- |
-| [`packages/react`](packages/react)   | `@ptrn/react`       | The React component library.                                                  |
-| [`packages/web`](packages/web)       | `@ptrn/web`         | Framework-free Web Components (Lit). Element list in [README](packages/web/). |
-| [`packages/icons`](packages/icons)   | `@ptrn/icons`       | The icon set (material and custom `nowhere` icons).                           |
-| [`packages/styles`](packages/styles) | `@ptrn/styles`      | The USWDS design tokens and themes, plus the shared reset.                    |
-| [`packages/mcp`](packages/mcp)       | `@ptrn/mcp`         | MCP server for AI coding tools: components, tokens, icons and a validator.    |
-| [`docs`](docs)                       | `ptrn-docs`         | The documentation and demo site, built with the packages above.               |
-| [`figma-plugin`](figma-plugin)       | `ptrn-figma-plugin` | Figma plugin that exports design tokens for `@ptrn/styles`.                   |
+| Path                                 | Package             | Description                                                                                     |
+| ------------------------------------ | ------------------- | ----------------------------------------------------------------------------------------------- |
+| [`packages/react`](packages/react)   | `@ptrn/react`       | The React component library.                                                                    |
+| [`packages/web`](packages/web)       | `@ptrn/web`         | Framework-free Web Components (Lit). Element list in [README](packages/web/).                   |
+| [`packages/icons`](packages/icons)   | `@ptrn/icons`       | The icon set (material and custom `nowhere` icons).                                             |
+| [`packages/styles`](packages/styles) | `@ptrn/styles`      | The U.S. Web Design System design tokens and themes, plus the shared reset.                     |
+| [`packages/mcp`](packages/mcp)       | `@ptrn/mcp`         | Model Context Protocol server for coding assistants: components, tokens, icons and a validator. |
+| [`docs`](docs)                       | `ptrn-docs`         | The documentation and demo site, built with the packages above.                                 |
+| [`figma-plugin`](figma-plugin)       | `ptrn-figma-plugin` | Figma plugin that exports design tokens for `@ptrn/styles`.                                     |
 
 ## Installing
 
@@ -30,7 +30,7 @@ Both take their design tokens from the `@ptrn/styles` stylesheets on the page (s
 npm install
 ```
 
-This is an npm workspace, so `@ptrn/react`, `@ptrn/web`, `@ptrn/icons`, and `@ptrn/styles` are linked from `packages/` automatically — no `npm link` needed.
+This is an npm workspace, so `@ptrn/react`, `@ptrn/web`, `@ptrn/icons`, and `@ptrn/styles` are linked from `packages/` automatically. No `npm link` is needed.
 
 ```bash
 npm run build      # build icons, react, then web
@@ -41,14 +41,14 @@ npm run test       # test every workspace that defines a test script
 
 ## Theme
 
-The styles use the USWDS design tokens, exported from the USWDS Design Kit in Figma. There are three USWDS themes: `default`, `project-theme` and `project-theme-dark`. Load the tokens, then one theme:
+The styles use the U.S. Web Design System design tokens, exported from its Design Kit in Figma. There are three themes: `default`, `project-theme` and `project-theme-dark`. Load the tokens, then one theme:
 
 ```css
 @import '@ptrn/styles/tokens.css';
 @import '@ptrn/styles/themes/default.css';
 ```
 
-…or, in React, render the styles provider, which loads every theme. `UIProvider` picks one with `data-uswds-theme` on `<html>`:
+Or, in React, render the styles provider, which loads every theme. `UIProvider` picks one with `data-uswds-theme` on `<html>`:
 
 ```tsx
 import { StylesProvider } from '@ptrn/react/StylesProvider';

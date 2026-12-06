@@ -16,8 +16,8 @@ const OUTLINE_WIDTHS: Record<BadgeDotSize, number> = {
 /**
  * A non-numeric badge used to indicate something new or its current status.
  *
- * React to Web Component: `color`, `size` and `outline` are attributes of the same name, and `children` is the default
- * slot. With slotted content the dot is attached to its top right corner; without, it renders on its own.
+ * How the React props carry over: `color`, `size` and `outline` are attributes of the same name, and `children` is the
+ * default slot. With slotted content the dot is attached to its top right corner; without, it renders on its own.
  *
  * The dot is decorative: say what it means in text next to it, for example in the label of the element it is attached
  * to.

@@ -32,7 +32,7 @@ export type BadgeProps = {
      */
     surfaceBorder?: boolean;
     /**
-     * The context for which the badge is applied.
+     * The element the badge is attached to.
      *
      * Could be a button, link, or any other element that the badge is associated with.
      *
@@ -42,7 +42,7 @@ export type BadgeProps = {
 };
 
 /**
- * Visual indicator for new items within a parent page represented with a numerical count of new items.
+ * A visual indicator that shows the number of new items within a parent page.
  *
  * @example
  *     import { Badge } from '@ptrn/react/Badge';

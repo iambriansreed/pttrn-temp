@@ -6,17 +6,17 @@ import { define } from '../../utils/define';
 import styles from './switch-option.scss';
 
 /**
- * A control that allows users to choose one or more items from a list or turn an feature on or off.
+ * A control that allows users to choose one or more items from a list or turn a feature on or off.
  *
  * If only a switch is needed, consider using the pttrn-switch element directly.
  *
- * React prop to Web Component mapping:
+ * How the React props carry over:
  *
- * - `label`, `description` → attributes of the same name. The switch is named by the label, and by the label and the
- *   description together when there is one.
- * - The props of Switch (`checked`, `disabled`, `name`, `value`, `onChange`) → as on pttrn-switch: the same attributes,
- *   the `pttrn-change` and `change` events, and the form participation.
- * - `style` → the element's own `style`.
+ * - `label` and `description` become attributes of the same name. The switch is named by the label, and by the label and
+ *   the description together when there is one.
+ * - The props of Switch (`checked`, `disabled`, `name`, `value`, `onChange`) work as on pttrn-switch: the same
+ *   attributes, the `pttrn-change` and `change` events, and the form participation.
+ * - `style` becomes the element's own `style` attribute.
  *
  * @fires {CustomEvent<{ checked: boolean }>} pttrn-change - After the user toggles the switch. `detail.checked` is the
  *   new state.

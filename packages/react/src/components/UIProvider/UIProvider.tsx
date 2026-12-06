@@ -6,7 +6,7 @@ import { UIContext, ColorTheme } from '-/utils/uiContext';
 
 export type UIProviderProps = {
     /**
-     * The children elements that will have access to the UI context.
+     * The child elements that can use this context.
      *
      * @required
      */
@@ -14,11 +14,11 @@ export type UIProviderProps = {
 };
 
 /**
- * UIProvider is a React context provider that manages the UI state.
+ * UIProvider is a React context provider that manages the interface state.
  *
- * UI state includes, theme, setTheme, responsive state, aria live messages
+ * That state includes the theme, setTheme, the responsive state and live region messages.
  *
- * This provider should wrap the root of your application to ensure that all components have access to the UI context.
+ * This provider should wrap the root of your application so that all components can use this context.
  *
  * @name UIProvider
  * @phase Utility

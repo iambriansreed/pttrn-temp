@@ -9,8 +9,8 @@ import styles from './segmented-control-item.scss';
  * still names the segment, and shows as a tooltip while the segment is hovered or focused.
  *
  * @element pttrn-segmented-control-item
- * @slot icon - An SVG shown before the label while the segment is not selected.
- * @slot icon-selected - An SVG shown instead while the segment is selected.
+ * @slot icon - An icon shown before the label while the segment is not selected.
+ * @slot icon-selected - An icon shown instead while the segment is selected.
  * @csspart tooltip - The tooltip of an icon-only segment.
  */
 export class PttrnSegmentedControlItem extends PttrnTabListItemBase {

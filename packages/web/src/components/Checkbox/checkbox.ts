@@ -10,19 +10,19 @@ import styles from './checkbox.scss';
 export type CheckboxChangeDetail = { checked: boolean };
 
 /**
- * A control that allows users to choose one or more items from a list or turn an feature on or off. This is the base
+ * A control that allows users to choose one or more items from a list or turn a feature on or off. This is the base
  * element and if used directly you must label it. This will more often be used in the pttrn-checkbox-option or
  * pttrn-checkbox-group element.
  *
- * React prop to Web Component mapping:
+ * How the React props carry over:
  *
- * - `checked`, `indeterminate`, `disabled`, `invalid`, `required`, `name`, `value` → attributes of the same name. The
- *   element is form associated: in a `<form>` it submits `value` under `name` while checked, blocks submission while
- *   required and unchecked, resets with the form and follows a disabled fieldset.
- * - The aria-label prop → the aria-label attribute on the element, passed to the inner checkbox; a `<label for>` or a
- *   wrapping `<label>` names it too.
- * - `onChange(checked, event)` → the `pttrn-change` event (`detail.checked`) and a `change` event, after the user toggles
- *   it. The element keeps its own state, as a native checkbox does, and a user toggle clears `indeterminate`.
+ * - `checked`, `indeterminate`, `disabled`, `invalid`, `required`, `name` and `value` become attributes of the same name.
+ *   The element is form associated: in a `<form>` it submits `value` under `name` while checked, blocks submission
+ *   while required and unchecked, resets with the form and follows a disabled fieldset.
+ * - The `aria-label` prop becomes the element's `aria-label` attribute, passed to the inner checkbox; a `<label for>` or
+ *   a wrapping `<label>` names it too.
+ * - `onChange(checked, event)` becomes the `pttrn-change` event (`detail.checked`) and a `change` event, after the user
+ *   toggles it. The element keeps its own state, as a native checkbox does, and a user toggle clears `indeterminate`.
  *
  * @fires {CustomEvent<{ checked: boolean }>} pttrn-change - After the user toggles the checkbox. `detail.checked` is
  *   the new state.

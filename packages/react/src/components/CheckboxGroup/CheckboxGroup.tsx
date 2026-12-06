@@ -33,7 +33,7 @@ export type CheckboxGroupProps = Omit<FieldControlProps<string[]>, 'readOnly'> &
 };
 
 /**
- * A group of checkboxes that allows users to choose one or more items from a list or turn an feature on or off.
+ * A group of checkboxes that allows users to choose one or more items from a list or turn a feature on or off.
  *
  * For a more complete example with field usage, see the CheckboxGroupField component.
  *

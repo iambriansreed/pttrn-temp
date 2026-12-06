@@ -32,7 +32,7 @@ export type RadioGroupProps = Omit<FieldControlProps, 'readOnly'> & {
 };
 
 /**
- * A group of radios that allows users to choose one or more items from a list or turn an feature on or off.
+ * A group of radios that allows users to choose one option from a list.
  *
  * For a more complete example with field usage, see the RadioGroupField component.
  *

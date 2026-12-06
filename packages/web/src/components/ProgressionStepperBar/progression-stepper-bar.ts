@@ -11,7 +11,7 @@ const whole = (value: number) => (Number.isFinite(value) ? Math.floor(value) : 0
  * The segments are decorative (`aria-hidden`); assistive technology reads only the count, "N of M steps completed.", so
  * put the bar next to the step it measures or under a heading that names the task. The bar is never focusable.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
  * | React           | Web Component                | Note                               |
  * | --------------- | ---------------------------- | ---------------------------------- |

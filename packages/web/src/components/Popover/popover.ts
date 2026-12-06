@@ -13,24 +13,26 @@ export type PopoverToggleDetail = { open: boolean };
 export type PopoverActionDetail = { action: 'primary' | 'secondary' };
 
 /**
- * Brief message that provide additional guidance and helps users perform an action if needed.
+ * Brief message that provides additional guidance and helps users perform an action if needed.
  *
  * Wrap the trigger: `<pttrn-popover header="Title" content="Message"><button>Open</button></pttrn-popover>`. The first
- * child element is the trigger; clicking it opens a panel next to it in the top layer (the Popover API), with an arrow,
- * a close button and up to two actions. Focus moves into the panel and stays there while it is open; the close button
- * and Escape close it and return focus to the trigger, and a click outside closes it.
+ * child element is the trigger; clicking it opens a panel next to it in a popover in the top layer, with an arrow, a
+ * close button and up to two actions. Focus moves into the panel and stays there while it is open; the close button and
+ * Escape close it and return focus to the trigger, and a click outside closes it.
  *
  * The trigger's `aria-describedby` names the panel's text, which the element keeps in a hidden `<span
  * slot="description">` child of its own, because the attribute cannot reach into a shadow root.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `header`, `content` → `header`, `content`
- * - `placement` → `placement`
- * - `disabled` → `disabled`
- * - `refWidth` → `ref-width`
- * - `callToAction`, `secondaryCallToAction` → `action-label`, `secondary-action-label` and the `pttrn-action` event
- * - `children` (a render function given the trigger props) → the default slot; the element wires the trigger itself.
+ * - `header` and `content` become the `header` and `content` attributes
+ * - `placement` becomes the `placement` attribute
+ * - `disabled` becomes the `disabled` attribute
+ * - `refWidth` becomes the `ref-width` attribute
+ * - `callToAction` and `secondaryCallToAction` become the `action-label` and `secondary-action-label` attributes and the
+ *   `pttrn-action` event
+ * - `children` (a render function given the trigger props) becomes the default slot; the element wires the trigger
+ *   itself.
  *
  * @fires {CustomEvent<{ open: boolean }>} pttrn-toggle - After the user opens or closes the popover.
  * @fires {CustomEvent<{ action: 'primary' | 'secondary' }>} pttrn-action - When an action button is clicked.

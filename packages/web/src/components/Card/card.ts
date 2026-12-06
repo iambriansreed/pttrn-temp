@@ -9,12 +9,12 @@ import styles from './card.scss';
  * They are similar in size and shape to playing cards and are intended to encourage users to click or tap to view more
  * details.
  *
- * React prop to Web Component mapping:
+ * How the React props carry over:
  *
- * - `children` → the default slot.
- * - `variant` → `variant` attribute.
- * - Other props (`style`, `role`, aria-labelledby, `data-*`) and `innerRef` → the element itself, which is the card: set
- *   attributes on it and hold a reference to it.
+ * - `children` becomes the default slot.
+ * - `variant` becomes the `variant` attribute.
+ * - Other props (`style`, `role`, `aria-labelledby`, `data-*`) and `innerRef` apply to the element itself, which is the
+ *   card: set attributes on it and hold a reference to it.
  *
  * @element pttrn-card
  * @slot - The content of the card.

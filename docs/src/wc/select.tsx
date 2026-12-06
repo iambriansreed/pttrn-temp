@@ -97,7 +97,7 @@ function SelectWc(props: DemoProps) {
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function selectToHtml(props: Record<string, unknown>) {
     const demo = props as DemoProps;
     const items = (demo.options ?? [])
@@ -139,7 +139,7 @@ export const selectWc: WebComponentDemo = {
     tag: 'pttrn-select',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Choosing an option sets `value` and fires `pttrn-change`; the element submits `name` and `value` with its form. `label`, `helper-text` and `error-message` draw the field around it.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Choosing an option sets `value` and fires `pttrn-change`; the element submits `name` and `value` with its form. `label`, `helper-text` and `error-message` draw the field around it.',
     Wrapper: SelectWc,
     toHtml: selectToHtml,
 };

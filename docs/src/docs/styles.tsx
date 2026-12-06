@@ -1,15 +1,17 @@
 import { Page } from 'components/Page';
 import { Syntax } from 'components/Syntax';
+import { EXTERNAL_LINK_PROPS } from 'utils/externalLink';
 
 export function Stylesheets() {
     return (
         <Page>
             <h3>Style</h3>
             <p>
-                The styles use the USWDS design tokens, exported from the USWDS Design Kit in Figma as CSS variables.
-                There are three USWDS themes: <code>default</code>, <code>project-theme</code> and{' '}
+                The styles use the U.S. Web Design System design tokens, exported from its Design Kit in Figma as custom
+                properties. There are three themes: <code>default</code>, <code>project-theme</code> and{' '}
                 <code>project-theme-dark</code>. The page uses <code>default</code> until a{' '}
-                <code>data-uswds-theme</code> attribute picks another one, on the html tag or on any element.
+                <code>data-uswds-theme</code> attribute picks another one, on the <code>html</code> element or on any
+                other element.
             </p>
             <div>
                 <Syntax code='<html data-uswds-theme="project-theme-dark">' language="html" />
@@ -44,17 +46,17 @@ createRoot(document.getElementById('root')!).render(
                 language="typescript"
             />
 
-            <h3>CSS Variables Plugin</h3>
+            <h3>Custom Properties Plugin</h3>
             <p>
-                For pttrn UI development we use{' '}
-                <a href="https://marketplace.visualstudio.com/items?itemName=vunguyentuan.vscode-css-variables">
+                For pttrn interface work we use the{' '}
+                <a
+                    href="https://marketplace.visualstudio.com/items?itemName=vunguyentuan.vscode-css-variables"
+                    {...EXTERNAL_LINK_PROPS}
+                >
                     CSS Variable Autocomplete
                 </a>{' '}
-                extension to help with CSS variable autocompletion.
-            </p>
-            <p>
-                It&apos;s super helpful when you&apos;re working with CSS variables and need to include the exact name
-                of the variable.
+                extension, which completes custom property names as you type. It helps when you need the exact name of a
+                custom property.
             </p>
         </Page>
     );

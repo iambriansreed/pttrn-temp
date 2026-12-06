@@ -23,7 +23,7 @@ function BreadcrumbWc({ items = [], variant, scrollLimit }: Partial<BreadcrumbPr
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function breadcrumbToHtml({ items = [], variant, scrollLimit }: Partial<BreadcrumbProps>) {
     const attrs = [
         variantAttr(variant) && `variant="${variantAttr(variant)}"`,
@@ -58,7 +58,7 @@ export const breadcrumbWc: WebComponentDemo = {
     tag: 'pttrn-breadcrumb',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
     Wrapper: BreadcrumbWc,
     toHtml: breadcrumbToHtml,
 };

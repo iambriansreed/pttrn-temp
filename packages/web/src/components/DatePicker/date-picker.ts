@@ -44,7 +44,7 @@ export function parseUsDate(text: string | null | undefined) {
  * dialog holding a `pttrn-calendar` on the month of the value, which takes focus; choosing a day closes it unless
  * `keep-open` is set. A click outside or Escape closes it too. Disabled or read-only, there is no toggle.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
  * | React                   | Web Component                           | Note                                                |
  * | ----------------------- | --------------------------------------- | --------------------------------------------------- |

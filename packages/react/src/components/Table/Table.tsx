@@ -123,7 +123,7 @@ export type TableProps<R extends TableRow> = {
  *                 nickname: 'The Last Frontier',
  *             },
  *         ]}
- *         title="U.S. States — Capitals & Quick Facts"
+ *         title="U.S. States: Capitals and Quick Facts"
  *     />;
  *
  * @name Table

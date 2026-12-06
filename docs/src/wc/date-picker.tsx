@@ -56,7 +56,7 @@ function DatePickerWc({ onChange, ...props }: Props) {
 
 const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-/** The HTML a Web Component user writes for the current demo state; the demo's random id is left out. */
+/** The markup a Web Component user writes for the current demo state; the demo's random id is left out. */
 function datePickerToHtml(props: Props) {
     const attrs = Object.entries({ ...attributes(props), id: undefined })
         .filter(([name, value]) => value !== undefined && (value !== '' || FLAGS.includes(name)))
@@ -79,7 +79,7 @@ export const datePickerWc: WebComponentDemo = {
     tag: 'pttrn-date-picker',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. It is a form control: in a form it submits the mm/dd/yyyy text under its `name`.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. It is a form control: in a form it submits the mm/dd/yyyy text under its `name`.',
     Wrapper: DatePickerWc,
     toHtml: datePickerToHtml,
 };

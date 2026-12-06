@@ -31,8 +31,7 @@ export type PaginationProps = {
 };
 
 /**
- * A navigation component that allows customers to move between a range of listed content within a page into smaller
- * multiple micro pages.
+ * A navigation component that splits a long list of content into smaller pages and lets customers move between them.
  *
  * @example
  *     import { Pagination } from '@ptrn/react/Pagination';

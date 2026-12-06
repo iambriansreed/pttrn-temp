@@ -5,8 +5,8 @@ type ReactiveElementClass = CustomElementConstructor & {
 };
 
 /**
- * Registers a custom element unless the tag is already taken, so loading the package twice (for example the CDN bundle
- * plus a bundler build) does not throw.
+ * Registers a custom element unless the tag is already taken, so loading the package twice (for example the hosted
+ * script plus a bundler build) does not throw.
  *
  * It also gives every element React's meaning for a removed attribute. Lit sets a property to null when its attribute
  * is removed, not back to the default the constructor gave it, so `variant` or `size` would render as nothing, where

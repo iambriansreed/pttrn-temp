@@ -9,7 +9,7 @@ export type GridProps = {
      */
     children: ReactNode;
     /**
-     * The number of columns in the grid or an array of column widths in fractions or other CSS units.
+     * The number of columns in the grid, or an array of column widths in fractions or other units.
      *
      * Values may be "100px, auto, 2fr, 20%" for four columns with specific widths.
      *
@@ -50,12 +50,12 @@ export function Grid({ columns = 1, children, gap, style, minColumnWidth = 'auto
     let gridTemplateColumns = `repeat(auto-fit, minmax(${minColumnWidth}, 1fr))`;
 
     // If columns is an array, map it to a string of fractions. A bare `fr` track never shrinks below its content's
-    // minimum width, so a wide input or label pushes the row past the container; `minmax(0, …)` keeps the ratio.
+    // minimum width, so a wide input or label pushes the row past the container; `minmax(0, ...)` keeps the ratio.
     if (Array.isArray(columns))
         gridTemplateColumns =
             columns?.map((width) => (typeof width === 'string' ? width : `minmax(0, ${width}fr)`)).join(' ') || 'auto';
     // With a minimum width, `columns` is the most per row: a column that would be narrower than minColumnWidth wraps
-    // to the next row, and min(100%, …) keeps a single column inside a container narrower than the minimum.
+    // to the next row, and min(100%, ...) keeps a single column inside a container narrower than the minimum.
     else if (minColumnWidth !== 'auto') {
         const gapSize = numToSizingVar(gap) || '0px';
         gridTemplateColumns = `repeat(auto-fill, minmax(min(100%, max(${minColumnWidth}, calc((100% - ${columns - 1} * ${gapSize}) / ${columns}))), 1fr))`;

@@ -32,10 +32,10 @@ export type AvatarProps = CommonProps<'disabled'> & {
      */
     color?: ColorVariant;
     /**
-     * Customizable initials to display in the avatar limited to 2 characters.
+     * Custom initials to show in the avatar, up to 2 characters.
      *
      * By default, initials are the first letters of the first two words in the name. For a single-word name, only one
-     * initial is shown. Names with three or more words, only the first two initials are used.
+     * initial is shown. For a name with three or more words, only the first two initials are used.
      *
      * @example
      *     AG;
@@ -50,7 +50,7 @@ export type AvatarProps = CommonProps<'disabled'> & {
      */
     showIcon?: boolean;
     /**
-     * The url to the image to display in the avatar.
+     * The web address of the image to show in the avatar.
      *
      * When provided the image will be displayed instead of the icon or initials.
      *
@@ -79,7 +79,7 @@ export type AvatarProps = CommonProps<'disabled'> & {
 };
 
 /**
- * An avatar is a visual representation of a user or entity. It can be used to display an initials, icon, or image.
+ * An avatar is a visual representation of a user or entity. It can show initials, an icon or an image.
  *
  * @example
  *     import { Avatar } from '@ptrn/react/Avatar';
@@ -97,7 +97,7 @@ export type AvatarProps = CommonProps<'disabled'> & {
  *         hideTooltip={true}
  *     />;
  *
- * @exampleDescription The image if provided is displayed first, followed by the icon if provided, and finally the initials. If no initials are provided, the first two letters of the name will be used as initials.
+ * @exampleDescription The image shows first if provided, then the icon if provided, and last the initials. If no initials are provided, they come from the first two words of the name.
  *
  * @name Avatar
  * @phase Stable

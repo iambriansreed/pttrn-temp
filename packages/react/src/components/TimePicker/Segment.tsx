@@ -13,7 +13,7 @@ export type TimePickerSegmentProps<T extends string> = {
     disabled?: boolean;
     /** Marks the segment aria-invalid, so it is announced as invalid when it takes focus. */
     invalid?: boolean;
-    /** The segment's DOM id. Defaults to name; the TimePicker passes its own id so two pickers never share one. */
+    /** The segment's id. Defaults to name; the TimePicker passes its own id so two pickers never share one. */
     id?: string;
     name: string;
     readOnly?: boolean;
@@ -100,7 +100,7 @@ export function TimePickerSegment<T extends string>({
 
     const handleInputKeyDown = useCallback(
         (event: React.KeyboardEvent) => {
-            // Prevent default behavior for all keys - we handle them manually
+            // Prevent default behavior for all keys: we handle them manually
             if (
                 handleKeyDown({
                     ArrowRight: () => {

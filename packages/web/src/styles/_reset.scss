@@ -2,7 +2,7 @@
 // element `@use`s this to carry its own. Both load the same file from @ptrn/styles.
 @forward 'pkg:@ptrn/styles/reset';
 
-// An element's own `:host { display: … }` outranks the browser's `[hidden] { display: none }`, so without this the
+// An element's own `:host { display: ... }` outranks the browser's `[hidden] { display: none }`, so without this the
 // `hidden` attribute would not hide it.
 :host([hidden]) {
     display: none !important;

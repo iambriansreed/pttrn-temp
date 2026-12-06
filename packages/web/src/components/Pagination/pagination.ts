@@ -22,12 +22,12 @@ export type PaginationChangeDetail = { value: number };
  * `pttrn-change` and is announced as "Page N of M". The element is the group: name it with `aria-label`. With one page
  * nothing renders.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `numPages` → `num-pages`
- * - `value` → `value`
- * - `onChange` → the `pttrn-change` event
- * - Aria attributes (`aria-label`) → on the element, which is the group
+ * - `numPages` becomes the `num-pages` attribute
+ * - `value` becomes the `value` attribute
+ * - `onChange` becomes the `pttrn-change` event
+ * - Accessibility attributes (`aria-label`) go on the element, which is the group
  *
  * @fires {CustomEvent<{ value: number }>} pttrn-change - After the user moves to another page. `detail.value` is the
  *   new page; the element's `value` is already updated.

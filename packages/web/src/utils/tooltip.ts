@@ -33,7 +33,7 @@ export class TooltipController implements ReactiveController {
         this.hide();
     }
 
-    /** Wire these to the trigger: `@mouseover=${tooltip.show} @mouseleave=${tooltip.hide} @focus=… @blur=…`. */
+    /** Wire these to the trigger: `@mouseover=${tooltip.show} @mouseleave=${tooltip.hide} @focus=... @blur=...`. */
     readonly show = (event: Event) => {
         const tooltip = this._element();
         if (!tooltip) return;

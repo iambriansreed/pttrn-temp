@@ -9,13 +9,13 @@ import styles from './menu.scss';
  * the items follow a pattern, give the element that role (`role="menu"` with `role="menuitem"` items, `role="listbox"`
  * with `role="option"` items) and name it with `label`.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `children` → the default slot
- * - `label` → `label` (the element's `aria-label`)
- * - `role` → `role` on the element
- * - `width` → `width` (any CSS width)
- * - `as` → no counterpart: give the element the role the other tag would have (`role="navigation"` for `nav`)
+ * - `children` becomes the default slot
+ * - `label` becomes the `label` attribute (the element's `aria-label`)
+ * - `role` becomes the `role` attribute on the element
+ * - `width` becomes the `width` attribute (any width)
+ * - `as` has no counterpart: give the element the role the other tag would have (`role="navigation"` for `nav`)
  *
  * @element pttrn-menu
  * @slot - `pttrn-list-item` and `pttrn-divider` elements.
@@ -30,7 +30,7 @@ export class PttrnMenu extends LitElement {
 
     /** Names the menu for assistive technology; needed with `role="menu"` or `role="listbox"`. */
     declare label: string;
-    /** The width of the panel, as a CSS length. Defaults to 332px, never wider than its container. */
+    /** The width of the panel, as a length. Defaults to 332px, never wider than its container. */
     declare width: string;
 
     /** The attributes the element set itself, so it removes only its own. */

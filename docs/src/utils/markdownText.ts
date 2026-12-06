@@ -1,8 +1,8 @@
 import { kebabCase } from 'src/utils/kebabCase';
 
 /**
- * The text a reader sees in a line of markdown: links, images, code spans, emphasis and HTML tags are reduced to their
- * text. Used for heading ids and for the search index, so both read headings the same way.
+ * The text a reader sees in a line of markdown: links, images, code spans, emphasis and tags are reduced to their text.
+ * Used for heading ids and for the search index, so both read headings the same way.
  */
 export function markdownText(markdown: string): string {
     return markdown

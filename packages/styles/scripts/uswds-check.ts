@@ -108,7 +108,7 @@ function cssColor(text: string): string | null {
     return null;
 }
 
-/** `usa.color.<family>.<grade>[v]` → value, from every `$system-color-*` map plus the global colors. */
+/** `usa.color.<family>.<grade>[v]` to its value, from every `$system-color-*` map plus the global colors. */
 function uswdsColors(dir: string) {
     const colors = new Map<string, string>();
     const colorDir = path.join(dir, 'packages/uswds-core/src/styles/tokens/color');
@@ -143,7 +143,7 @@ function uswdsColors(dir: string) {
     return colors;
 }
 
-/** `usa.spacing.<unit>` → px, from `$system-spacing` (`spacing-multiple(n)` is n × 8px). Negatives are skipped. */
+/** `usa.spacing.<unit>` to pixels, from `$system-spacing` (`spacing-multiple(n)` is n × 8px). Negatives are skipped. */
 function uswdsSpacing(dir: string) {
     const spacing = new Map<string, string>();
     const file = path.join(dir, 'packages/uswds-core/src/styles/tokens/units/spacing.scss');
@@ -160,7 +160,7 @@ function uswdsSpacing(dir: string) {
     return spacing;
 }
 
-/** `usa.font-size.<step>` → px, from `$system-type-scale`. */
+/** `usa.font-size.<step>` to pixels, from `$system-type-scale`. */
 function uswdsTypeScale(dir: string) {
     const sizes = new Map<string, string>();
     const file = path.join(dir, 'packages/uswds-core/src/styles/tokens/font/type-scale.scss');

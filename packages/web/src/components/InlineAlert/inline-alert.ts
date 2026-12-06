@@ -23,12 +23,12 @@ const VARIANT_ICON: Record<AlertVariant, string> = {
  * Inline alerts provide contextual feedback messages for typical user actions with a handful of available and flexible
  * alert messages.
  *
- * React prop to Web Component mapping:
+ * How the React props carry over:
  *
- * - `label` → `label` attribute, or the text in the default slot.
- * - `variant`, `owner` → attributes of the same name.
- * - `id` → `id` on the element. The element holds the alert, so a field's aria-describedby or aria-errormessage can point
- *   at it.
+ * - `label` becomes the `label` attribute, or the text in the default slot.
+ * - `variant` and `owner` become attributes of the same name.
+ * - `id` becomes the `id` attribute on the element. The element holds the alert, so a field's aria-describedby or
+ *   aria-errormessage can point at it.
  *
  * @element pttrn-inline-alert
  * @slot - The message. Text here takes the place of `label`.

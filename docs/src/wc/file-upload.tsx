@@ -14,7 +14,7 @@ type Props = Partial<FileUploadProps>;
 const EXAMPLE = {
     accept: 'image/png, image/gif, image/svg+xml, image/jpeg',
     'max-file-size': 1,
-    'upload-subtitle': 'SVG, PNG, JPG or GIF (max. 1MB)',
+    'upload-subtitle': 'SVG, PNG, JPG or GIF (up to 1MB)',
 };
 
 const flag = (on?: boolean) => (on ? '' : undefined);
@@ -71,7 +71,7 @@ function FileUploadWc({ dragAndDrop, multipleFiles }: Props) {
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function fileUploadToHtml({ dragAndDrop, multipleFiles }: Props) {
     const attrs = [
         'name="attachments"',
@@ -108,7 +108,7 @@ export const fileUploadWc: WebComponentDemo = {
     tag: 'pttrn-file-upload',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. It is a form control: in a form it submits the accepted files under its `name`.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. It is a form control: in a form it submits the accepted files under its `name`.',
     Wrapper: FileUploadWc,
     toHtml: fileUploadToHtml,
 };

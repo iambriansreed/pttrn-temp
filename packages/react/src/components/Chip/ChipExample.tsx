@@ -73,7 +73,7 @@ export const presets: Preset<ChipProps>[] = [
             trailingBadge: undefined,
         },
         designPattern:
-            'A dynamic action element that helps trigger and perform an action for the customer. A supplement option to buttons. ',
+            'An action element that helps the customer start and perform an action. An alternative to buttons.',
     },
     {
         label: 'Filter Chip',
@@ -83,7 +83,7 @@ export const presets: Preset<ChipProps>[] = [
             trailingIcon: 'KeyboardArrowDown',
             trailingBadge: undefined,
         },
-        designPattern: 'Short form descriptive words that filter out content or represent active filter setting.',
+        designPattern: 'Short descriptive words that filter content or show an active filter setting.',
     },
     {
         label: 'Input Chip',
@@ -94,7 +94,7 @@ export const presets: Preset<ChipProps>[] = [
             trailingBadge: undefined,
         },
         designPattern:
-            'A range of short form key words or pieces of information a customer enters within multi entry field.',
+            'Short keywords or pieces of information a customer enters in a field that takes more than one entry.',
     },
     {
         label: 'Suggest Chip',
@@ -104,7 +104,7 @@ export const presets: Preset<ChipProps>[] = [
             trailingIcon: undefined,
             trailingBadge: undefined,
         },
-        designPattern: 'Dynamically generated options that are suggested to the customer as responses or prompts. ',
+        designPattern: 'Dynamically generated options that are suggested to the customer as responses or prompts.',
     },
 ];
 

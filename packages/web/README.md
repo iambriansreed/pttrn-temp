@@ -65,7 +65,7 @@ One line per component, in name order:
 - `pttrn-tooltip`
 - `pttrn-txt`
 
-## Use it from a CDN
+## Use the hosted files
 
 No build step. Load the `@ptrn/styles` tokens and a theme so the elements pick up the design tokens, then the elements.
 
@@ -94,13 +94,13 @@ npm install @ptrn/web
 import '@ptrn/web/Accordion'; // registers pttrn-accordion and pttrn-accordion-item
 ```
 
-Importing a component registers its elements, and loading a module twice is safe. Import from `@ptrn/web` to register everything. Bundlers get one ES module per component with `lit` left external so it is deduplicated.
+Importing a component registers its elements, and loading a module twice is safe. Import from `@ptrn/web` to register everything. Bundlers get one JavaScript module per component with `lit` left external so it is deduplicated.
 
 ## The Custom Elements Manifest
 
 The build writes `dist/custom-elements.json`, a [Custom Elements Manifest](https://custom-elements-manifest.open-wc.org)
-of every element: tags, attributes, properties, events, slots and CSS parts, from the element sources. `package.json`
-points to it through `customElements`, so editors with manifest support autocomplete the tags, the docs site renders its
+of every element: tags, attributes, properties, events, slots and parts, from the element sources. `package.json` points
+to it through `customElements`, so editors with manifest support autocomplete the tags, the docs site renders its
 Elements tables from it, and tooling can import it as `@ptrn/web/custom-elements.json`.
 
 ## Accordion

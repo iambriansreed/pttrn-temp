@@ -35,7 +35,7 @@ function InputPhoneWc(props: Partial<InputPhoneProps>) {
     return <PttrnInputPhone {...defined(inputPhoneAttributes(props))} ref={ref} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 const inputPhoneToHtml = (props: Record<string, unknown>) =>
     elementHtml('pttrn-input-phone', inputPhoneAttributes(props as Partial<InputPhoneProps>));
 
@@ -53,8 +53,8 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 <script type="module">
     const phone = document.querySelector('pttrn-input-phone');
     phone.addEventListener('pttrn-change', (event) => console.log(event.detail.value, event.detail.countryCode));
-    // Optional decorative flags: any string, DOM node or Lit template per country.
-    phone.renderFlag = (code) => String.fromCodePoint(...[...code].map((c) => 0x1f1a5 + c.charCodeAt(0)));
+    // Optional: shown beside each country, such as a flag image. Any string, node or Lit template; here, the country code.
+    phone.renderFlag = (code) => code;
 </script>`;
 
 export const inputPhoneWc: WebComponentDemo = {

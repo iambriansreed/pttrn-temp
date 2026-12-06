@@ -41,7 +41,7 @@ function FileUploadItemWc(props: Props) {
 
 const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function fileUploadItemToHtml(props: Props) {
     const attrs = Object.entries(attributes(props))
         .filter(
@@ -72,7 +72,7 @@ export const fileUploadItemWc: WebComponentDemo = {
     tag: 'pttrn-file-upload-item',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The cancel button fires `pttrn-cancel` with the file name.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The cancel button fires `pttrn-cancel` with the file name.',
     Wrapper: FileUploadItemWc,
     toHtml: fileUploadItemToHtml,
 };

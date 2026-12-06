@@ -34,12 +34,7 @@ function SkeletonTextTransition({
     }, [loadingTimeout]);
     return (
         <Component {...props}>
-            {loaded && (
-                <p>
-                    Synergetic actionables turn the ship, or vertical integration, offerings locked and loaded, so get
-                    buy-in.
-                </p>
-            )}
+            {loaded && <p>The text has finished loading, so it now shows in place of the skeleton lines.</p>}
         </Component>
     );
 }

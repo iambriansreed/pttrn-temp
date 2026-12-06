@@ -53,7 +53,7 @@ export type PopoverProps = CommonProps<'disabled'> &
     };
 
 /**
- * Brief message that provide additional guidance and helps users perform an action if needed.
+ * A brief message that gives extra guidance and helps users perform an action if needed.
  *
  * @example
  *     import { Popover } from '@ptrn/react/Popover';

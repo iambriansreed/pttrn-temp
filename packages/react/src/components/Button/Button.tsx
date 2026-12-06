@@ -68,7 +68,7 @@ export type ButtonProps<As extends ElementType = ElementType> = CommonProps<'ari
      * If `ReactNode` is passed, it will override the default button content. (Not recommended)
      */
     children?: ReactNode;
-    /** The tool tip text that appears when hovered. */
+    /** The tooltip text that appears on hover. */
     tooltip?: string;
     /** The function to call when the button is clicked. */
     onClick?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;

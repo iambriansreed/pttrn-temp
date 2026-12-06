@@ -22,7 +22,7 @@ export type ProgressCircleProps = {
 };
 
 /**
- * Rotating circle or pill that indicates the status or state of completion for a process that’s part of a user flow.
+ * A rotating circle or pill that shows the status or completion of a process that is part of a user flow.
  *
  * @example
  *     import { ProgressCircle } from '@ptrn/react/ProgressCircle';

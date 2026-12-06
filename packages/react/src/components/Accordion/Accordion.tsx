@@ -63,8 +63,8 @@ export type AccordionProps = {
 };
 
 /**
- * A vertical stack of collapsible panels or that allows customers to expand or collapse each panel individually to
- * reveal or hide their content.
+ * A vertical stack of collapsible panels. Customers can expand or collapse each panel on its own to show or hide its
+ * content.
  *
  * @example
  *     import { Accordion } from '@ptrn/react/Accordion';

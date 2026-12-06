@@ -6,7 +6,7 @@ export type SegmentedControlOption = Omit<TabOption, 'badge'>;
 export type SegmentedControlProps = TabListProps<SegmentedControlOption>;
 
 /**
- * Navigation tool that organizes content across different screens and views.
+ * A navigation tool that organizes content across different screens and views.
  *
  * @example
  *     import { SegmentedControl } from '@ptrn/react/SegmentedControl';

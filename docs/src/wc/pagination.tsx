@@ -22,7 +22,7 @@ function PaginationWc({ numPages, value, onChange }: Partial<PaginationProps>) {
     return <PttrnPagination aria-label="Pagination" num-pages={numPages} ref={ref} value={value} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function paginationToHtml({ numPages, value }: Partial<PaginationProps>) {
     const attrs = [
         'aria-label="Pagination"',
@@ -46,7 +46,7 @@ export const paginationWc: WebComponentDemo = {
     tag: 'pttrn-pagination',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Moving to a page sets `value` and fires `pttrn-change`; the element is the group, so name it with `aria-label`.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Moving to a page sets `value` and fires `pttrn-change`; the element is the group, so name it with `aria-label`.',
     Wrapper: PaginationWc,
     toHtml: paginationToHtml,
 };

@@ -24,12 +24,12 @@ const FOLD_AFTER = 5;
  * Every page but the last is a link; the last is the current page, as text marked `aria-current`. With more than five
  * pages the middle ones fold into a "Show N more pages" menu button. With fewer than two pages nothing renders.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `items` → `pttrn-breadcrumb-item` children, each with `label` and `href`
- * - `variant` → `variant` (`subtle`, `subtle-inverse`; the link color)
- * - `scrollLimit` → `scroll-limit`
- * - `id` → `id` on the element (the menu's id is internal)
+ * - `items` becomes `pttrn-breadcrumb-item` child elements, each with `label` and `href`
+ * - `variant` becomes the `variant` attribute (`subtle`, `subtle-inverse`; the link color)
+ * - `scrollLimit` becomes the `scroll-limit` attribute
+ * - `id` becomes the `id` attribute on the element (the menu's id is internal)
  *
  * @element pttrn-breadcrumb
  * @slot - `pttrn-breadcrumb-item` elements, first page first.

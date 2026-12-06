@@ -12,13 +12,14 @@ export type FabPlacement = 'bottom-left' | 'bottom-right' | 'top-left' | 'top-ri
  * A button that highlights a primary action that is elevated above the body content of a page; normally fixed to the
  * bottom right of a screen.
  *
- * React prop to Web Component mapping:
+ * How the React props carry over:
  *
- * - `label`, `tooltip`, `size`, `variant`, `placement`, `container` → attributes of the same name.
- * - `icon` → `slot="icon"`; `iconOnly` → `icon-only` (ignored without an icon), which rounds the button.
- * - `as="a"` → `href` (and `target`): the element renders a link.
- * - The aria-label prop → the aria-label attribute on the element, passed to the inner button.
- * - `onClick` → the native `click` event.
+ * - `label`, `tooltip`, `size`, `variant`, `placement` and `container` become attributes of the same name.
+ * - `icon` becomes `slot="icon"`; `iconOnly` becomes the `icon-only` attribute (ignored without an icon), which rounds
+ *   the button.
+ * - `as="a"` becomes the `href` attribute (and `target`): the element renders a link.
+ * - The `aria-label` prop becomes the `aria-label` attribute on the element, passed to the inner button.
+ * - `onClick` becomes the native `click` event.
  *
  * The element itself is the positioned box: it sits in a corner of its nearest positioned ancestor
  * (`container="local"`) or of the viewport (`container="page"`).

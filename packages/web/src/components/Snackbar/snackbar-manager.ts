@@ -7,14 +7,14 @@ import type { PttrnSnackbar } from './snackbar';
 const SEND_EVENT = 'pttrn-snackbar-send';
 const CLEAR_EVENT = 'pttrn-snackbar-clear';
 
-/** What `sendSnackbar` takes: the snackbar's settings, with `icon` as SVG markup. */
+/** What `sendSnackbar` takes: the snackbar's settings, with `icon` as `<svg>` markup. */
 export type SendSnackbarOptions = {
     text: string;
     timeout?: number;
     closeButton?: boolean;
     closeButtonLabel?: string;
     disableFocusTrap?: boolean;
-    /** The SVG markup of a decorative icon. */
+    /** The `<svg>` markup of a decorative icon. */
     icon?: string;
     /** Called when the snackbar closes. */
     onClose?: () => void;
@@ -36,10 +36,10 @@ export function clearSnackbar() {
 /**
  * Shows the snackbars `sendSnackbar()` asks for, one at a time, as React's SnackbarManager does. Put one on the page.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `defaultTimeout` → `default-timeout`
- * - `sendSnackbar`, `clearSnackbar` → the functions of the same names, exported by `@ptrn/web/Snackbar`
+ * - `defaultTimeout` becomes the `default-timeout` attribute
+ * - `sendSnackbar` and `clearSnackbar` become the functions of the same names, exported by `@ptrn/web/Snackbar`
  *
  * @element pttrn-snackbar-manager
  */

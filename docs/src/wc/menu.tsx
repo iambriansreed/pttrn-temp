@@ -20,12 +20,12 @@ import { WebComponentDemo } from 'src/wc/types';
 
 const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-/** A raw `@ptrn/icons` SVG in a list item's `leading` slot. */
+/** A raw `@ptrn/icons` icon in a list item's `leading` slot. */
 const leading = (svg: string) => svg.trim().replace('<svg', '<svg slot="leading" aria-hidden="true"');
 
 type DemoProps = Partial<MenuProps> & { 'data-dark-mode'?: boolean };
 
-/** The menu the React demo renders (MenuExample.tsx), as HTML, for a given dark mode switch state. */
+/** The menu the React demo renders (MenuExample.tsx), as markup, for a given dark mode switch state. */
 function menuItems(darkModeOn: boolean) {
     return `<pttrn-list-item label="Michael Scott" sub-text="michael.scott@email.com">
     <pttrn-avatar slot="leading" image="/avatar-01.png" name="Michael Scott"></pttrn-avatar>
@@ -57,7 +57,7 @@ const menuAttributes = ({ label, role, width }: DemoProps) =>
         .join(' ');
 
 /**
- * The React demo rendered as the elements. The markup is the same HTML the generator writes, so the preview and the
+ * The React demo rendered as the elements. The markup is the same as what the generator writes, so the preview and the
  * code agree; the dark mode switch and the log out item are wired as in the React demo.
  */
 function MenuWc(props: DemoProps) {
@@ -87,7 +87,7 @@ function MenuWc(props: DemoProps) {
     return <div dangerouslySetInnerHTML={{ __html: html }} ref={ref} style={{ display: 'contents' }} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function menuToHtml(props: Record<string, unknown>) {
     const demo = props as DemoProps;
     return `<pttrn-menu ${menuAttributes(demo)}>\n${menuItems(!!demo['data-dark-mode'])}\n</pttrn-menu>`;
@@ -106,7 +106,7 @@ export const menuWc: WebComponentDemo = {
     tag: 'pttrn-menu',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Fill the menu with `pttrn-list-item` and `pttrn-divider` elements, and give it a `role` and a `label` when the items follow a menu or listbox pattern.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Fill the menu with `pttrn-list-item` and `pttrn-divider` elements, and give it a `role` and a `label` when the items follow a menu or listbox pattern.',
     Wrapper: MenuWc as ComponentType<any>,
     toHtml: menuToHtml,
 };

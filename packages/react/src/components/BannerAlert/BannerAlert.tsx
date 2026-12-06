@@ -15,7 +15,7 @@ export type BannerAlertProps = {
      */
     variant?: AlertVariant;
     /**
-     * The function to call when the banner alert is closed. If not included the close button will not be displayed.
+     * The function to call when the banner alert is closed. If not included, the close button is not shown.
      *
      * @type () => void
      */
@@ -34,13 +34,13 @@ export type BannerAlertProps = {
      */
     body: string;
     /**
-     * This property may be undefined or an object containing required CallToActionButton properties.
+     * Leave it out, or pass an object with the required CallToActionButton properties.
      *
      * @type CallToActionButton
      */
     callToAction?: CallToActionButton;
     /**
-     * Is the alert elevated. If true a drop shadow is added.
+     * Whether the alert is elevated. If true, a drop shadow is added.
      *
      * @default false
      */
@@ -48,8 +48,7 @@ export type BannerAlertProps = {
 };
 
 /**
- * A visual and contextual message used to communicate an important message or notification to users relating to a
- * status or the body content of a page.
+ * A message that tells users something important about a status or the body content of a page.
  *
  * @example
  *     import { BannerAlert } from '@ptrn/react/BannerAlert';

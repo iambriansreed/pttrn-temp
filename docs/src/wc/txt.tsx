@@ -8,7 +8,7 @@ import { WebComponentDemo } from 'src/wc/types';
 /** The element as a React component for the demo. A boolean attribute is '' for on and undefined for off. */
 const PttrnTxt = 'pttrn-txt' as unknown as ComponentType<any>;
 
-/** The demo state as attributes, in the order the HTML shows them; defaults are left out. */
+/** The demo state as attributes, in the order the markup shows them; defaults are left out. */
 const attributes = ({ as, variant, skeletonLines, inherit, id }: Partial<TxtProps>) => ({
     id: id || undefined,
     as: typeof as === 'string' && as !== 'span' ? as : undefined,
@@ -28,7 +28,7 @@ function nodeToHtml(node: unknown): string {
     return renderToStaticMarkup(node as ReactElement);
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function txtToHtml({ children, ...props }: Partial<TxtProps>) {
     const attrs = Object.entries(attributes(props))
         .filter(([, value]) => value !== undefined)
@@ -47,7 +47,7 @@ export const txtWc: WebComponentDemo = {
     tag: 'pttrn-txt',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
     Wrapper: TxtWc,
     toHtml: txtToHtml,
 };

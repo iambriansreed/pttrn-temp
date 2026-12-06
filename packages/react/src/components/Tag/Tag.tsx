@@ -31,7 +31,7 @@ export type TagProps = {
 };
 
 /**
- * A non-interactive visual indicators to draw attention or categorization of a component.
+ * A non-interactive visual indicator that draws attention to a component or shows its category.
  *
  * @example
  *     import { Tag } from '@ptrn/react/Tag';

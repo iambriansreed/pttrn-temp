@@ -19,7 +19,7 @@ async function main() {
 
     fs.readdirSync(path.resolve('./src/components'), { withFileTypes: true }).forEach((dirent) => {
         if (!dirent.isDirectory() && dirent.name !== '.DS_Store') {
-            errors.push(`❌ ${dirent.name} is in the components directory but is not a directory. Please remove it.`);
+            errors.push(`${dirent.name} is in the components directory but is not a directory. Please remove it.`);
             return;
         }
 
@@ -29,7 +29,7 @@ async function main() {
     const hasExports = !!packageJsonData.exports;
 
     if (!hasExports) {
-        errors.push('❌ package.json does not have an "exports" field. Please add it.');
+        errors.push('package.json does not have an "exports" field. Please add it.');
     }
 
     componentsMeta.forEach(({ name, slug, phase }) => {
@@ -46,7 +46,7 @@ async function main() {
                     return entry === value || (typeof entry === 'object' && entry !== null && entry.default === value);
                 })
             ) {
-                errors.push(`❌ ${name} is not exported properly in package.json. Please add it to the exports.`);
+                errors.push(`${name} is not exported properly in package.json. Please add it to the exports.`);
                 return;
             }
         }
@@ -56,13 +56,13 @@ async function main() {
         const content = fs.readFileSync(path.resolve(`./src/components/${name}/${name}.tsx`), 'utf-8');
 
         if (!fs.existsSync(indexPath)) {
-            errors.push(`❌ ${name} does not have an index.tsx file. Please create one.`);
+            errors.push(`${name} does not have an index.tsx file. Please create one.`);
             return;
         }
 
         // ensure the component file doesn't have any console logs/info that have been ignored
         if (content.includes('console.') && content.includes('no-console')) {
-            errors.push(`❌ ${name} has console logging. Please remove them.`);
+            errors.push(`${name} has console logging. Please remove them.`);
             return;
         }
 
@@ -86,19 +86,19 @@ async function main() {
             !hasDataOwnerName &&
             !hasOwnerName
         ) {
-            errors.push(`❌ ${name} does not have a data-pttrn attribute. Please add it to the component.`);
+            errors.push(`${name} does not have a data-pttrn attribute. Please add it to the component.`);
         }
 
         if (sassName && sassName !== slug && sassName !== 'base') {
-            errors.push(`❌ ${name} sass name does not match component slug "${sassName}"`);
+            errors.push(`${name} sass name does not match component slug "${sassName}"`);
         }
 
         if (hasFunctionName) {
-            errors.push(`❌ ${name} should not have a pttrnName property`);
+            errors.push(`${name} should not have a pttrnName property`);
         }
 
         if (hasDefaultDescription) {
-            errors.push(`❌ ${name} does not have a proper description`);
+            errors.push(`${name} does not have a proper description`);
         }
 
         // lint component Properties
@@ -114,7 +114,7 @@ async function main() {
 
             if (duplicatePropertyNames.length > 0) {
                 errors.push(
-                    `❌ ${name} has duplicate property names: ${duplicatePropertyNames.map((p) => p.name).join(', ')}`,
+                    `${name} has duplicate property names: ${duplicatePropertyNames.map((p) => p.name).join(', ')}`,
                 );
             }
 
@@ -127,12 +127,12 @@ async function main() {
 
             if (duplicatePropertyDescriptions.length > 0) {
                 errors.push(
-                    `❌ ${name} has duplicate property descriptions: ${duplicatePropertyDescriptions.map((p) => `${p.name} - ${p.description}`).join(', ')}`,
+                    `${name} has duplicate property descriptions: ${duplicatePropertyDescriptions.map((p) => `${p.name} - ${p.description}`).join(', ')}`,
                 );
             }
         }
 
-        console.info(`✅ ${name} passes linting`);
+        console.info(`${name} passes linting`);
     });
 
     if (errors.length > 0) {

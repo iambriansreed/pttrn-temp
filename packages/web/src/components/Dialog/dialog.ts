@@ -20,18 +20,18 @@ export type DialogCloseDetail = { reason: 'escape' | 'scrim' };
  * The dialog needs a name. `aria-labelledby` cannot reach from the `<dialog>` in the shadow root to a heading in your
  * content, so give the element `labelledby` with the heading's id (the element copies its text), or `label`.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `open` → `open`; `onClose` → the `pttrn-close` event
- * - `placement` → `placement`
- * - `showScrim` (default true) → `hide-scrim` (inverted)
- * - `widthFull` → `width-full`
- * - `disableFocusTrap` → `disable-focus-trap`
- * - `container` → `contained`: the dialog fills the nearest positioned ancestor instead of the screen, without the top
- *   layer, and the rest of the page stays usable, as in React
- * - `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-description` → `label`, `labelledby`, `describedby`,
- *   `description`
- * - `children` → the default slot
+ * - `open` becomes the `open` attribute; `onClose` becomes the `pttrn-close` event
+ * - `placement` becomes the `placement` attribute
+ * - `showScrim` (default true) becomes the `hide-scrim` attribute (inverted)
+ * - `widthFull` becomes the `width-full` attribute
+ * - `disableFocusTrap` becomes the `disable-focus-trap` attribute
+ * - `container` becomes the `contained` attribute: the dialog fills the nearest positioned ancestor instead of the
+ *   screen, without the top layer, and the rest of the page stays usable, as in React
+ * - `aria-label`, `aria-labelledby`, `aria-describedby` and `aria-description` become the `label`, `labelledby`,
+ *   `describedby` and `description` attributes
+ * - `children` becomes the default slot
  *
  * @fires {CustomEvent<{ reason: 'escape' | 'scrim' }>} pttrn-close - When Escape or a click on the scrim asks to close.
  *   Cancel it to keep the dialog open.

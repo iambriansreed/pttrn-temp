@@ -21,9 +21,9 @@ export type SwitchProps = CommonProps<'aria-label' | 'disabled' | 'id' | 'name'>
 };
 
 /**
- * A control element that allows users to toggle between two states, typically representing on/off and inherits
- * immediate reaction in each state. This is the base element and if used directly you must wrap it with a label. This
- * will more often be used in the SwitchOption component.
+ * A control that allows users to toggle between two states, usually on and off, and takes effect immediately. This is
+ * the base element: if you use it directly, wrap it in a label. It is more often used inside the SwitchOption
+ * component.
  *
  * @example
  *     import { Switch } from '@ptrn/react/Switch';

@@ -36,7 +36,7 @@ export type TxtProps<As extends ElementType = ElementType> = {
      */
     skeletonLines?: number;
     /**
-     * Inherit style and not set font style.
+     * Inherits the surrounding style instead of setting a font style.
      *
      * @default false
      */

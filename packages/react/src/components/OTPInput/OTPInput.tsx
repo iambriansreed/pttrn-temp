@@ -8,7 +8,7 @@ import { handleKeyDown } from '-/utils/handleKeyDown';
 export type OTPInputProps = CommonProps<'size'> &
     Omit<FieldControlProps, 'onChange' | 'value'> & {
         /**
-         * The required length of the otp-input.
+         * The required length of the code.
          *
          * @default 6
          * @maximum 10
@@ -30,17 +30,17 @@ export type OTPInputProps = CommonProps<'size'> &
          * The default value of the input.
          *
          * @remarks
-         *   This prop is used to set the initial value of the OTP input fields when the component is first rendered. It
-         *   should be a string containing characters that match the expected input type (numeric or alphanumeric) and
-         *   should not exceed the specified length of the OTP input.
+         *   This prop sets the initial value of the input fields when the component first renders. It should be a string
+         *   of characters that match the expected input type (numeric or alphanumeric) and should not be longer than
+         *   the specified length.
          */
         defaultValue?: string;
-        /** Callback function that is called when the value of the OTP input has reached the complete length. */
+        /** Callback function that is called when the value reaches the full length. */
         onChange?: (value: string) => void;
     };
 
 /**
- * A row of input fields that are used to input a temporary secure pin code sent to the customer.
+ * A row of input fields for entering a temporary security code sent to the customer.
  *
  * For a more complete example with field usage, see the OTPInputField component.
  *

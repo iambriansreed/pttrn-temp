@@ -34,7 +34,7 @@ function OTPInputWc(props: Partial<OTPInputProps>) {
     return <PttrnOTPInput {...defined(otpAttributes(props))} key={`${props.length}-${props.defaultValue}`} ref={ref} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 const otpToHtml = (props: Record<string, unknown>) =>
     elementHtml('pttrn-otp-input', otpAttributes(props as Partial<OTPInputProps>));
 

@@ -11,7 +11,7 @@ const subject = (attributes = '', children = '') =>
 const PRESETS = {
     'With CallToAction':
         '<pttrn-empty-state action-label="Add payment method" body="Example body" header="Example header"></pttrn-empty-state>',
-    'With Custom Content': `<pttrn-empty-state body="No results found" header="We couldn’t find any matching results. Try changing your search.">
+    'With Custom Content': `<pttrn-empty-state body="No results found" header="We couldn't find any matching results. Try changing your search.">
             <div style="height: 200px; width: 200px">Illustration slot or icon slot</div>
         </pttrn-empty-state>`,
 };

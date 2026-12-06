@@ -60,7 +60,7 @@ function PopoverWc({
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function popoverToHtml({
     header,
     content,
@@ -98,7 +98,7 @@ export const popoverWc: WebComponentDemo = {
     tag: 'pttrn-popover',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The first child element is the trigger; the action buttons fire `pttrn-action`.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The first child element is the trigger; the action buttons fire `pttrn-action`.',
     Wrapper: PopoverWc,
     toHtml: popoverToHtml,
 };

@@ -97,7 +97,7 @@ function DialogWc(props: DemoProps) {
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state; the buttons open and close it. */
+/** The markup a Web Component user writes for the current demo state; the buttons open and close it. */
 function dialogToHtml(props: Record<string, unknown>) {
     const demo = props as DemoProps;
     return `<pttrn-button label="Open Dialog" onclick="document.getElementById('example-dialog').open = true"></pttrn-button>
@@ -127,7 +127,7 @@ export const dialogWc: WebComponentDemo = {
     tag: 'pttrn-dialog',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Set `open` to show the dialog; Escape and the scrim fire `pttrn-close` and close it unless you cancel the event. Name it with `labelledby` (the id of its heading) or `label`.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Set `open` to show the dialog; Escape and the scrim fire `pttrn-close` and close it unless you cancel the event. Name it with `labelledby` (the id of its heading) or `label`.',
     Wrapper: DialogWc,
     toHtml: dialogToHtml,
 };

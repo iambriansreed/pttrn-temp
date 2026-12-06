@@ -15,7 +15,7 @@ export type PortalProps = {
 /**
  * Utility component to render children in the portals container provided by the BaseProvider.
  *
- * Initial SRR is supported.
+ * Server rendering is supported for the initial render.
  *
  * @name Portal
  * @phase Utility

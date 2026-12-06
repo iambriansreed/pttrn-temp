@@ -8,9 +8,9 @@ export type TabListChangeDetail = { value: string };
  * itself (the host carries `role="tab"`, `aria-selected` and `aria-disabled`), so a consumer can point it at the panel
  * it controls with `aria-controls` in the same tree.
  *
- * @slot icon - An SVG shown before the label while the item is not selected. Slot the `<svg>` itself so it takes the
+ * @slot icon - An icon shown before the label while the item is not selected. Slot the `<svg>` itself so it takes the
  *   item's icon size.
- * @slot icon-selected - An SVG shown instead while the item is selected (as in React, no icon shows when it is
+ * @slot icon-selected - An icon shown instead while the item is selected (as in React, no icon shows when it is
  *   missing).
  */
 export class PttrnTabListItemBase extends LitElement {

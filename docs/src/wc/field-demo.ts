@@ -2,7 +2,7 @@ import { useCallback, useRef } from 'react';
 
 /**
  * Helpers shared by the demos of the `@ptrn/web` form controls (Input, Textarea, Password and the rest): the props
- * table state as attributes, the HTML for it, and the `pttrn-change` event fed back to the demo state.
+ * table state as attributes, the markup for it, and the `pttrn-change` event fed back to the demo state.
  */
 
 export type Attributes = Record<string, number | string | undefined>;
@@ -11,7 +11,7 @@ export const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replac
 
 export const escapeHtml = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-/** On for `''`, off for `undefined`: an HTML boolean attribute is present or absent. */
+/** On for `''`, off for `undefined`: a boolean attribute is present or absent. */
 export const flag = (on: unknown) => (on ? '' : undefined);
 
 /**
@@ -68,4 +68,4 @@ export function useElementEvent<E extends Event>(name: string, handler: ((event:
 }
 
 export const USAGE_DESCRIPTION =
-    'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The element is a form control: inside a `<form>` it submits its `name` and value, takes part in validation and resets with the form. Give it a `label` (with `helper-text` or `error-message`), or an `aria-label` when there is no visible label.';
+    'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The element is a form control: inside a `<form>` it submits its `name` and value, takes part in validation and resets with the form. Give it a `label` (with `helper-text` or `error-message`), or an `aria-label` when there is no visible label.';

@@ -41,9 +41,10 @@ function ring(id: string, strokeWidth = 10) {
 }
 
 /**
- * Rotating circle or pill that indicates the status or state of completion for a process that’s part of a user flow.
+ * Rotating circle or pill that indicates the status or state of completion for a process that's part of a user flow.
  *
- * React to Web Component: `label` and `size` are attributes of the same name, and `labelPosition` is `label-position`.
+ * How the React props carry over: `label` and `size` are attributes of the same name, and `labelPosition` is
+ * `label-position`.
  *
  * The element is a progressbar with no value, so it reads as indeterminate, named by its label ("Loading ..." when none
  * is given: say what is loading). Mark the region it stands in for as aria-busy while it shows. The ring spins once

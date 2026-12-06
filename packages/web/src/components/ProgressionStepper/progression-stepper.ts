@@ -20,7 +20,7 @@ const read = (item: Element, key: keyof Step) => String((item as Partial<Step>)[
  * completed step shows an `aria-hidden` check and says "completed" in visually hidden text. The stepper has no name or
  * landmark of its own: introduce it with a heading. With no steps nothing renders.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
  * | React               | Web Component                             | Note                                            |
  * | ------------------- | ----------------------------------------- | ----------------------------------------------- |

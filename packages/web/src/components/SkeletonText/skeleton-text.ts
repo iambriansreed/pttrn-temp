@@ -6,10 +6,10 @@ import type { TxtVariant } from '../../utils/txt-variants';
 import styles from './skeleton-text.scss';
 
 /**
- * A visual placeholder for an text while it is in a loading state.
+ * A visual placeholder for text while it is in a loading state.
  *
- * React to Web Component: `variant` and `lines` are attributes of the same name, and `children` is the default slot:
- * while it is empty the placeholder shows, and once content is slotted in it shows instead.
+ * How the React props carry over: `variant` and `lines` are attributes of the same name, and `children` is the default
+ * slot: while it is empty the placeholder shows, and once content is slotted in it shows instead.
  *
  * The placeholder is a busy status labelled "Loading", one bar per line in the variant's size and line height, the last
  * one shorter. Its pulse stops under reduced motion.

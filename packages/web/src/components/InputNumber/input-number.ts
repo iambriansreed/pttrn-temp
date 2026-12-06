@@ -25,7 +25,7 @@ const optionalNumber: ComplexAttributeConverter<number | undefined> = {
 const LONG_PRESS = { delay: 750, decrementPercent: 15, minimum: 100 };
 
 /**
- * A input element that allows users to either input a numerical value or singularly increase or decrease the values by
+ * An input element that allows users to either input a numerical value or singularly increase or decrease the values by
  * pressing the (+) or (-).
  *
  * The value is a number, or undefined while the field is empty. The buttons are disabled where a step would leave the

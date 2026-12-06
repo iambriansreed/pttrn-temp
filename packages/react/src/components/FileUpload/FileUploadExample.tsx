@@ -87,7 +87,7 @@ function FileUploadExampleMockUpload({
                 action(`Error occurred during file upload: ${filesWithErrors.map((f) => f.fileName).join(', ')}`);
             }}
             onUpload={handleUpload}
-            uploadSubtitle="SVG, PNG, JPG or GIF (max. 1MB)"
+            uploadSubtitle="SVG, PNG, JPG or GIF (up to 1MB)"
         />
     );
 }

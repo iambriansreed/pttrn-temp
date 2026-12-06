@@ -86,8 +86,8 @@ function formatCell(value: unknown): unknown {
 }
 
 /**
- * A container for displaying tabular data: the USWDS striped table, with a caption, sortable columns and, past the page
- * size, paging.
+ * A container for displaying tabular data: the U.S. Web Design System striped table, with a caption, sortable columns
+ * and, past the page size, paging.
  *
  * Give it the data as a plain `<table>` child, which shows as is until the element loads: the header cells name the
  * columns and the body rows are the data. The element draws its own table from it, so the child table is not displayed
@@ -101,7 +101,7 @@ function formatCell(value: unknown): unknown {
  * `aria-sort` and a sort button on each sortable header, and a polite live region that announces sort and page
  * changes.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
  * | React              | Web Component                                          | Note                                     |
  * | ------------------ | ------------------------------------------------------ | ---------------------------------------- |

@@ -83,7 +83,7 @@ function ModalWc({
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function modalToHtml(props: Record<string, unknown>) {
     const demo = props as DemoProps;
     const attributes = attrs({
@@ -125,7 +125,7 @@ export const modalWc: WebComponentDemo = {
     tag: 'pttrn-modal',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Set `open` to show the modal. The close and cancel buttons, Escape and the scrim fire `pttrn-close` and close it unless you cancel the event; the call to action fires `pttrn-action`.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Set `open` to show the modal. The close and cancel buttons, Escape and the scrim fire `pttrn-close` and close it unless you cancel the event; the call to action fires `pttrn-action`.',
     Wrapper: ModalWc,
     toHtml: modalToHtml,
 };

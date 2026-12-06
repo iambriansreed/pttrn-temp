@@ -22,7 +22,7 @@ function ChipGroupWc({ items = [], overflow }: Partial<ChipGroupProps>) {
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 async function chipGroupToHtml({ items = [], overflow }: Partial<ChipGroupProps>) {
     const chips = await Promise.all(
         items.map((item) => chipHtml(item, { leading: item.leadingIcon, trailing: item.trailingIcon })),
@@ -50,7 +50,7 @@ export const chipGroupWc: WebComponentDemo = {
     tag: 'pttrn-chip-group',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Each item of the React `items` array is a `pttrn-chip` child.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Each item of the React `items` array is a `pttrn-chip` child.',
     Wrapper: ChipGroupWc,
     toHtml: (props) => chipGroupToHtml(props as Partial<ChipGroupProps>),
 };

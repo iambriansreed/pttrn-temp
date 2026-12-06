@@ -11,9 +11,9 @@ const ICONS: Record<string, string> = { chevron, external, link: linkIcon };
 /**
  * This is the standalone link component. Inline links can use the native `a` element.
  *
- * React to Web Component: `label`, `href`, `size`, `variant`, `target` and `disabled` are attributes of the same name,
- * and `trailingIcon` is `trailing-icon`. The anchor is inside the element, so it is focused, followed with Enter and
- * named by its label as a native link is.
+ * How the React props carry over: `label`, `href`, `size`, `variant`, `target` and `disabled` are attributes of the
+ * same name, and `trailingIcon` is `trailing-icon`. The anchor is inside the element, so it is focused, followed with
+ * Enter and named by its label as a native link is.
  *
  * An external link (`trailing-icon="external"`) opens in a new tab and says so: "(opens in a new tab)" is part of its
  * accessible name. The icon is decorative.

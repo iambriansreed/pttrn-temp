@@ -35,7 +35,7 @@ export type SliderProps<Value> = Pick<CommonPropsLibrary, 'disabled' | 'readOnly
      */
     min: number;
     /**
-     * The maximum value of the slider.;
+     * The maximum value of the slider.
      *
      * @required
      */
@@ -47,7 +47,7 @@ export type SliderProps<Value> = Pick<CommonPropsLibrary, 'disabled' | 'readOnly
      */
     marks?: boolean;
     /**
-     * The number that specifies the granularity that the value must adhere to
+     * The interval between allowed values.
      *
      * @default 1
      */
@@ -55,7 +55,7 @@ export type SliderProps<Value> = Pick<CommonPropsLibrary, 'disabled' | 'readOnly
     /**
      * Optional function to format the display of each number.
      *
-     * Useful for currency, percentages, etc.
+     * Useful for currency and percentages.
      */
     formatNumber?: (value: number, context?: 'max' | 'min' | 'rangeEnd' | 'rangeStart') => string;
     /**

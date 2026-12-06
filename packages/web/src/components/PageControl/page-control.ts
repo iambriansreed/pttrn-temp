@@ -30,11 +30,11 @@ function getDots(currentIndex: number, totalPages: number) {
  * It is read as one image named "Page N of M"; the dots are presentational. With fewer than two pages, or a current
  * page out of range, nothing renders.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `currentPage` → `current-page`
- * - `numPages` → `num-pages`
- * - `variant` → `variant`
+ * - `currentPage` becomes the `current-page` attribute
+ * - `numPages` becomes the `num-pages` attribute
+ * - `variant` becomes the `variant` attribute
  *
  * @element pttrn-page-control
  */

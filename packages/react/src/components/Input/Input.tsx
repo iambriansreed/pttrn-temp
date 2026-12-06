@@ -39,7 +39,7 @@ export type InputProps = CommonProps<'owner' | 'size'> &
          */
         type?: Extract<HTMLInputTypeAttribute, 'number' | 'password' | 'text'>;
         /**
-         * Specifies if user agent has any permission to provide automated assistance in filling out form field values
+         * Whether the browser may help fill in the field automatically.
          *
          * @default off
          */
@@ -55,7 +55,7 @@ export type InputProps = CommonProps<'owner' | 'size'> &
     };
 
 /**
- * An input that allows users to enter text, numbers or symbols in a singular line.
+ * An input that allows users to enter text, numbers or symbols on a single line.
  *
  * The input needs a name: a Field whose controlId matches its id, or an aria-label.
  *

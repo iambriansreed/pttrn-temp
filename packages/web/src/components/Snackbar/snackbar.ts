@@ -10,22 +10,21 @@ export type SnackbarCloseDetail = { reason: 'dismiss' | 'timeout' };
 /**
  * A brief message about something the user did, shown over the page until it is dismissed or times out.
  *
- * With `open` the element shows its text at the bottom of the screen, in the top layer (the Popover API), as an alert
- * that is announced when it appears. Focus moves into it and Tab stays inside while it is open, as in React (a click
- * outside lets focus go). For a brief confirmation that needs no action, like "Saved", set `disable-focus-trap`: focus
- * stays where it was and the text is still announced. The dismiss button and the `timeout` fire a cancelable
- * `pttrn-close`, then close it unless the event is cancelled. A snackbar with no dismiss button and no timeout cannot
- * be dismissed, so give it one of the two. `sendSnackbar()` and `pttrn-snackbar-manager` show one from anywhere on the
- * page.
+ * With `open` the element shows its text at the bottom of the screen, in a popover in the top layer, as an alert that
+ * is announced when it appears. Focus moves into it and Tab stays inside while it is open, as in React (a click outside
+ * lets focus go). For a brief confirmation that needs no action, like "Saved", set `disable-focus-trap`: focus stays
+ * where it was and the text is still announced. The dismiss button and the `timeout` fire a cancelable `pttrn-close`,
+ * then close it unless the event is cancelled. A snackbar with no dismiss button and no timeout cannot be dismissed, so
+ * give it one of the two. `sendSnackbar()` and `pttrn-snackbar-manager` show one from anywhere on the page.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `open`, `text`, `timeout` → `open`, `text`, `timeout`
- * - `onClose` → the `pttrn-close` event
- * - `closeButton` (default true) → `hide-close-button` (inverted)
- * - `closeButtonLabel` → `close-button-label`
- * - `icon` → the `icon` slot
- * - `disableFocusTrap` → `disable-focus-trap`
+ * - `open`, `text` and `timeout` become the `open`, `text` and `timeout` attributes
+ * - `onClose` becomes the `pttrn-close` event
+ * - `closeButton` (default true) becomes the `hide-close-button` attribute (inverted)
+ * - `closeButtonLabel` becomes the `close-button-label` attribute
+ * - `icon` becomes the `icon` slot
+ * - `disableFocusTrap` becomes the `disable-focus-trap` attribute
  *
  * @fires {CustomEvent<{ reason: 'dismiss' | 'timeout' }>} pttrn-close - When the dismiss button is clicked or the
  *   timeout runs out. Cancel it to keep the snackbar open.

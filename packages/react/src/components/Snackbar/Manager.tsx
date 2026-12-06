@@ -6,7 +6,7 @@ const CLEAR_EVENT = 'pttrn-snackbar-clear' as const;
 
 /**
  * The props `sendSnackbar` takes: a Snackbar without the ref, `onClose` optional, and the icon as a rendered element
- * (`<SvgCheck />`), because the props travel through a DOM custom event.
+ * (`<SvgCheck />`), because the props travel through a custom event.
  */
 export type SendSnackbarProps = Omit<SnackbarProps, 'icon' | 'innerRef' | 'onClose'> & {
     icon?: ReactElement;

@@ -35,7 +35,7 @@ function SwitchOptionWc({
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function switchOptionToHtml(props: Partial<SwitchOptionProps>) {
     const attributes = attrs({
         label: props.label,
@@ -63,7 +63,7 @@ export const switchOptionWc: WebComponentDemo = {
     tag: 'pttrn-switch-option',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The whole row toggles the switch; it fires `pttrn-change` and `change`, and submits `value` under `name` in a form while on.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The whole row toggles the switch; it fires `pttrn-change` and `change`, and submits `value` under `name` in a form while on.',
     Wrapper: SwitchOptionWc,
     toHtml: (props) => switchOptionToHtml(props as Partial<SwitchOptionProps>),
 };

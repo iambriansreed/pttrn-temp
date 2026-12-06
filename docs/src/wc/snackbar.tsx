@@ -95,7 +95,7 @@ function SnackbarWc(props: DemoProps) {
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 async function snackbarToHtml(props: Record<string, unknown>) {
     const demo = props as DemoProps;
     const icon = await iconHtml(demo.icon);
@@ -116,7 +116,7 @@ export const snackbarWc: WebComponentDemo = {
     tag: 'pttrn-snackbar',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Set `open` to show the snackbar; the dismiss button and the `timeout` fire `pttrn-close` and close it unless you cancel the event. From script, put a `pttrn-snackbar-manager` on the page and call `sendSnackbar()` and `clearSnackbar()`.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Set `open` to show the snackbar; the dismiss button and the `timeout` fire `pttrn-close` and close it unless you cancel the event. From script, put a `pttrn-snackbar-manager` on the page and call `sendSnackbar()` and `clearSnackbar()`.',
     Wrapper: SnackbarWc,
     toHtml: snackbarToHtml,
 };

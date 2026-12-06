@@ -32,7 +32,7 @@ function CalendarWc({ id, value, focusTrap, onChange }: Props) {
     return <PttrnCalendar focus-trap={focusTrap ? '' : undefined} id={id} ref={ref} value={isoDate(value)} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function calendarToHtml({ value, focusTrap }: Props) {
     const attrs = [isoDate(value) && `value="${isoDate(value)}"`, focusTrap && 'focus-trap'].filter(Boolean);
     return `<pttrn-calendar${attrs.length ? ` ${attrs.join(' ')}` : ''}></pttrn-calendar>`;
@@ -52,7 +52,7 @@ export const calendarWc: WebComponentDemo = {
     tag: 'pttrn-calendar',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The value is a `yyyy-mm-dd` date, as on a native date input.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The value is a `yyyy-mm-dd` date, as on a native date input.',
     Wrapper: CalendarWc,
     toHtml: calendarToHtml,
 };

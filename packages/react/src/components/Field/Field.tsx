@@ -40,8 +40,8 @@ export type FieldProps = CommonProps<'style'> & {
      */
     children: ReactNode;
     /**
-     * The id attribute of the form control rendered in children (e.g., Input, Select, Textarea). Used to associate the
-     * label (htmlFor) with the control for accessibility. Must exactly match the control's id.
+     * The id attribute of the form control rendered in children (for example Input, Select or Textarea). Used to
+     * associate the label (htmlFor) with the control for accessibility. Must exactly match the control's id.
      *
      * @required
      */

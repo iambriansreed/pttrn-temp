@@ -41,7 +41,7 @@ export type TooltipProps = {
 };
 
 /**
- * Brief message that provide additional guidance and helps users perform an action if needed.
+ * A brief message that gives extra guidance and helps users perform an action if needed.
  *
  * @example
  *     import { Tooltip } from '@ptrn/react/Tooltip';

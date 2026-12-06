@@ -31,9 +31,9 @@ const menuAvatar = (avatar: PttrnAvatar) => {
 /**
  * AvatarGroup component displays a group of avatars.
  *
- * React to Web Component: `size`, `max` and `variant` are attributes of the same name, and the `items` array is child
- * `pttrn-avatar` elements. The group gives each the group's size and puts it in the tab order so its tooltip can show.
- * Past `max`, the rest fold into a "+N" button that opens a menu of their names.
+ * How the React props carry over: `size`, `max` and `variant` are attributes of the same name, and the `items` array is
+ * child `pttrn-avatar` elements. The group gives each the group's size and puts it in the tab order so its tooltip can
+ * show. Past `max`, the rest fold into a "+N" button that opens a menu of their names.
  *
  * Each menu item is named by the person's name from its text; React sets that name as aria-label, which axe flags next
  * to the visible initials (label in name), and the decorative avatar beside it is hidden.

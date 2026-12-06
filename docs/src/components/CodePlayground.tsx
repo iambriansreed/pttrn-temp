@@ -25,7 +25,7 @@ const action: DemoAction = (message: string) => {
 /**
  * A code playground component that provides an editor and live preview for code snippets.
  *
- * 1. Initial previewCode and editorCode is set from externalCode
+ * 1. Initial previewCode and editorCode are set from externalCode
  * 2. OnChange editorCode updates immediately
  * 3. PreviewCode updated with debounced editorCode updates
  * 4. If no errors in preview, previewCode is saved to lastValidCodeRef
@@ -128,7 +128,7 @@ function transformPreviewCode(code: string | undefined) {
     const next = code
         // Remove import statements
         ?.replace(/import [^;]+;?\n/g, '')
-        // Replace individual SVG imports with SvgIcon usage
+        // Replace individual icon imports with SvgIcon usage
         .replace(/<Svg([^ ]+) \/>/g, '<SvgIcon name="$1" />')
         //replace comment lines
         .replace(/\n[\s]+\/\/.*/g, '')

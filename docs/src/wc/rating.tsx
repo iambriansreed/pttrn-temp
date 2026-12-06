@@ -23,7 +23,7 @@ function RatingWc(props: Partial<RatingProps>) {
     return <PttrnRating {...defined(ratingAttributes(props))} ref={ref} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 const ratingToHtml = (props: Record<string, unknown>) =>
     elementHtml('pttrn-rating', ratingAttributes(props as Partial<RatingProps>));
 
@@ -39,7 +39,7 @@ export const ratingWc: WebComponentDemo = {
     tag: 'pttrn-rating',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. A rating is read-only unless it has `interactive`; an interactive rating fires `pttrn-change` and, with a `name`, submits the chosen number with its form.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. A rating is read-only unless it has `interactive`; an interactive rating fires `pttrn-change` and, with a `name`, submits the chosen number with its form.',
     Wrapper: RatingWc,
     toHtml: ratingToHtml,
 };

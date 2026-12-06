@@ -8,7 +8,7 @@ export const presets: Preset<EmptyStateProps>[] = [
         propState: {
             callToAction: undefined,
             body: 'No results found',
-            header: 'We couldn’t find any matching results. Try changing your search.',
+            header: "We couldn't find any matching results. Try changing your search.",
             children: (
                 <ExamplePlaceholder
                     label="Illustration slot or icon slot"

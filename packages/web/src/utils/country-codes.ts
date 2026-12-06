@@ -252,7 +252,7 @@ export const countryCodeData = {
 export type SupportedCountryCode = keyof typeof countryCodeData;
 
 /**
- * The user's country from their locale, or US when the locale names none of the supported countries, as React's
+ * The user's country from their locale, or `US` when the locale names none of the supported countries, as React's
  * `guessUserCountryCode`.
  */
 export function guessUserCountryCode(): SupportedCountryCode {

@@ -6,13 +6,13 @@ import { ComponentExample, Preset } from '-/utils/demo';
 
 export const presets: Preset<DividerProps>[] = [
     {
-        label: 'Divider - Horizontal',
+        label: 'Horizontal',
         propState: {
             orientation: 'horizontal',
         },
     },
     {
-        label: 'Divider - Vertical',
+        label: 'Vertical',
         propState: {
             orientation: 'vertical',
         },

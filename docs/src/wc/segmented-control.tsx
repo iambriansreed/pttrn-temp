@@ -36,7 +36,7 @@ function SegmentedControlWc({ options = [], value, label, size, width, iconsOnly
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function segmentedControlToHtml({
     options = [],
     value,
@@ -86,7 +86,7 @@ export const segmentedControlWc: WebComponentDemo = {
     tag: 'pttrn-segmented-control',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Selecting a segment sets `value` and fires `pttrn-change`; put an icon in the `icon` and `icon-selected` slots of an item.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Selecting a segment sets `value` and fires `pttrn-change`; put an icon in the `icon` and `icon-selected` slots of an item.',
     Wrapper: SegmentedControlWc,
     toHtml: segmentedControlToHtml,
 };

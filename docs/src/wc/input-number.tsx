@@ -34,7 +34,7 @@ function InputNumberWc(props: Partial<InputNumberProps>) {
     return <PttrnInputNumber {...defined(inputNumberAttributes(props))} ref={ref} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 const inputNumberToHtml = (props: Record<string, unknown>) =>
     elementHtml('pttrn-input-number', inputNumberAttributes(props as Partial<InputNumberProps>));
 

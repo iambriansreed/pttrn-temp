@@ -26,8 +26,7 @@ export type InlineAlertProps = CommonProps<'owner'> & {
 };
 
 /**
- * Inline alerts provide contextual feedback messages for typical user actions with a handful of available and flexible
- * alert messages.
+ * Inline alerts give short, contextual feedback messages for typical user actions.
  *
  * @example
  *     import { InlineAlert } from '@ptrn/react/InlineAlert';

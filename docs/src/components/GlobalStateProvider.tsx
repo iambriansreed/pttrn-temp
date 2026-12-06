@@ -34,7 +34,7 @@ export function GlobalStateProvider({ children }: PropsWithChildren) {
     useEffect(() => {
         const searchParams = Object.fromEntries(new URLSearchParams(globalThis.location.search).entries());
 
-        // A ?theme= in the URL wins over the stored theme.
+        // A ?theme= in the address wins over the stored theme.
         const overrideTheme = COLOR_THEMES.find((name) => name === searchParams.theme);
         const nextTheme = overrideTheme ?? globalState.theme;
         if (nextTheme && COLOR_THEMES.includes(nextTheme)) setTheme(nextTheme);

@@ -5,11 +5,11 @@ import { uniqueId } from '../../utils/id';
 import styles from './progress-bar.scss';
 
 /**
- * A progress bar is a horizontal visual indicator that let’s the user know the progression of a task or operation
+ * A progress bar is a horizontal visual indicator that lets the user know the progression of a task or operation
  * occurring in the background.
  *
- * React to Web Component: `completion`, `size`, `align` and `label` are attributes of the same name, and `successColor`
- * and `successHidden` are `success-color` and `success-hidden`.
+ * How the React props carry over: `completion`, `size`, `align` and `label` are attributes of the same name, and
+ * `successColor` and `successHidden` are `success-color` and `success-hidden`.
  *
  * A native progress element, named by the label, carries the value for assistive technology (role progressbar, 0 to
  * 100, busy until complete); the bar drawn under it is hidden from assistive technology.

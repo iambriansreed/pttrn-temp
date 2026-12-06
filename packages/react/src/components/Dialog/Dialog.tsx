@@ -57,7 +57,8 @@ export type DialogProps = CommonProps<'id' | 'owner'> &
  * Dialogs display important information that users need to acknowledge. They appear over the interface and may block
  * further interactions until an action is selected.
  *
- * The Modal component is a higher-level component built on top of Dialog that includes standard dialog UI and behavior.
+ * The Modal component is a higher-level component built on top of Dialog that includes the standard dialog interface
+ * and behavior.
  *
  * The dialog needs an accessible name: pass `aria-labelledby` with the id of its heading, or `aria-label`.
  *

@@ -1,5 +1,6 @@
 import { marked } from 'marked';
 import { ComponentProps, ElementType, ReactNode } from 'react';
+import { EXTERNAL_LINK_PROPS, isExternalLink } from 'utils/externalLink';
 import { LINKS } from 'utils/links';
 
 export type WrapHtmlProps<As extends ElementType> = {
@@ -28,7 +29,10 @@ export function Markup<As extends ElementType>({
         async: false,
         renderer: {
             link({ href, text }) {
-                return `<a ${href.includes('http') ? 'target="_blank"' : ''} href="${href}">${text}</a>`;
+                const external = isExternalLink(href)
+                    ? ` target="${EXTERNAL_LINK_PROPS.target}" rel="${EXTERNAL_LINK_PROPS.rel}"`
+                    : '';
+                return `<a href="${href}"${external}>${text}</a>`;
             },
         },
     });

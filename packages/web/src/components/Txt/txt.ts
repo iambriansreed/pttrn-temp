@@ -52,9 +52,9 @@ const TAGS = new Set([
 /**
  * A text component that applies the correct font styles based on the variant and size.
  *
- * React to Web Component: `variant` and `inherit` are attributes of the same name, `skeletonLines` is `skeleton-lines`,
- * `as` names the element to render (a heading, a paragraph; a span by default), and `children` is the default slot, so
- * text and elements such as a `<code>` inside a heading render as they are.
+ * How the React props carry over: `variant` and `inherit` are attributes of the same name, `skeletonLines` is
+ * `skeleton-lines`, `as` names the element to render (a heading, a paragraph; a span by default), and `children` is the
+ * default slot, so text and elements such as a `<code>` inside a heading render as they are.
  *
  * The element renders inside the shadow root, so a heading keeps its level for assistive technology. The host itself
  * takes no box: it lays out like the element it renders.

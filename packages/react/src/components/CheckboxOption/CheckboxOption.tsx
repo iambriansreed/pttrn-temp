@@ -19,7 +19,7 @@ export type CheckboxOptionProps = CheckboxProps &
     };
 
 /**
- * A control that allows users to choose one or more items from a list or turn an feature on or off.
+ * A control that allows users to choose one or more items from a list or turn a feature on or off.
  *
  * If only a Checkbox is needed, consider using the Checkbox component directly.
  *

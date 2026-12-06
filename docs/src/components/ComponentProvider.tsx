@@ -142,7 +142,7 @@ export function ComponentProvider({ children, component }: PropsWithChildren<{ c
                     ));
 
             if (presetStateValueUpdated)
-                // hear we reset the preset to custom if the update overlaps with the preset state
+                // here we reset the preset to custom if the update overlaps with the preset state
                 setPreset(undefined);
         },
         [propState, setPropStateBase, preset?.propState, setPreset, resetPropState],

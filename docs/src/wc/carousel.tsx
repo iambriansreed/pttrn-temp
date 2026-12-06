@@ -61,7 +61,7 @@ const css = (style?: CSSProperties) =>
         .map(([property, value]) => `${property.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}: ${value}`)
         .join('; ');
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function carouselToHtml({ style, slideCount, ...props }: Props) {
     const attrs = Object.entries({ ...attributes(props), style: css(style) })
         .filter(([, value]) => value !== undefined && value !== '')
@@ -83,7 +83,7 @@ export const carouselWc: WebComponentDemo = {
     tag: 'pttrn-carousel',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Each child element is a slide.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Each child element is a slide.',
     Wrapper: CarouselWc,
     toHtml: carouselToHtml,
 };

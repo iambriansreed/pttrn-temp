@@ -1,6 +1,6 @@
 # @ptrn/mcp
 
-An [MCP](https://modelcontextprotocol.io) server for the pttrn design system. Connect it to an AI client, ask for a UI, and the AI builds it from real `@ptrn/react` components, `@ptrn/icons` icons and `@ptrn/styles` tokens, then checks its own work.
+A [Model Context Protocol](https://modelcontextprotocol.io) server for the pttrn design system. Connect it to a coding assistant, ask for an interface, and the assistant builds it from real `@ptrn/react` components, `@ptrn/icons` icons and `@ptrn/styles` tokens, then checks its own work.
 
 ## Connect
 
@@ -10,7 +10,7 @@ Claude Code:
 claude mcp add pttrn -- npx -y @ptrn/mcp
 ```
 
-Any client that takes an MCP config (Claude Desktop, Cursor, and others):
+Any client that takes a Model Context Protocol server configuration (Claude Desktop, Cursor, and others):
 
 ```json
 {
@@ -23,9 +23,9 @@ Any client that takes an MCP config (Claude Desktop, Cursor, and others):
 }
 ```
 
-Then ask for what you want: "Build a sign-in form with an email field, a password field and a primary submit button." The `build_ui` prompt runs the whole loop. It is also available as a slash command in clients that show MCP prompts.
+Then ask for what you want: "Build a sign-in form with an email field, a password field and a primary submit button." The `build_ui` prompt runs the whole loop. It is also available as a slash command in clients that show a server's prompts.
 
-## What it gives the AI
+## What it gives the assistant
 
 | Tool                | What it does                                                                                      |
 | ------------------- | ------------------------------------------------------------------------------------------------- |
@@ -33,9 +33,9 @@ Then ask for what you want: "Build a sign-in form with an email field, a passwor
 | `search_components` | Finds components by name or purpose ("date picker", "modal").                                     |
 | `get_component`     | Props with types, allowed values and defaults, the import path, dependencies and a usage example. |
 | `search_icons`      | Finds icons by name or meaning, with the import path and named export.                            |
-| `get_tokens`        | CSS variables with light and dark values. Call with no `kind` to list the groups.                 |
+| `get_tokens`        | Custom properties with light and dark values. Call with no `kind` to list the groups.             |
 | `get_guidelines`    | Setup, imports, token and accessibility rules.                                                    |
-| `validate_code`     | Checks TSX and reports problems with a suggested fix for each. See below.                         |
+| `validate_code`     | Checks `.tsx` code and reports problems with a suggested fix for each. See below.                 |
 
 `validate_code` reports:
 
@@ -43,9 +43,9 @@ Then ask for what you want: "Build a sign-in form with an email field, a passwor
 - components used without an import;
 - props a component does not have, values outside a prop's allowed set, and missing required props;
 - hardcoded colors, and pixel spacing that has a token;
-- raw HTML elements that have a pttrn component (`<button>` for `Button`).
+- native elements that have a pttrn component (`<button>` for `Button`).
 
-Nothing here calls an LLM. The AI you already use writes the code, and this server gives it the design system and checks the result.
+Nothing here calls a language model. The assistant you already use writes the code, and this server gives it the design system and checks the result.
 
 ## Versions
 

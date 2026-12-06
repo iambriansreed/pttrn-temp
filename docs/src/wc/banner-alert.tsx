@@ -46,7 +46,7 @@ function BannerAlertWc(props: Partial<BannerAlertProps>) {
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function bannerAlertToHtml(props: Partial<BannerAlertProps>) {
     const attributes = attrs({
         variant: props.variant,
@@ -75,7 +75,7 @@ export const bannerAlertWc: WebComponentDemo = {
     tag: 'pttrn-banner-alert',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. `closable` shows the Close button, which fires `pttrn-close` (remove the alert in the listener), and `action-label` shows a button that fires `pttrn-action`.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. `closable` shows the Close button, which fires `pttrn-close` (remove the alert in the listener), and `action-label` shows a button that fires `pttrn-action`.',
     Wrapper: BannerAlertWc,
     toHtml: (props) => bannerAlertToHtml(props as Partial<BannerAlertProps>),
 };

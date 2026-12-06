@@ -47,7 +47,7 @@ function ButtonWc({
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 async function buttonToHtml(props: Record<string, unknown>) {
     const { children, icon, iconOnly, destructive, disabled } = props as DemoProps;
     const icons = await iconHtml(icon);
@@ -86,7 +86,7 @@ export const buttonWc: WebComponentDemo = {
     tag: 'pttrn-button',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Put an icon in the `icon` slot (the raw `.svg` files of `@ptrn/icons` work as they are) and listen for the native `click` event.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Put an icon in the `icon` slot (the raw `.svg` files of `@ptrn/icons` work as they are) and listen for the native `click` event.',
     Wrapper: ButtonWc,
     toHtml: buttonToHtml,
 };

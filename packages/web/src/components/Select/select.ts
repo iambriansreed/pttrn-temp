@@ -36,22 +36,22 @@ const cloneSlot = (item: Element, slot: string) =>
  * A field control that opens a list of options and takes one of them as its value.
  *
  * The control is a combobox showing the selected option or the placeholder; it opens a listbox of the
- * `pttrn-select-item` children in the top layer (the Popover API), as wide as the control unless `menu-width` says
+ * `pttrn-select-item` children in a popover in the top layer, as wide as the control unless `menu-width` says
  * otherwise. Focus stays on the control and the active option is virtual (`aria-activedescendant`). Choosing an option
  * sets `value` and fires `pttrn-change` (and `change`). The element takes part in forms (ElementInternals): it submits
  * `name` and `value`, follows a disabled `<fieldset>` and resets with its form. `label`, `helper-text` and
  * `error-message` draw the Field around it.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `options` → `pttrn-select-item` children (`value`, `label`, `sub-text`, `disabled`; `leading` and `trailing` are
- *   slots)
- * - `value`, `onChange` → `value` and the `pttrn-change` event
- * - `placeholder`, `size`, `name`, `disabled`, `readOnly`, `required`, `invalid` → the attributes of the same names
- *   (`readonly`)
- * - `scrollLimit` → `scroll-limit`; `menuWidth` → `menu-width`
- * - `aria-label` → `aria-label`, read before the current option
- * - The surrounding `Field` → `label`, `helper-text`, `error-message`
+ * - `options` becomes `pttrn-select-item` child elements (`value`, `label`, `sub-text`, `disabled`; `leading` and
+ *   `trailing` are slots)
+ * - `value` and `onChange` become the `value` attribute and the `pttrn-change` event
+ * - `placeholder`, `size`, `name`, `disabled`, `readOnly`, `required` and `invalid` become the attributes of the same
+ *   names (`readonly`)
+ * - `scrollLimit` becomes the `scroll-limit` attribute; `menuWidth` becomes the `menu-width` attribute
+ * - `aria-label` becomes the `aria-label` attribute, read before the current option
+ * - The surrounding `Field` becomes the `label`, `helper-text` and `error-message` attributes
  *
  * Escape also closes the list.
  *
@@ -80,7 +80,7 @@ export class PttrnSelect extends FieldControl {
     declare size: 'small' | 'medium' | 'large';
     /** The most options the list shows before it scrolls. */
     declare scrollLimit: number | undefined;
-    /** The width of the list, as a CSS length. Without it the list is as wide as the control. */
+    /** The width of the list, as a length. Without it the list is as wide as the control. */
     declare menuWidth: string;
     declare _options: Option[];
     /** The id of the active option; the list is open while there is one. */

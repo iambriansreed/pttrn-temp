@@ -7,8 +7,8 @@ import styles from './tab-group-item.scss';
  * One tab of a `pttrn-tab-group`: the tab itself, with an optional icon and badge count.
  *
  * @element pttrn-tab-group-item
- * @slot icon - An SVG shown before the label while the tab is not selected.
- * @slot icon-selected - An SVG shown instead while the tab is selected.
+ * @slot icon - An icon shown before the label while the tab is not selected.
+ * @slot icon-selected - An icon shown instead while the tab is selected.
  */
 export class PttrnTabGroupItem extends PttrnTabListItemBase {
     static properties: PropertyDeclarations = {

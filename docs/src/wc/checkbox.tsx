@@ -32,7 +32,7 @@ function CheckboxWc({ 'aria-label': ariaLabel, id, onChange, ...props }: Partial
     return <PttrnCheckbox {...attributes} aria-label={ariaLabel || undefined} id={id} ref={ref} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function checkboxToHtml(props: Partial<CheckboxProps>) {
     return `<pttrn-checkbox${attrs({ 'aria-label': props['aria-label'], ...checkboxAttributes(props) })}></pttrn-checkbox>`;
 }
@@ -50,7 +50,7 @@ export const checkboxWc: WebComponentDemo = {
     tag: 'pttrn-checkbox',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Label the checkbox with a `<label>` or aria-label. It keeps its own state, fires `pttrn-change` and `change`, and in a form submits `value` under `name` while checked.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Label the checkbox with a `<label>` or aria-label. It keeps its own state, fires `pttrn-change` and `change`, and in a form submits `value` under `name` while checked.',
     Wrapper: CheckboxWc,
     toHtml: (props) => checkboxToHtml(props as Partial<CheckboxProps>),
 };

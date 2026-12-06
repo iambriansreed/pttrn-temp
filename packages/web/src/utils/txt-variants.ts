@@ -1,7 +1,7 @@
 /**
- * The Txt variants, each built from the USWDS type tokens in @ptrn/styles. USWDS has no line-height tokens, so line
- * heights are pixel values. A copy of `txtVariants.ts` in @ptrn/react (the packages share no code): keep the two in
- * step.
+ * The Txt variants, each built from the U.S. Web Design System type tokens in @ptrn/styles. The U.S. Web Design System
+ * has no line-height tokens, so line heights are pixel values. A copy of `txtVariants.ts` in @ptrn/react (the packages
+ * share no code): keep the two in step.
  */
 export const TXT_STYLES = {
     'body-base': {
@@ -167,7 +167,7 @@ export function txtStyle(variant: string) {
     return TXT_STYLES[variant as TxtVariant] ?? TXT_STYLES['body-base'];
 }
 
-/** The CSS `font` shorthand for a Txt variant. */
+/** The `font` shorthand for a Txt variant. */
 export function txtFont(variant: string) {
     const { weight, size, lineHeight, family } = txtStyle(variant);
     return `${weight} ${size} / ${lineHeight} ${family}`;

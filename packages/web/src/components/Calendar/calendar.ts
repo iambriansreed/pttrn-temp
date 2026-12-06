@@ -61,7 +61,7 @@ const sameDate = (a: Date | undefined, b: Date | undefined) => (a && b ? isSameD
  *
  * Choosing a day sets `value` and fires `pttrn-change`.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
  * | React       | Web Component          | Note                                                             |
  * | ----------- | ---------------------- | ---------------------------------------------------------------- |

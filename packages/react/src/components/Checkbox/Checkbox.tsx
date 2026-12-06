@@ -29,9 +29,9 @@ export type CheckboxProps = Omit<FieldControlProps, 'onChange' | 'readOnly' | 'v
 };
 
 /**
- * A control that allows users to choose one or more items from a list or turn an feature on or off. This is the base
- * element and if used directly you must wrap it with a label. This will more often be used in the CheckboxOption or
- * CheckboxGroup component.
+ * A control that allows users to choose one or more items from a list or turn a feature on or off. This is the base
+ * element: if you use it directly, wrap it in a label. It is more often used inside the CheckboxOption or CheckboxGroup
+ * component.
  *
  * @example
  *     import { Checkbox } from '@ptrn/react/Checkbox';

@@ -1,5 +1,5 @@
 /**
- * A centeralized source for all the constants hidden and referenced in various files.
+ * A centralized source for all the constants hidden and referenced in various files.
  *
  * Each item should be explained in detail, including its purpose and usage.
  */

@@ -25,7 +25,7 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
         /**
          * The leading element to display in the ListItem.
          *
-         * Leading elements should only be one of the following [Icon](/icons), Img, Avatar.
+         * Leading elements should only be one of the following: [Icon](/icons), Img, Avatar.
          *
          * @exampleType select
          * @options Icon, Img, Avatar
@@ -46,7 +46,7 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
         /**
          * The trailing element to display in the ListItem.
          *
-         * Trailing elements should only be one of the following [Icon](/icons), Checkbox, Button, Radio, Switch, Tag,
+         * Trailing elements should only be one of the following: [Icon](/icons), Checkbox, Button, Radio, Switch, Tag,
          * Txt.
          *
          * @exampleType select
@@ -58,27 +58,27 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
         /**
          * The [href](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#href) of the list item.
          *
-         * If the href is provided, the ListItem will render as an anchor element (`<a>`).
+         * If the href is provided, the ListItem renders as a link (`<a>`).
          */
         href?: AnchorHTMLAttributes<unknown>['href'];
         /** A ref to the list item div element. */
         innerRef?: SetRef<HTMLElement>;
         /**
-         * The ARIA role of the list item.
+         * The role of the list item.
          *
-         * The role will be set to 'button' automatically if the ListItem has an onClick prop and is not a button,
-         * label, or anchor element.
+         * The role is set to 'button' automatically if the ListItem has an onClick prop and is not a button, label or
+         * link.
          *
-         * If including other focusable elements (e.g. buttons, links) in the leading or trailing slots, the role should
-         * be set explicitly to something other than 'button'.
+         * If the leading or trailing slots hold other focusable elements, such as buttons or links, set the role
+         * explicitly to something other than 'button'.
          */
         role?: AriaRole;
         /** Callback function that is called when the ListItem is clicked. */
         onClick?: (event: MouseEvent<HTMLElement>) => void;
         /**
-         * The unique ID of the list item.
+         * The unique id of the list item.
          *
-         * If not provided, a unique ID will be generated. This is useful for accessibility and testing purposes.
+         * If not provided, a unique id is generated. This is useful for accessibility and testing.
          */
         id?: string;
         /**
@@ -99,16 +99,15 @@ export type ListItemProps<As extends ElementType = ElementType> = CommonProps<'a
     };
 
 /**
- * A hybrid interactive component that is used frequently to organize content and offers a wide range of control and
- * navigation in most experiences.
+ * An interactive component that is often used to organize content, and offers a wide range of controls and navigation.
  *
- * With its flexible and simple structure, the list item element is core and can meet the needs of many uses cases.
+ * Its simple, flexible structure meets the needs of many use cases.
  *
- * The ListItem has three main elements: leading element, label, and trailing element.
+ * The ListItem has three main elements: the leading element, the label and the trailing element.
  *
- * Leading elements should be one of the following [Icon](/icons), Img, Avatar.
+ * Leading elements should be one of the following: [Icon](/icons), Img, Avatar.
  *
- * Trailing elements should be one of the following [Icon](/icons), Checkbox, Button, Radio, Switch, Tag, Txt.
+ * Trailing elements should be one of the following: [Icon](/icons), Checkbox, Button, Radio, Switch, Tag, Txt.
  *
  * @example
  *     import { SvgFolder } from '@ptrn/icons/Folder';

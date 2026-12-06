@@ -4,10 +4,10 @@ import { define } from '../../utils/define';
 import styles from './tag.scss';
 
 /**
- * A non-interactive visual indicators to draw attention or categorization of a component.
+ * A non-interactive visual indicator to draw attention to a component or categorize it.
  *
- * React to Web Component: `label`, `size`, `color` and `variant` are attributes of the same name, and other attributes
- * (an `id`, a `title`) stay on the element.
+ * How the React props carry over: `label`, `size`, `color` and `variant` are attributes of the same name, and other
+ * attributes (an `id`, a `title`) stay on the element.
  *
  * The label is cut to one line; when it is cut, hovering it shows the whole label in a tooltip, which also names it for
  * assistive technology. A tag never acts, so it is not a button or a link, and color alone must not carry meaning the
@@ -30,7 +30,7 @@ export class PttrnTag extends LitElement {
     declare label: string;
     /** The size of the tag. */
     declare size: 'small' | 'x-small';
-    /** The color of the tag, one of the USWDS theme color families. */
+    /** The color of the tag, one of the U.S. Web Design System theme color families. */
     declare color:
         'accent-cool' | 'accent-warm' | 'base' | 'error' | 'info' | 'primary' | 'secondary' | 'success' | 'warning';
     /** The shape of the tag: flat corners, a pill, or a corner folded under. */

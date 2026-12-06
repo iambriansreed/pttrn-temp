@@ -66,7 +66,7 @@ export const SliderExample: ComponentExample<SliderProps<number | [number, numbe
         {
             label: 'Discrete Slider',
             designPattern:
-                'Discrete sliders can be adjusted to a specific value by referencing its value indicator. You can generate a mark for each step with marks={true}.',
+                'Discrete sliders can be set to a specific value by using their value indicator. You can show a mark for each step with marks={true}.',
             propState: {
                 label: 'Discrete option',
                 min: 0,

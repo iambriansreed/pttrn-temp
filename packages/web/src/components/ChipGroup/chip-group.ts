@@ -6,10 +6,10 @@ import styles from './chip-group.scss';
 /**
  * A component that manages the layout of a group of chips.
  *
- * React prop to Web Component mapping:
+ * How the React props carry over:
  *
- * - `items` → child `pttrn-chip` elements, each with its own attributes and listeners.
- * - `overflow` → `overflow` attribute.
+ * - `items` becomes child `pttrn-chip` elements, each with its own attributes and listeners.
+ * - `overflow` becomes the `overflow` attribute.
  *
  * @element pttrn-chip-group
  * @slot - `pttrn-chip` elements.

@@ -25,8 +25,8 @@ function readStored() {
 }
 
 /**
- * The framework tab the visitor picked. The URL (`?framework=web-component`) wins so a link always shows what it was
- * shared with, then the last choice is remembered across pages, then React.
+ * The framework tab the visitor picked. The address (`?framework=web-component`) wins so a link always shows what it
+ * was shared with, then the last choice is remembered across pages, then React.
  */
 export function useFramework(): [framework: Framework, setFramework: (next: Framework) => void] {
     const [params, setParams] = useSearchParams();
@@ -40,7 +40,7 @@ export function useFramework(): [framework: Framework, setFramework: (next: Fram
             try {
                 store.set(STORE_KEY, next);
             } catch {
-                // storage can be blocked; the URL still carries the choice
+                // storage can be blocked; the address still carries the choice
             }
             setParams(
                 (previous) => {

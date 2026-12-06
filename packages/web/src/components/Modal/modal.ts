@@ -20,15 +20,15 @@ const MOBILE = '(width < 640px)';
  * the dialog and the description describes it. The close button, the cancel button, Escape and the scrim fire a
  * cancelable `pttrn-close`, then close the modal unless it is cancelled; the call to action fires `pttrn-action`.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `open` → `open`; `onClose` → the `pttrn-close` event
- * - `header`, `description` → `header`, `description`
- * - `callToAction` → `action-label` (and `action-destructive`) and the `pttrn-action` event
- * - `cancelButton` → `cancel-button`: present for "Cancel", or its value as the label
- * - `buttonFormat` → `button-format`
- * - `disableFocusTrap` → `disable-focus-trap`; `container` → `contained`
- * - `children` → the default slot
+ * - `open` becomes the `open` attribute; `onClose` becomes the `pttrn-close` event
+ * - `header` and `description` become the `header` and `description` attributes
+ * - `callToAction` becomes the `action-label` attribute (and `action-destructive`) and the `pttrn-action` event
+ * - `cancelButton` becomes the `cancel-button` attribute: present for "Cancel", or its value as the label
+ * - `buttonFormat` becomes the `button-format` attribute
+ * - `disableFocusTrap` becomes the `disable-focus-trap` attribute; `container` becomes the `contained` attribute
+ * - `children` becomes the default slot
  *
  * @fires {CustomEvent<{ reason: 'escape' | 'scrim' | 'close' | 'cancel' }>} pttrn-close - When the user asks to close.
  *   Cancel it to keep the modal open.

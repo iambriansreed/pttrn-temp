@@ -10,13 +10,13 @@ const insetToVariable = (insetProp: number | string) => {
 };
 
 /**
- * Horizontal thin lines that separates grouped content in a list or other containers with an optional section/group
+ * Horizontal thin lines that separate grouped content in a list or other containers with an optional section or group
  * label.
  *
- * Vertical thin lines that separates grouped content or other visual elements within a container.
+ * Vertical thin lines that separate grouped content or other visual elements within a container.
  *
- * React to Web Component: `orientation`, `thickness` and `inset` are attributes of the same name. `padding` defaults to
- * true in React, and an HTML boolean attribute cannot, so it is `hide-padding` here.
+ * How the React props carry over: `orientation`, `thickness` and `inset` are attributes of the same name. `padding`
+ * defaults to true in React, and a boolean attribute cannot, so it is `hide-padding` here.
  *
  * The line is decorative: a separator hidden from assistive technology, as in React. Grouping that matters to a
  * listener comes from headings or list structure.
@@ -40,8 +40,9 @@ export class PttrnDivider extends LitElement {
     /** Removes the space on either side of the line. */
     declare hidePadding: boolean;
     /**
-     * Shortens the line at both ends, from 0 to 12 in steps of the USWDS half unit (`--usa-spacing-05`, 4px): left and
-     * right when horizontal, top and bottom when vertical. Any other value means no inset.
+     * Shortens the line at both ends, from 0 to 12 in steps of the U.S. Web Design System half unit
+     * (`--usa-spacing-05`, 4px): left and right when horizontal, top and bottom when vertical. Any other value means no
+     * inset.
      */
     declare inset: 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 

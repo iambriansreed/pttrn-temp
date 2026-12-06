@@ -8,7 +8,7 @@ import { WebComponentDemo } from 'src/wc/types';
 const PttrnAvatarGroup = 'pttrn-avatar-group' as unknown as ComponentType<any>;
 const PttrnAvatar = 'pttrn-avatar' as unknown as ComponentType<any>;
 
-/** The group's demo state as attributes, in the order the HTML shows them; defaults are left out. */
+/** The group's demo state as attributes, in the order the markup shows them; defaults are left out. */
 const groupAttributes = ({ size, max, variant }: Partial<AvatarGroupProps>) => ({
     size: size && size !== 'small' ? size : undefined,
     max: max !== undefined && max !== 5 ? max : undefined,
@@ -43,7 +43,7 @@ const toAttributes = (attributes: Record<string, unknown>) =>
         )
         .join('');
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function avatarGroupToHtml({ items = [], ...props }: Partial<AvatarGroupProps>) {
     const avatars = items.map((item) => `<pttrn-avatar${toAttributes(itemAttributes(item))}></pttrn-avatar>`);
     return `<pttrn-avatar-group${toAttributes(groupAttributes(props))}>\n${avatars.join('\n')}\n</pttrn-avatar-group>`;
@@ -63,7 +63,7 @@ export const avatarGroupWc: WebComponentDemo = {
     tag: 'pttrn-avatar-group',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
     Wrapper: AvatarGroupWc,
     toHtml: avatarGroupToHtml,
 };

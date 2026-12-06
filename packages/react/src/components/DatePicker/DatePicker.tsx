@@ -40,8 +40,7 @@ export type DatePickerProps = Omit<FieldControlProps, 'aria-label' | 'onChange' 
     };
 
 /**
- * An input that allows a customer to manually type in a specific date or triggers a the Calendar component to select a
- * date.
+ * An input that lets a customer type a specific date or open the Calendar component to select a date.
  *
  * For a more complete example with field usage, see the DatePickerField component.
  *

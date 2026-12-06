@@ -4,7 +4,7 @@ export type ScrollListItemsStyleProps = {
     /**
      * The maximum number of ListItems to show before scrolling is enabled.
      *
-     * Used in conjunction with scrollListItemsStyle utility.
+     * Used with the scrollListItemsStyle utility.
      */
     scrollLimit?: number;
 };

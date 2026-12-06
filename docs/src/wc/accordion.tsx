@@ -7,10 +7,10 @@ import { version as webVersion } from '../../../packages/web/package.json';
 import { WebComponentDemo } from 'src/wc/types';
 
 /**
- * The custom elements as React components. Typing them as components (rather than adding `pttrn-*` to the global JSX
- * namespace) keeps the tags out of the types the React package is checked against. An HTML boolean attribute is
- * "present or not", so pass `''` for on and `undefined` for off, never `false` (React 18 would write `open="false"`,
- * which still counts as present).
+ * The custom elements as React components. Typing them as components (rather than adding `pttrn-*` to the global `JSX`
+ * namespace) keeps the tags out of the types the React package is checked against. A boolean attribute is "present or
+ * not", so pass `''` for on and `undefined` for off, never `false` (React 18 would write `open="false"`, which still
+ * counts as present).
  */
 const PttrnAccordion = 'pttrn-accordion' as unknown as ComponentType<any>;
 const PttrnAccordionItem = 'pttrn-accordion-item' as unknown as ComponentType<any>;
@@ -44,7 +44,7 @@ function nodeToHtml(node: ReactNode): string {
     return renderToStaticMarkup(node as ReactElement);
 }
 
-/** The HTML a Web Component user would write for the current demo state. */
+/** The markup a Web Component user would write for the current demo state. */
 function accordionToHtml({ items = [], singleOpen = true }: Partial<AccordionProps>) {
     const itemsHtml = items
         .map(({ title, subtitle, leading, trailing, isOpen, disabled, children }) => {
@@ -86,7 +86,7 @@ export const accordionWc: WebComponentDemo = {
     tag: 'pttrn-accordion',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
     Wrapper: AccordionWc,
     toHtml: accordionToHtml,
 };

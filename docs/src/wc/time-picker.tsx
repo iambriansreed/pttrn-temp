@@ -42,7 +42,7 @@ const escape = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&q
 
 const FLAGS = ['disabled', 'readonly', 'invalid'];
 
-/** The HTML a Web Component user writes for the current demo state; the demo's random id is left out. */
+/** The markup a Web Component user writes for the current demo state; the demo's random id is left out. */
 function timePickerToHtml(props: Props) {
     const attrs = Object.entries({ ...attributes(props), id: undefined })
         .filter(([name, value]) => value !== undefined && (value !== '' || FLAGS.includes(name)))
@@ -66,7 +66,7 @@ export const timePickerWc: WebComponentDemo = {
     tag: 'pttrn-time-picker',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. It is a form control: in a form it submits its "HH:mm" value under its `name`, and a label pointing at it focuses the hours.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. It is a form control: in a form it submits its "HH:mm" value under its `name`, and a label pointing at it focuses the hours.',
     Wrapper: TimePickerWc,
     toHtml: timePickerToHtml,
 };

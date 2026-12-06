@@ -16,22 +16,19 @@ export type ArrowKeyNavigationCallbackParams = {
 
 export type UseArrowNavigationProps = {
     /**
-     * An array of string IDs representing the navigable elements. These IDs should correspond to the `id` attributes of
-     * the elements in the DOM. Ensure the elements are not disabled.
+     * The ids of the elements you can move between. Each one should match the `id` attribute of an element on the page.
+     * Make sure the elements are not disabled.
      */
     ids: string[];
     /**
      * An optional callback function that is invoked when an arrow key is pressed. This function receives the key name,
-     * the keyboard event, and the next active element ID. If the function returns `true`, the default navigation
+     * the keyboard event, and the id of the next active element. If the function returns `true`, the default navigation
      * behavior is prevented; if it returns `false` or is not provided, the default behavior proceeds.
      */
     callback?: (params: ArrowKeyNavigationCallbackParams) => boolean;
     /** Optional configuration to set navigation direction increments. */
     increments?: Record<ArrowKeyNames, number>;
-    /**
-     * The ID of the element that should be active by default. If not provided, the first ID in the `ids` array will be
-     * used.
-     */
+    /** The id of the element that should be active by default. If not provided, the first id in the `ids` array is used. */
     defaultActiveId?: string | null;
 };
 
@@ -43,8 +40,8 @@ export type UseArrowNavigationProps = {
  *
  * @returns An object containing:
  *
- *   - `activeElementId`: The ID of the currently active element.
- *   - `setActiveElementId`: A function to manually set the active element ID.
+ *   - `activeElementId`: The id of the currently active element.
+ *   - `setActiveElementId`: A function to set the active element by id.
  *   - `arrowKeyCallbacks`: An object with callback functions for arrow key navigation.
  */
 export function useArrowNavigation({
@@ -65,7 +62,7 @@ export function useArrowNavigation({
     const [activeElementId, setActiveElementIdBase] = useState<string | null>(defaultActiveId || null);
 
     useEffect(() => {
-        // If the active element is not in the list, reset the first ID as active
+        // If the active element is not in the list, make the first id active
         if (activeElementId && !ids.includes(activeElementId)) setActiveElementIdBase(ids[0]);
     }, [ids, activeElementId]);
 

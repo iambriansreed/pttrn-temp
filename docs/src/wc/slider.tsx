@@ -39,7 +39,7 @@ function SliderWc(props: DemoProps) {
     return <PttrnSlider {...defined(sliderAttributes(props))} ref={ref} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state, with the script that sets `formatNumber`. */
+/** The markup a Web Component user writes for the current demo state, with the script that sets `formatNumber`. */
 function sliderToHtml(props: Record<string, unknown>) {
     const { formatNumber } = props as DemoProps;
     const element = elementHtml('pttrn-slider', sliderAttributes(props as DemoProps));
@@ -64,7 +64,7 @@ export const sliderWc: WebComponentDemo = {
     tag: 'pttrn-slider',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Two numbers in `value` make a range. `formatNumber` is a JavaScript property; inside a `<form>` the slider submits its `name` and value ("start,end" for a range).',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Two numbers in `value` make a range. `formatNumber` is a JavaScript property; inside a `<form>` the slider submits its `name` and value ("start,end" for a range).',
     Wrapper: SliderWc,
     toHtml: sliderToHtml,
 };

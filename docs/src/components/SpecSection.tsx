@@ -16,7 +16,7 @@ const column = (key: string, label: string, width = 'auto') => ({
 /**
  * The component's behavior specification, from `spec.ts` next to its source: anatomy, keyboard model, accessibility
  * requirements and the behaviors every implementation is tested against. The same data drives the React and Web
- * Component suites and is served by the MCP server.
+ * Component suites and is served by the Model Context Protocol server.
  */
 export function SpecSection({ name, spec }: { name: string; spec: ComponentSpec }) {
     const hasWebComponent = name in webComponents;
@@ -82,7 +82,7 @@ export function SpecSection({ name, spec }: { name: string; spec: ComponentSpec 
                               {
                                   id: 'target',
                                   topic: 'Target size',
-                                  text: `Each pointer target is at least ${spec.accessibility.targetSize} by ${spec.accessibility.targetSize} CSS pixels.`,
+                                  text: `Each pointer target is at least ${spec.accessibility.targetSize} by ${spec.accessibility.targetSize} pixels.`,
                               },
                           ]
                         : []),

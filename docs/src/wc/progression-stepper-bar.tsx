@@ -19,7 +19,7 @@ function ProgressionStepperBarWc(props: Partial<ProgressionStepperBarProps>) {
     return <PttrnProgressionStepperBar {...attributes(props)} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function progressionStepperBarToHtml(props: Partial<ProgressionStepperBarProps>) {
     const attrs = Object.entries(attributes(props))
         .filter(([, value]) => value !== undefined)
@@ -36,7 +36,7 @@ export const progressionStepperBarWc: WebComponentDemo = {
     tag: 'pttrn-progression-stepper-bar',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
     Wrapper: ProgressionStepperBarWc,
     toHtml: progressionStepperBarToHtml,
 };

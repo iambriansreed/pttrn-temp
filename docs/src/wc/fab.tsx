@@ -43,7 +43,7 @@ function FabWc({
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 async function fabToHtml(props: Record<string, unknown>) {
     const { icon, iconOnly } = props as DemoProps;
     const svg = await iconHtml(icon);
@@ -74,7 +74,7 @@ export const fabWc: WebComponentDemo = {
     tag: 'pttrn-fab',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The element sits in a corner of its nearest positioned ancestor, or of the viewport with `container="page"`.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The element sits in a corner of its nearest positioned ancestor, or of the viewport with `container="page"`.',
     Wrapper: FabWc,
     toHtml: fabToHtml,
 };

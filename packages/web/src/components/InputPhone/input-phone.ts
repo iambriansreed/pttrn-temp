@@ -23,14 +23,14 @@ const digits = (value: unknown) => String(value ?? '').replace(/\D/g, '');
 export type InputPhoneChangeDetail = { value: string; countryCode: SupportedCountryCode };
 
 /**
- * An input that allows users to enter text phone numbers and select country codes for the phone number.
+ * An input that allows users to enter phone numbers and select country codes for the phone number.
  *
  * A country button in front of the field shows the calling code and opens the list of countries (Enter, Space or
  * ArrowDown; the arrows move through it and wrap, Enter chooses, Escape closes). Only digits can be typed, and the
- * number is formatted for the country as it is typed, "(937) 555-1060" in the US, unless `disable-formatting`. The
- * field is "Phone number input" unless `aria-label` or `label` names it. It is a form control: it submits the number
- * under `name` and the country under `<name>-country-code`, and a form reset goes back to the `value` and
- * `country-code` attributes.
+ * number is formatted for the country as it is typed, "(937) 555-1060" in the United States, unless
+ * `disable-formatting`. The field is "Phone number input" unless `aria-label` or `label` names it. It is a form
+ * control: it submits the number under `name` and the country under `<name>-country-code`, and a form reset goes back
+ * to the `value` and `country-code` attributes.
  *
  * @fires {CustomEvent<{ value: string; countryCode: string }>} pttrn-change - As the number is typed or cleared:
  *   `detail.value` is the number as shown, `detail.countryCode` its country. Choosing a country fires nothing; the next
@@ -51,8 +51,8 @@ export class PttrnInputPhone extends InputBase {
     static styles = styles;
 
     /**
-     * The country of the number, an ISO 3166 two-letter code (React's `initialCountryCode`). Without one it is guessed
-     * from the user's locale, and US when the locale names no supported country.
+     * The country of the number, a standard two-letter country code (React's `initialCountryCode`). Without one it is
+     * guessed from the user's locale, and `US` when the locale names no supported country.
      */
     declare countryCode: SupportedCountryCode;
     /** Shows and reports the digits as typed instead of formatting them for the country. */
@@ -61,7 +61,7 @@ export class PttrnInputPhone extends InputBase {
     declare scrollLimit: number;
     /**
      * A JavaScript property, not an attribute: draws a decorative flag (or any icon) for a country, in the country
-     * button and beside each country in the list. Return a string, a DOM node or a Lit template. No flags without it.
+     * button and beside each country in the list. Return a string, a node or a Lit template. No flags without it.
      */
     declare renderFlag: ((countryCode: SupportedCountryCode) => unknown) | undefined;
     /** The active country in the open list; null while it is closed. */

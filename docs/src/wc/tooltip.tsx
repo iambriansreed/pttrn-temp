@@ -31,7 +31,7 @@ function TooltipWc({ children, label, placement, disabled, showTail = true }: Pa
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function tooltipToHtml({ children, label, placement, disabled, showTail = true }: Partial<TooltipProps>) {
     const attrs = [
         `label="${escapeAttr(label ?? '')}"`,
@@ -52,7 +52,7 @@ export const tooltipWc: WebComponentDemo = {
     tag: 'pttrn-tooltip',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The first child element is the trigger: the tooltip shows while it is hovered or focused.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The first child element is the trigger: the tooltip shows while it is hovered or focused.',
     Wrapper: TooltipWc,
     toHtml: tooltipToHtml,
 };

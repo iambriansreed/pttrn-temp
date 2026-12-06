@@ -30,7 +30,7 @@ function CheckboxOptionWc({ description, label, onChange, style, ...props }: Par
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function checkboxOptionToHtml(props: Partial<CheckboxOptionProps>) {
     const attributes = attrs({ label: props.label, description: props.description, ...checkboxAttributes(props) });
     return `<pttrn-checkbox-option${attributes}></pttrn-checkbox-option>`;
@@ -51,7 +51,7 @@ export const checkboxOptionWc: WebComponentDemo = {
     tag: 'pttrn-checkbox-option',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The whole row toggles the checkbox; it fires `pttrn-change` and `change`, and in a form submits `value` under `name` while checked.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The whole row toggles the checkbox; it fires `pttrn-change` and `change`, and in a form submits `value` under `name` while checked.',
     Wrapper: CheckboxOptionWc,
     toHtml: (props) => checkboxOptionToHtml(props as Partial<CheckboxOptionProps>),
 };

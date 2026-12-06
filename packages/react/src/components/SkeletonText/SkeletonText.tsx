@@ -28,7 +28,7 @@ export type SkeletonTextProps = {
 };
 
 /**
- * A visual placeholder for an text while it is in a loading state.
+ * A visual placeholder for text while it is in a loading state.
  *
  * @example
  *     import { SkeletonText } from '@ptrn/react/SkeletonText';

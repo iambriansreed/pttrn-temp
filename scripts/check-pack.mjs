@@ -47,7 +47,7 @@ for (const name of packages) {
     ];
     const size = `${(result.unpackedSize / 1024).toFixed(0)} kB unpacked, ${result.entryCount} files`;
     console.log(
-        `${problems.length ? '✖' : '✓'} ${name}@${result.version}: ${size}${problems.length ? `\n    ${problems.join('\n    ')}` : ''}`,
+        `${problems.length ? 'FAIL' : 'ok'} ${name}@${result.version}: ${size}${problems.length ? `\n    ${problems.join('\n    ')}` : ''}`,
     );
     if (problems.length) failed = true;
 }

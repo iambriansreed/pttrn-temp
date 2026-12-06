@@ -152,7 +152,7 @@ export function TypePropControl({
 // eslint-disable-next-line react/no-multi-comp
 function PttrnIconSelect({ onChange, value }: { onChange: (next: string) => void; value?: string }) {
     const [searchValue, setSearchValue] = useState<string | undefined>(value);
-    // Option ids are DOM ids: a page with two icon props (leading and trailing) would repeat them without a prefix.
+    // Option ids are element ids: a page with two icon props (leading and trailing) would repeat them without a prefix.
     const idPrefix = useId();
 
     return (

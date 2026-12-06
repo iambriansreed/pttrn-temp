@@ -19,12 +19,12 @@ export function avatarInitials(name: string, initials?: string) {
 }
 
 /**
- * An avatar is a visual representation of a user or entity. It can be used to display an initials, icon, or image.
+ * An avatar is a visual representation of a user or entity. It can be used to display initials, an icon, or an image.
  *
- * React to Web Component: `name`, `size`, `color`, `initials`, `image`, `focusable` and `disabled` are attributes of
- * the same name, and `showIcon` and `hideTooltip` are `show-icon` and `hide-tooltip`. React makes an avatar a button
- * when it has `onClick`; an element cannot tell that a listener exists, so here the `clickable` attribute makes it a
- * button, and a click, or Enter or Space on it, fires the native `click` event on the element.
+ * How the React props carry over: `name`, `size`, `color`, `initials`, `image`, `focusable` and `disabled` are
+ * attributes of the same name, and `showIcon` and `hideTooltip` are `show-icon` and `hide-tooltip`. React makes an
+ * avatar a button when it has `onClick`; an element cannot tell that a listener exists, so here the `clickable`
+ * attribute makes it a button, and a click, or Enter or Space on it, fires the native `click` event on the element.
  *
  * The image, else the person icon, else the initials show, all hidden from assistive technology: the name is the
  * avatar's accessible name, read from its tooltip while one shows. A clickable avatar showing initials is named
@@ -53,7 +53,7 @@ export class PttrnAvatar extends LitElement {
     /** The size of the avatar. */
     declare size:
         'large' | 'medium' | 'small' | 'x-large' | 'x-small' | 'xx-large' | 'xxx-large' | 'xxxx-large' | 'xxxxx-large';
-    /** The color of the avatar, one of the USWDS theme color families. */
+    /** The color of the avatar, one of the U.S. Web Design System theme color families. */
     declare color:
         'accent-cool' | 'accent-warm' | 'base' | 'error' | 'info' | 'primary' | 'secondary' | 'success' | 'warning';
     /**
@@ -63,7 +63,7 @@ export class PttrnAvatar extends LitElement {
     declare initials: string;
     /** Shows the person icon instead of the initials. An image wins over both. */
     declare showIcon: boolean;
-    /** The URL of an image to show instead of the icon or initials. */
+    /** The web address of an image to show instead of the icon or initials. */
     declare image: string;
     /** Leaves out the tooltip with the name. */
     declare hideTooltip: boolean;

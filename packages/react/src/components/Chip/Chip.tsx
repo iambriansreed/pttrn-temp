@@ -6,13 +6,13 @@ export type BadgeItem = Pick<BadgeProps, 'count' | 'size' | 'surfaceBorder'>;
 
 export type ChipProps = {
     /**
-     * Is the chip disabled.
+     * Whether the chip is disabled.
      *
      * @default false
      */
     disabled?: boolean;
     /**
-     * Is the chip elevated or flat. If flat the drop shadow is removed.
+     * Whether the chip is flat instead of elevated. If flat, the drop shadow is removed.
      *
      * @default false
      */
@@ -43,8 +43,8 @@ export type ChipProps = {
     /**
      * The trailing icon of the chip.
      *
-     * You can only have one of the trailing options, trailingIcon **or** trailingBadge. If both are present the
-     * trailingIcon will be visible.
+     * You can only have one of the trailing options, trailingIcon **or** trailingBadge. If both are present, the
+     * trailingIcon is shown.
      *
      * @type PttrnIcon
      */
@@ -52,7 +52,7 @@ export type ChipProps = {
     /**
      * The trailing Badge for use in the ChipFilter.
      *
-     * If a trailingIcon is provided the Badge will **not** be visible.
+     * If a trailingIcon is provided, the Badge is **not** shown.
      */
     trailingBadge?: BadgeItem;
 };

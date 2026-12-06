@@ -11,7 +11,7 @@ const popover = (attributes = '') =>
 const PRESETS = {
     Default: popover(),
     'With CallToAction': popover(
-        'header="With CallToAction" content="With CallToAction body" action-label="CTA Button"',
+        'header="With CallToAction" content="With CallToAction body" action-label="Call to action"',
     ),
     'With both CallToActions': popover(
         'header="With both CallToActions" content="With both CallToActions body" action-label="Primary" secondary-action-label="Secondary"',

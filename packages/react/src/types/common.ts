@@ -122,10 +122,10 @@ export type CommonPropsLibrary = {
     optionValue?: string;
     /** The aria-label for the element. */
     'aria-label'?: string;
-    /** Identifies the parent component. Helps with styling, debugging, and/or testing purposes. */
+    /** Identifies the parent component. Helps with styling, debugging and testing. */
     owner?: string;
     /**
-     * The ARIA role of the element.
+     * The role of the element.
      *
      * @type string
      */
@@ -133,7 +133,7 @@ export type CommonPropsLibrary = {
     /**
      * Inline styles to apply to the element.
      *
-     * Allows for CSS variables to be passed in as well.
+     * Custom properties can be passed as well.
      */
     style?: CSSWithVariables;
 };
@@ -142,7 +142,7 @@ export type CommonProps<K extends keyof CommonPropsLibrary> = Pick<CommonPropsLi
 
 export type RequiredCommonProps<K extends keyof CommonPropsLibrary> = Required<Pick<CommonPropsLibrary, K>>;
 
-/** The common properties for all input control components such as Input, TextArea, Select, etc. */
+/** The common properties for all input control components, such as Input, TextArea and Select. */
 export type FieldControlProps<
     ValueType = string,
     ChangeContext = ChangeEvent<HTMLElement> | KeyboardEvent | undefined,

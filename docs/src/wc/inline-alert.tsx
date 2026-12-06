@@ -13,7 +13,7 @@ function InlineAlertWc({ id, label, owner, variant }: Partial<InlineAlertProps>)
     return <PttrnInlineAlert id={id} label={label} owner={owner || undefined} variant={variant} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function inlineAlertToHtml({ label, owner, variant }: Partial<InlineAlertProps>) {
     return `<pttrn-inline-alert${attrs({ variant, owner, label })}></pttrn-inline-alert>`;
 }
@@ -29,7 +29,7 @@ export const inlineAlertWc: WebComponentDemo = {
     tag: 'pttrn-inline-alert',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The message is the text inside the element, or its `label` attribute. Give it an `id` when a field points at it with aria-describedby.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The message is the text inside the element, or its `label` attribute. Give it an `id` when a field points at it with aria-describedby.',
     Wrapper: InlineAlertWc,
     toHtml: (props) => inlineAlertToHtml(props as Partial<InlineAlertProps>),
 };

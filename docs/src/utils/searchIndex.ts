@@ -19,7 +19,7 @@ export const SEARCH_GROUPS: { kind: SearchKind; title: string }[] = [
 ];
 
 export type SearchEntry = {
-    /** A DOM id, unique in the index. */
+    /** An element id, unique in the index. */
     id: string;
     kind: SearchKind;
     /** What the result is called: a component, a heading, a token's custom property, an icon. */

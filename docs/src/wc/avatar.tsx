@@ -8,7 +8,7 @@ import { WebComponentDemo } from 'src/wc/types';
 const PttrnAvatar = 'pttrn-avatar' as unknown as ComponentType<any>;
 
 /**
- * The demo state as attributes, in the order the HTML shows them; defaults are left out. React makes the avatar a
+ * The demo state as attributes, in the order the markup shows them; defaults are left out. React makes the avatar a
  * button when it has `onClick`; the element has the `clickable` attribute for that.
  */
 const attributes = ({
@@ -42,7 +42,7 @@ function AvatarWc(props: Partial<AvatarProps>) {
 
 const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function avatarToHtml(props: Partial<AvatarProps>) {
     const attrs = Object.entries(attributes(props))
         .filter(([, value]) => value !== undefined)
@@ -63,7 +63,7 @@ export const avatarWc: WebComponentDemo = {
     tag: 'pttrn-avatar',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
     Wrapper: AvatarWc,
     toHtml: avatarToHtml,
 };

@@ -70,7 +70,7 @@ const attributeList = (attributes: Record<string, unknown>) =>
         .map(([name, value]) => ` ${name}="${escape(String(value))}"`)
         .join('');
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function tableToHtml({ columns, data = [], title, size, pageSize }: Props) {
     const shown = columnsOf(columns);
     const header = shown.map((column) => `<th${attributeList(headerAttributes(column))}>${escape(column.label)}</th>`);
@@ -94,7 +94,7 @@ const USAGE = `<script type="module" src="https://cdn.jsdelivr.net/npm/@ptrn/web
 
 <pttrn-table>
     <table>
-        <caption>U.S. States — Capitals &amp; Quick Facts</caption>
+        <caption>U.S. States: Capitals and Quick Facts</caption>
         <thead>
             <tr>
                 <th data-key="state" data-sort="string" data-width="160px">State</th>
@@ -115,7 +115,7 @@ export const tableWc: WebComponentDemo = {
     tag: 'pttrn-table',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Write the data as a plain `<table>` inside the element, with column options as `data-*` attributes on each `th`; from script, set the `columns` and `data` properties instead, which also take sort functions and cell formatters.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Write the data as a plain `<table>` inside the element, with column options as `data-*` attributes on each `th`; from script, set the `columns` and `data` properties instead, which also take sort functions and cell formatters.',
     Wrapper: TableWc,
     toHtml: tableToHtml,
 };

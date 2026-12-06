@@ -368,7 +368,7 @@ export function validateCode(catalog: Catalog, code: string): ValidationResult {
             add(
                 node,
                 'hardcoded-color',
-                `Hardcoded ${match[0]}…) color breaks theming and dark mode.`,
+                `Hardcoded ${match[0]}...) color breaks theming and dark mode.`,
                 'Use a --theme-color-* token. See get_tokens.',
             );
         }

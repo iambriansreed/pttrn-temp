@@ -13,14 +13,14 @@ export type SwitchChangeDetail = { checked: boolean };
  * immediate reaction in each state. This is the base element and if used directly you must label it. This will more
  * often be used in the pttrn-switch-option element.
  *
- * React prop to Web Component mapping:
+ * How the React props carry over:
  *
- * - `checked`, `disabled`, `name`, `value` → attributes of the same name. The element is form associated: in a `<form>`
- *   it submits `value` under `name` while checked, resets with the form and follows a disabled fieldset.
- * - The aria-label prop → the aria-label attribute on the element, passed to the inner switch; a `<label for>` or a
- *   wrapping `<label>` names it too.
- * - `onChange(checked, event)` → the `pttrn-change` event (`detail.checked`) and a `change` event, after the user toggles
- *   it. The element keeps its own state, as a native checkbox does.
+ * - `checked`, `disabled`, `name` and `value` become attributes of the same name. The element is form associated: in a
+ *   `<form>` it submits `value` under `name` while checked, resets with the form and follows a disabled fieldset.
+ * - The `aria-label` prop becomes the `aria-label` attribute on the element, passed to the inner switch; a `<label for>`
+ *   or a wrapping `<label>` names it too.
+ * - `onChange(checked, event)` becomes the `pttrn-change` event (`detail.checked`) and a `change` event, after the user
+ *   toggles it. The element keeps its own state, as a native checkbox does.
  *
  * @fires {CustomEvent<{ checked: boolean }>} pttrn-change - After the user toggles the switch. `detail.checked` is the
  *   new state.

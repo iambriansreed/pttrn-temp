@@ -3,10 +3,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { isIconName } from 'src/utils/icons';
 
 /**
- * The SVG markup of an icon from `@ptrn/icons`, with a `slot` attribute, for the HTML a Web Component user writes. The
- * demo state holds icon names, or icon elements inside item arrays; a name loads the icon's module (the same chunk
- * `SvgIcon` loads for the preview) and renders it to markup. Unknown names give an empty string, as an invalid icon
- * renders nothing in React.
+ * The vector image markup of an icon from `@ptrn/icons`, with a `slot` attribute, for the markup a Web Component user
+ * writes. The demo state holds icon names, or icon elements inside item arrays; a name loads the icon's module (the
+ * same chunk `SvgIcon` loads for the preview) and renders it to markup. Unknown names give an empty string, as an
+ * invalid icon renders nothing in React.
  */
 export async function iconHtml(name: unknown, slot = 'icon'): Promise<string> {
     // `width: null` drops the default `width="24"` the React icon sets; the element sizes the icon.
@@ -23,7 +23,7 @@ export function slotted(node: ReactNode, slot = 'icon') {
     return isValidElement(node) ? cloneElement(node, { slot } as Record<string, unknown>) : null;
 }
 
-/** An HTML boolean attribute in JSX: present (`''`) when on, absent when off, never `"false"`. */
+/** A boolean attribute in React markup: present (`''`) when on, absent when off, never `"false"`. */
 export const flag = (value: unknown) => (value ? '' : undefined);
 
 export const escapeAttr = (value: string) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;');

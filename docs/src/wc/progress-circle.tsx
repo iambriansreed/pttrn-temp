@@ -7,7 +7,7 @@ import { WebComponentDemo } from 'src/wc/types';
 /** The element as a React component for the demo. */
 const PttrnProgressCircle = 'pttrn-progress-circle' as unknown as ComponentType<any>;
 
-/** The demo state as attributes, in the order the HTML shows them; defaults are left out. */
+/** The demo state as attributes, in the order the markup shows them; defaults are left out. */
 const attributes = ({ label, size, labelPosition }: Partial<ProgressCircleProps>) => ({
     label: label || undefined,
     size: size && size !== 'medium' ? size : undefined,
@@ -19,7 +19,7 @@ function ProgressCircleWc(props: Partial<ProgressCircleProps>) {
     return <PttrnProgressCircle {...attributes(props)} />;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function progressCircleToHtml(props: Partial<ProgressCircleProps>) {
     const attrs = Object.entries(attributes(props))
         .filter(([, value]) => value !== undefined)
@@ -38,7 +38,7 @@ export const progressCircleWc: WebComponentDemo = {
     tag: 'pttrn-progress-circle',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens.',
     Wrapper: ProgressCircleWc,
     toHtml: progressCircleToHtml,
 };

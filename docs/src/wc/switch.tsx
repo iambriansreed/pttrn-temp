@@ -37,7 +37,7 @@ function SwitchWc({ 'aria-label': ariaLabel, checked, disabled, id, name, onChan
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function switchToHtml(props: Partial<SwitchProps>) {
     const attributes = attrs({
         'aria-label': props['aria-label'],
@@ -62,7 +62,7 @@ export const switchWc: WebComponentDemo = {
     tag: 'pttrn-switch',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Label the switch with a `<label>` or aria-label. It keeps its own state, fires `pttrn-change` and `change`, and submits `value` under `name` in a form while on.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Label the switch with a `<label>` or aria-label. It keeps its own state, fires `pttrn-change` and `change`, and submits `value` under `name` in a form while on.',
     Wrapper: SwitchWc,
     toHtml: (props) => switchToHtml(props as Partial<SwitchProps>),
 };

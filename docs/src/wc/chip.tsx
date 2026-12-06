@@ -40,8 +40,8 @@ export function ChipWc({ leadingIcon, onClick, trailingIcon, ...props }: Partial
 }
 
 /**
- * The HTML for one chip. Icons in the demo state are names (the Chip page) or React elements (ChipGroup items), so the
- * names are passed separately.
+ * The markup for one chip. Icons in the demo state are names (the Chip page) or React elements (ChipGroup items), so
+ * the names are passed separately.
  */
 export async function chipHtml(props: Partial<ChipProps>, icons: { leading?: unknown; trailing?: unknown }) {
     const [leading, trailing] = await Promise.all([
@@ -52,7 +52,7 @@ export async function chipHtml(props: Partial<ChipProps>, icons: { leading?: unk
     return `<pttrn-chip${attrs(chipAttributes(props))}>${inner ? `\n${inner}\n` : ''}</pttrn-chip>`;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function chipToHtml(props: Record<string, unknown>) {
     return chipHtml(props as Partial<ChipProps>, { leading: props.leadingIcon, trailing: props.trailingIcon });
 }
@@ -73,7 +73,7 @@ export const chipWc: WebComponentDemo = {
     tag: 'pttrn-chip',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Icons go in the `leading-icon` and `trailing-icon` slots, and the native `click` event is the action. A chip does not toggle itself: a filter chip sets `selected` in its `click` listener.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. Icons go in the `leading-icon` and `trailing-icon` slots, and the native `click` event is the action. A chip does not toggle itself: a filter chip sets `selected` in its `click` listener.',
     Wrapper: ChipWc,
     toHtml: chipToHtml,
 };

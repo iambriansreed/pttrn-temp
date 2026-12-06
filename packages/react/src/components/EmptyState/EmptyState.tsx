@@ -36,7 +36,7 @@ export type EmptyStateProps = {
 };
 
 /**
- * A design pattern component that indicates to users that system has no content to display.
+ * A design pattern component that tells users the system has no content to display.
  *
  * @example
  *     import { EmptyState } from '@ptrn/react/EmptyState';

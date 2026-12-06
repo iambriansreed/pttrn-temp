@@ -48,7 +48,7 @@ function InputWc(props: DemoProps) {
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function inputToHtml(props: Record<string, unknown>) {
     const { leading, trailing } = props as DemoProps;
     const inner = [

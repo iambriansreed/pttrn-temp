@@ -36,8 +36,8 @@ export type InputNumberProps = CommonProps<'size'> &
     };
 
 /**
- * A input element that allows users to either input a numerical value or singularly increase or decrease the values by
- * pressing the (+) or (-).
+ * An input that allows users to type a number, or to increase or decrease the value one step at a time with the (+) and
+ * (-) buttons.
  *
  * The value of the input is a number. The value is clamped to the min and max values if they are provided.
  *

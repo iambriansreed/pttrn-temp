@@ -19,7 +19,7 @@ export type BadgeDotProps = {
      */
     color?: 'primary' | 'secondary';
     /**
-     * The context for which the badge-dot is applied.
+     * The element the badge-dot is attached to.
      *
      * Could be a button, link, or any other element that the badge-dot is associated with.
      */

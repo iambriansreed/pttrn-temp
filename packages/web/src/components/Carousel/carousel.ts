@@ -41,15 +41,15 @@ function dots(currentIndex: number, total: number) {
  * Moving to a slide focuses it and scrolls it into view (smoothly, unless the user prefers reduced motion), and a
  * polite live region announces it. The page indicator is an image named "Page N of M".
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * | React       | Web Component          | Note                                                  |
- * | ----------- | ---------------------- | ----------------------------------------------------- |
- * | `children`  | child elements         | One slide each.                                       |
- * | `label`     | `label` attribute      | Names the region; `carousel` by default.              |
- * | `itemWidth` | `item-width` attribute | A CSS width, or a number of pixels; `80%` by default. |
- * | `gap`       | `gap` attribute        | Pixels between slides; 16 by default.                 |
- * | `style`     | `style` attribute      | On the element itself.                                |
+ * | React       | Web Component          | Note                                                      |
+ * | ----------- | ---------------------- | --------------------------------------------------------- |
+ * | `children`  | child elements         | One slide each.                                           |
+ * | `label`     | `label` attribute      | Names the region; `carousel` by default.                  |
+ * | `itemWidth` | `item-width` attribute | Any width value, or a number of pixels; `80%` by default. |
+ * | `gap`       | `gap` attribute        | Pixels between slides; 16 by default.                     |
+ * | `style`     | `style` attribute      | On the element itself.                                    |
  *
  * @element pttrn-carousel
  * @slot - The slides, one per child element.
@@ -69,7 +69,7 @@ export class PttrnCarousel extends LitElement {
 
     /** The name of the carousel region. */
     declare label: string;
-    /** The width of each slide: a CSS width, a percentage of the carousel, or a number of pixels. */
+    /** The width of each slide: any width value, a percentage of the carousel, or a number of pixels. */
     declare itemWidth: string;
     /** The gap between slides in pixels. */
     declare gap: number;

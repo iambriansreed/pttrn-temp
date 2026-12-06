@@ -35,8 +35,8 @@ export type FlexProps<As extends ElementType = ElementType> = {
     /** The flex-direction style to apply to the Flex. */
     direction?: 'column-reverse' | 'column' | 'row-reverse' | 'row';
     /**
-     * The padding to apply to the Flex: one spacing value, or an array of up to four in CSS shorthand order (top,
-     * right, bottom, left).
+     * The padding to apply to the Flex: one spacing value, or an array of up to four in shorthand order (top, right,
+     * bottom, left).
      */
     padding?: SizingPixels | SizingPixels[];
     /** If true the Flex will take up the full width of its container. */

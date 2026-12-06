@@ -25,7 +25,7 @@ export type ToggleOptionProps = CommonProps<'disabled'> &
     };
 
 /**
- * A utility component that wraps a checkbox, radio, and switch.
+ * A utility component that wraps a checkbox, radio or switch.
  *
  * @name ToggleOption
  * @phase Utility

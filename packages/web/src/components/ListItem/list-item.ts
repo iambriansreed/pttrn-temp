@@ -21,15 +21,16 @@ import styles from './list-item.scss';
  * no `click` listener runs. A label too long for the row is cut with an ellipsis and shows whole in a tooltip on
  * hover.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `label` → `label`; `subText` → `sub-text`
- * - `leading`, `trailing` → the `leading` and `trailing` slots
- * - `href` → `href` (and `target`)
- * - `onClick` → `clickable` and a `click` listener; `as="button"` is `clickable` too
- * - `disabled`, `readOnly`, `aria-disabled`, `aria-readonly` → `disabled`, `readonly`, or the aria attributes
- * - `role`, `aria-selected` → on the element
- * - `active` → `active`; `width` → `width`
+ * - `label` becomes the `label` attribute; `subText` becomes the `sub-text` attribute
+ * - `leading` and `trailing` become the `leading` and `trailing` slots
+ * - `href` becomes the `href` attribute (and `target`)
+ * - `onClick` becomes the `clickable` attribute and a `click` listener; `as="button"` is `clickable` too
+ * - `disabled`, `readOnly`, `aria-disabled` and `aria-readonly` become the `disabled` and `readonly` attributes, or the
+ *   `aria-disabled` and `aria-readonly` attributes
+ * - `role` and `aria-selected` go on the element
+ * - `active` becomes the `active` attribute; `width` becomes the `width` attribute
  * - `as="label"` has no counterpart: a label in the shadow root cannot reach a slotted control, which handles its own
  *   clicks.
  *
@@ -61,7 +62,7 @@ export class PttrnListItem extends LitElement {
     declare label: string;
     /** A second line under the label. */
     declare subText: string;
-    /** Makes the row a link to this URL. */
+    /** Makes the row a link to this web address. */
     declare href: string | undefined;
     /** Where a link opens, as on `<a>`. */
     declare target: string | undefined;

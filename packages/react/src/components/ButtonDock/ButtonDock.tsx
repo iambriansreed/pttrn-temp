@@ -3,19 +3,19 @@ import { Button, ButtonProps } from '-/components/Button/Button';
 
 export type ButtonDockProps = {
     /**
-     * The primary button in the dock. If a secondary button is provided the primary will render on the right side.
+     * The primary button in the dock. If a secondary button is provided, the primary renders on the right side.
      *
      * @required
      */
     primaryButton: ButtonProps;
     /**
-     * Secondary button. If provided will render on the left side.
+     * The secondary button. If provided, it renders on the left side.
      *
      * @required
      */
     secondaryButton?: ButtonProps;
     /**
-     * If more than one button is provided defines how the buttons should be arranged.
+     * How the buttons are arranged when more than one button is provided.
      *
      * @default fill
      */
@@ -29,8 +29,8 @@ export type ButtonDockProps = {
 };
 
 /**
- * A sticky or fixed bar containing action buttons that are to remain on the screen while the page scrolls. Alternative
- * option to house the bar within the bottom of a page’s body content.
+ * A sticky or fixed bar with action buttons that stay on the screen while the page scrolls. The bar can also sit at the
+ * bottom of a page's body content.
  *
  * @example
  *     import { ButtonDock } from '@ptrn/react/ButtonDock';

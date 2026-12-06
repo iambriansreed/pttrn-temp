@@ -9,16 +9,16 @@ import styles from './segmented-control.scss';
  *
  * A compact row of segments, one selected at a time. Selecting one sets `value` and fires `pttrn-change`.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `options` → `pttrn-segmented-control-item` children (`value`, `label`, `disabled`; `icon` and `iconSelected` are the
- *   `icon` and `icon-selected` slots)
- * - `value` → `value`
- * - `onChange` → the `pttrn-change` event
- * - `label` → `label`
- * - `size` → `size`
- * - `width` → `width`
- * - `iconsOnly` → `icons-only`
+ * - `options` becomes `pttrn-segmented-control-item` child elements (`value`, `label`, `disabled`; `icon` and
+ *   `iconSelected` are the `icon` and `icon-selected` slots)
+ * - `value` becomes the `value` attribute
+ * - `onChange` becomes the `pttrn-change` event
+ * - `label` becomes the `label` attribute
+ * - `size` becomes the `size` attribute
+ * - `width` becomes the `width` attribute
+ * - `iconsOnly` becomes the `icons-only` attribute
  *
  * @element pttrn-segmented-control
  * @slot - `pttrn-segmented-control-item` elements.

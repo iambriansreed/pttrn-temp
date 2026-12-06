@@ -21,7 +21,7 @@ export const PopoverExample: ComponentExampleFn<PopoverProps> = ({ action }) => 
                 header: 'With CallToAction',
                 content: 'With CallToAction body',
                 callToAction: {
-                    label: 'CTA Button',
+                    label: 'Call to action',
                     onClick: () => action('Call to action clicked!'),
                 },
                 children: () => null,

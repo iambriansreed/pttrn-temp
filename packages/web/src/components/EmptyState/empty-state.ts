@@ -6,14 +6,14 @@ import { emit } from '../../utils/emit';
 import styles from './empty-state.scss';
 
 /**
- * A design pattern component that indicates to users that system has no content to display.
+ * A design pattern component that indicates to users that the system has no content to display.
  *
- * React prop to Web Component mapping:
+ * How the React props carry over:
  *
- * - `children` (the illustration) → the default slot.
- * - `header`, `body` → attributes of the same name; `bodyAlign` → `body-align`.
- * - `callToAction` → `action-label` and `action-size`, which show a primary pttrn-button, and the `pttrn-action` event it
- *   fires.
+ * - `children` (the illustration) becomes the default slot.
+ * - `header` and `body` become attributes of the same name; `bodyAlign` becomes the `body-align` attribute.
+ * - `callToAction` becomes the `action-label` and `action-size` attributes, which show a primary pttrn-button, and the
+ *   `pttrn-action` event it fires.
  *
  * @fires {CustomEvent<null>} pttrn-action - The call-to-action button was activated.
  * @element pttrn-empty-state

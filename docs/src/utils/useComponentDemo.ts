@@ -65,7 +65,7 @@ const getExample = (prop: TypeProperty, propNames: string[]): any => {
             if (prop.name !== 'onChange')
                 return prop.required ? () => action(`Called "${prop.name}" function`) : undefined;
 
-            // some props have value and checked properties - we look for checked first
+            // some props have value and checked properties; we look for checked first
             if (propNames.includes('checked')) return (checked: boolean) => setState({ checked });
 
             if (propNames.includes('value'))

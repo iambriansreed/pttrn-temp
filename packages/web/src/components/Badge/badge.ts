@@ -6,7 +6,7 @@ import styles from './badge.scss';
 /**
  * Visual indicator for new items within a parent page represented with a numerical count of new items.
  *
- * React to Web Component: `count`, `size` and `color` are attributes of the same name, `surfaceBorder` is
+ * How the React props carry over: `count`, `size` and `color` are attributes of the same name, `surfaceBorder` is
  * `surface-border`, and `children` is the default slot. With slotted content the badge is attached to its top right
  * corner; without a count only the slotted content renders.
  *

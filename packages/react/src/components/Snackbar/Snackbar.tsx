@@ -76,7 +76,7 @@ export type SnackbarProps = CommonProps<'id'> & {
  *
  * #### Inline
  *
- * Render the Snackbar inside the component that triggers it and control visibility with local state/props. This is
+ * Render the Snackbar inside the component that triggers it and control visibility with local state or props. This is
  * simple and useful for small or isolated components, but can lead to duplicate snackbars or inadvertent render loops
  * if state is not managed carefully.
  *

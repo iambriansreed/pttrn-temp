@@ -58,7 +58,7 @@ export function RadioGroupWc(props: RadioGroupDemoProps) {
     );
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 export function radioGroupToHtml(props: Record<string, unknown>) {
     const { options } = props as RadioGroupDemoProps;
     const items = (Array.isArray(options) ? options : [])

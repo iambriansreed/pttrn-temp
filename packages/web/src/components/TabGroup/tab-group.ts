@@ -11,16 +11,16 @@ import styles from './tab-group.scss';
  * `pttrn-tab-group-item` is the tab itself, so give it `aria-controls` to point at the panel it shows. With fewer than
  * two items nothing renders.
  *
- * React to Web Component mapping:
+ * How the React props carry over:
  *
- * - `options` → `pttrn-tab-group-item` children (`value`, `label`, `disabled`, `badge`; `icon` and `iconSelected` are the
- *   `icon` and `icon-selected` slots)
- * - `value` → `value`
- * - `onChange` → the `pttrn-change` event
- * - `label` → `label`
- * - `size` → `size`
- * - `width` → `width`
- * - `showTrail` → `show-trail`
+ * - `options` becomes `pttrn-tab-group-item` child elements (`value`, `label`, `disabled`, `badge`; `icon` and
+ *   `iconSelected` are the `icon` and `icon-selected` slots)
+ * - `value` becomes the `value` attribute
+ * - `onChange` becomes the `pttrn-change` event
+ * - `label` becomes the `label` attribute
+ * - `size` becomes the `size` attribute
+ * - `width` becomes the `width` attribute
+ * - `showTrail` becomes the `show-trail` attribute
  *
  * @element pttrn-tab-group
  * @slot - `pttrn-tab-group-item` elements.

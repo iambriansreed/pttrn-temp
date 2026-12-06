@@ -72,7 +72,7 @@ test.describe('pttrn-select', () => {
         expect((await listbox(page).boundingBox())!.width).toBeCloseTo(600, 0);
     });
 
-    test('shows the selected option’s trailing content in the control', async ({ page }) => {
+    test('shows the trailing content of the selected option in the control', async ({ page }) => {
         await mount(page, PRESETS['Trailing Text']);
         await expect(control(page)).toContainText('$4.00');
     });

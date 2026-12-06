@@ -19,7 +19,7 @@ function CardWc({ variant }: Partial<CardProps>) {
     return <PttrnCard variant={variant}>{placeholder}</PttrnCard>;
 }
 
-/** The HTML a Web Component user writes for the current demo state. */
+/** The markup a Web Component user writes for the current demo state. */
 function cardToHtml({ variant }: Partial<CardProps>) {
     return `<pttrn-card${variant ? ` variant="${variant}"` : ''}>\n${renderToStaticMarkup(placeholder)}\n</pttrn-card>`;
 }
@@ -35,7 +35,7 @@ export const cardWc: WebComponentDemo = {
     tag: 'pttrn-card',
     usage: USAGE,
     usageDescription:
-        'No React needed. Load the elements from the CDN as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The element is the card: style it, and give it a role and aria-labelledby, directly.',
+        'No React needed. Load the elements from the hosted script as shown, or run `npm install @ptrn/web` and import the component you need. Also load the `@ptrn/styles` tokens and a theme on the page so the elements pick up the design tokens. The element is the card: style it, and give it a role and aria-labelledby, directly.',
     Wrapper: CardWc,
     toHtml: (props) => cardToHtml(props as Partial<CardProps>),
 };

@@ -6,7 +6,7 @@ const USAGE_MAX = 4000;
 const TOKENS_MAX = 250;
 
 function clip(text: string, max: number): string {
-    return text.length > max ? `${text.slice(0, max - 1)}…` : text;
+    return text.length > max ? `${text.slice(0, max - 3)}...` : text;
 }
 
 /** First sentence, so a browsing list stays short. */

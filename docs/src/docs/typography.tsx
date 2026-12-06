@@ -15,7 +15,7 @@ const SECTIONS: Section[] = [
     {
         title: 'Headings',
         guidance:
-            'One h1 per page, then h2 to h6 in order without skipping a level. Sizes follow the USWDS prose scale (`--component-prose-h1-font-size` to `--component-prose-h6-font-size`), headings use `--usa-font-family-heading`, and a heading gets 1.5em above it and 1em below.',
+            'One h1 per page, then h2 to h6 in order without skipping a level. Sizes follow the U.S. Web Design System prose scale (`--component-prose-h1-font-size` to `--component-prose-h6-font-size`), headings use `--usa-font-family-heading`, and a heading gets 1.5em above it and 1em below.',
         html: `
 <h1>Apply for a permit</h1>
 <p>Most projects need a permit before work starts.</p>
@@ -33,7 +33,7 @@ const SECTIONS: Section[] = [
     {
         title: 'Paragraphs',
         guidance:
-            'Body text in `--usa-font-family-body` at `--theme-body-font-size` with a 1.5 line height. Paragraphs stop at a 68ex measure, the USWDS reading width, however wide the page is.',
+            'Body text in `--usa-font-family-body` at `--theme-body-font-size` with a 1.5 line height. Paragraphs stop at a 68ex measure, the U.S. Web Design System reading width, however wide the page is.',
         html: `
 <p>
   A permit protects you and your neighbors. The inspector checks that the work meets the building code, and the
@@ -51,7 +51,7 @@ const SECTIONS: Section[] = [
         html: `
 <p>Bring these to your appointment:</p>
 <ul>
-  <li>A photo ID</li>
+  <li>Photo identification</li>
   <li>
     Two copies of the site plan, drawn to scale, showing every structure on the lot and its distance from each
     property line, so the reviewer can check the setbacks without asking for another drawing
@@ -148,7 +148,7 @@ const SECTIONS: Section[] = [
     {
         title: 'Tables',
         guidance:
-            'A plain table inside prose is the USWDS table: every cell bordered, a gray header row, colors from the `--component-table-*` tokens. For sorting, paging or large data use the Table component, which uses the same tokens.',
+            'A plain table inside prose is the U.S. Web Design System table: every cell bordered, a gray header row, colors from the `--component-table-*` tokens. For sorting, paging or large data use the Table component, which uses the same tokens.',
         html: `
 <p>Current fees:</p>
 <table>
@@ -180,16 +180,17 @@ export function Typography() {
             <div data-prose>
                 <h1>Typography</h1>
                 <p>
-                    pttrn styles long-form content the way USWDS does with <code>usa-prose</code>. Load{' '}
-                    <code>@ptrn/styles/prose.css</code> after the tokens and a theme, then put <code>data-prose</code>{' '}
-                    on the element that holds your content. The headings, paragraphs, lists, quotes, rules and tables
-                    directly inside it get the USWDS type scale, spacing and reading measure. Only direct children are
-                    styled, so a component placed in the content keeps its own styles.
+                    pttrn styles long-form content the way the U.S. Web Design System does with <code>usa-prose</code>.
+                    Load <code>@ptrn/styles/prose.css</code> after the tokens and a theme, then put{' '}
+                    <code>data-prose</code> on the element that holds your content. The headings, paragraphs, lists,
+                    quotes, rules and tables directly inside it get the system&apos;s type scale, spacing and reading
+                    measure. Only direct children are styled, so a component placed in the content keeps its own styles.
                 </p>
                 <p>
-                    Every size, font and color comes from the USWDS Design Kit tokens. The kit has no tokens for line
-                    height or measure, so those use the USWDS values: 1.5 for text, 1.2 for headings, a 68ex measure.
-                    This site renders every markdown page and every component description this way.
+                    Every size, font and color comes from the tokens in the U.S. Web Design System Design Kit. The kit
+                    has no tokens for line height or measure, so those use the system&apos;s own values: 1.5 for text,
+                    1.2 for headings, a 68ex measure. This site renders every markdown page and every component
+                    description this way.
                 </p>
             </div>
             <Syntax
